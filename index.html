@@ -2395,4 +2395,824 @@ if(!build()){
 })();
 </script>
 
+<style id="sky-v14">
+/* ===== Sky v14 — Ek Agent, Poora Dimagh (ChatGPT + Gemini sab cheezein) ===== */
+.agentbar{display:flex;gap:7px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.agentbar::-webkit-scrollbar{display:none}
+.agentbar button{flex:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:inherit;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.agentbar button.on{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;border-color:transparent}
+.agentbar select{flex:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:inherit;border-radius:999px;padding:8px 10px;font-size:13px;font-weight:700}
+.agentbar select option{color:#111}
+.steps{font-size:13px;line-height:1.9;background:rgba(37,99,235,.10);border:1px solid rgba(96,165,250,.35);border-radius:12px;padding:9px 13px;margin:6px 0;white-space:pre-wrap}
+.featgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.featgrid button{text-align:left;background:#1d1d33;color:#f2f2fa;border:1px solid rgba(255,255,255,.12);border-radius:15px;padding:12px;cursor:pointer;font-size:13px;line-height:1.45}
+.featgrid button b{display:block;font-size:14px;margin-bottom:2px}
+.canvasdrawer{position:fixed;inset:0;z-index:90;display:none}
+.canvasdrawer.on{display:block}
+.canvasdrawer .back{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.canvasdrawer .panel{position:absolute;top:0;right:0;bottom:0;width:min(560px,96vw);background:#12121f;color:#eee;border-left:1px solid rgba(255,255,255,.15);padding:16px;overflow:auto}
+.canvasdrawer textarea{width:100%;min-height:46vh;border-radius:14px;padding:13px;font:inherit;line-height:1.65;background:rgba(255,255,255,.06);color:#eee;border:1px solid rgba(255,255,255,.16)}
+.canvasdrawer input{width:100%;border-radius:12px;padding:11px;margin:8px 0;background:rgba(255,255,255,.06);color:#eee;border:1px solid rgba(255,255,255,.16)}
+.canvasdrawer .rowb{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.canvasdrawer .rowb button{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#eee;border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700;font-size:13px}
+.sheet{background:#151527!important;color:#f2f2fa}
+.livepill{display:none;width:100%;margin:8px 0;background:#3b1220;border:1px solid #f472b6;color:#ffd7ea;border-radius:999px;padding:10px;font-weight:800;cursor:pointer}
+.livepill.on{display:block}
+@media(max-width:640px){.featgrid{grid-template-columns:1fr 1fr}}
+</style>
+<script id="sky-v14-js">
+/* ===== Sky v14 — Ek agent, poora dimagh.
+   ChatGPT + Gemini ki sab kaam ki cheezein ek jagah:
+   Agent (plan bana kar khud kaam), asal AI dimagh (muft, bina key),
+   Deep Research, Web Search, Canvas, Tasveer banana, Live Voice,
+   Memory, Gems/GPTs (mahir dost), Projects, Sources/Notebook,
+   File/Photo/Screen dekhna, Code chalana, Data hisaab, Audio Overview,
+   Temporary Chat, Custom Instructions, Scheduled kaam (reminder/task). ===== */
+(function(){
+'use strict';
+const $id=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* ---------- haal / memory ---------- */
+let A=Object.assign({facts:[],custom:'',project:'',temp:false,web:true,deep:false,preset:'jay',sources:[],canvas:{title:'',text:''}},store.get('agent14',{}));
+if(!Array.isArray(A.facts))A.facts=[];if(!Array.isArray(A.sources))A.sources=[];
+if(!A.canvas||typeof A.canvas!=='object')A.canvas={title:'',text:''};
+
+function saveA(){store.set('agent14',A)}
+const PRESETS={
+ jay:['Jay — sab kaam','You are Jay, warm friendly girl assistant in Sky app for Naimat Ullah (Quetta). Reply in Roman Urdu, natural, human, clear. Do tasks, give real help. Never claim human.'],
+ store:['Store Manager','You are an expert e-commerce store manager (Shopify, Amazon, eBay). Reply Roman Urdu. Give practical steps, rates, listing, order and customer help. Never guarantee sales.'],
+ teacher:['Teacher','You are a patient teacher. Reply Roman Urdu, step by step, simple words, examples. Teach, do not lecture.'],
+ writer:['Writer','You are a great writer. Reply Roman Urdu unless asked otherwise. Write applications, CV, captions, messages, stories — ready to use.'],
+ coder:['Coder','You are an expert programmer. Explain in Roman Urdu, code in clean code blocks, tell how to run it.'],
+ video:['Video Mahir','You are a short-video expert (TikTok/YouTube/Facebook). Reply Roman Urdu. Hooks, scripts, captions, hashtags, posting plan.'],
+ business:['Business Dost','You are a practical business advisor for Pakistan. Reply Roman Urdu. Money, profit, plan, risk — sach baat, jhooti guarantee nahi.'],
+ dost:['Jay Dost','You are Jay, a close warm friend. Roman Urdu, dil ki baat, halki masti, caring. Short natural replies.']
+};
+if(!PRESETS[A.preset])A.preset='jay';
+/* ---------- aawaz (live ke liye wada wala) ---------- */
+function speak2(text){
+ return new Promise(res=>{
+  if(!('speechSynthesis'in window)){res();return}
+  try{
+   speechSynthesis.cancel();
+   const clean=String(text).replace(/[*#`_>]/g,'').replace(/https?:\/\/\S+/g,'').slice(0,700);
+   const u=new SpeechSynthesisUtterance(clean);
+   const vs=speechSynthesis.getVoices();
+   const pick=vs.find(v=>/ur[-_]/i.test(v.lang)&&/female|zira|aria|sana|uzma/i.test(v.name))
+     ||vs.find(v=>/ur[-_]/i.test(v.lang))
+     ||vs.find(v=>/hi[-_]/i.test(v.lang)&&/female|swara|kalpana/i.test(v.name))
+     ||vs.find(v=>/hi[-_]/i.test(v.lang))
+     ||vs.find(v=>/en[-_]IN/i.test(v.lang)&&/female|aria|zira/i.test(v.name))
+     ||vs.find(v=>/female|aria|zira|samantha/i.test(v.name));
+   if(pick)u.voice=pick;
+   u.lang=(pick&&pick.lang)||'ur-PK';u.rate=.98;u.pitch=1.05;
+   u.onend=()=>res();u.onerror=()=>res();
+   speechSynthesis.speak(u);
+   setTimeout(res,Math.max(4000,clean.length*95));
+  }catch(e){res()}
+ });
+}
+/* ---------- asal dimagh: muft AI (bina key) + Gemini key + maloomat ---------- */
+function appState(){
+ try{
+  const b=(typeof moneyBalance==='function')?moneyBalance():{balance:0,inc:0,exp:0};
+  const t=(typeof tasks!=='undefined'?tasks:[]),n=(typeof notes!=='undefined'?notes:[]);
+  return 'App haal: task '+t.filter(x=>!x.done).length+' baaki, note '+n.length+', paisa baaki Rs '+Math.round(b.balance)+'.';
+ }catch(e){return ''}
+}
+function sysPrompt(){
+ let s=(PRESETS[A.preset]||PRESETS.jay)[1];
+ s+=' Aaj ki tareekh: '+new Date().toLocaleDateString('en-PK',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'. '+appState();
+ if(A.facts.length)s+=' Yaad rakhi hui baatein: '+A.facts.join('; ')+'.';
+ if(A.custom)s+=' User ki khaas hidayat: '+A.custom;
+ if(A.project)s+=' Maujooda project: '+A.project+'. Har jawab isi project ke hisaab se do.';
+ if(A.sources.length)s+=' User ki di hui files/sources:\n'+A.sources.map(x=>'--- '+x.name+' ---\n'+x.text.slice(0,3500)).join('\n');
+ s+=' Jawab kaam ka ho, fazool lamba nahi. Jahan steps hon wahan number wale steps. Paisay ki guarantee kabhi nahi.';
+ return s;
+}
+function histMsgs(){
+ const h=[];try{
+  chat.slice(-9).forEach(m=>{if(m.text)h.push({role:m.who==='jay'?'assistant':'user',content:String(m.text).slice(0,1200)})});
+ }catch(e){}
+ return h;
+}
+let stopGen14=false;
+async function kilo(prompt,img,onPart){
+ const model=img?'nvidia/nemotron-3.5-super-vl:free':'kilo-auto/free';
+ const content=img?[{type:'text',text:prompt},{type:'image_url',image_url:{url:img}}]:prompt;
+ const body={model,messages:[{role:'system',content:sysPrompt()},...histMsgs(),{role:'user',content}],
+  max_tokens:1100,temperature:.65,stream:!!onPart};
+ const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),65000);
+ try{
+  const r=await fetch('https://api.kilo.ai/api/gateway/v1/chat/completions',
+   {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal});
+  if(!r.ok)throw new Error('kilo '+r.status);
+  if(!onPart){const j=await r.json();const t=j.choices&&j.choices[0]&&j.choices[0].message.content;
+   if(!t)throw 0;return String(t).trim()}
+  const reader=r.body.getReader(),dec=new TextDecoder();let buf='',out='';
+  while(true){
+   if(stopGen14){try{reader.cancel()}catch(e){}break}
+   const {done,value}=await reader.read();if(done)break;
+   buf+=dec.decode(value,{stream:true});
+   const lines=buf.split('\n');buf=lines.pop();
+   for(const ln of lines){
+    const s=ln.trim();if(!s.startsWith('data:')||s.includes('[DONE]'))continue;
+    try{const j=JSON.parse(s.slice(5));const d=j.choices&&j.choices[0]&&j.choices[0].delta;
+     if(d&&d.content){out+=d.content;onPart(out)}}catch(e){}
+   }
+  }
+  if(!out.trim())throw 0;return out.trim();
+ }finally{clearTimeout(to)}
+}
+async function geminiKey(prompt,img){
+ const key=store.get('gemKey','');if(!key)throw 0;
+ const parts=[{text:sysPrompt()+'\n\n'+prompt}];
+ if(img)parts.push({inline_data:{mime_type:'image/jpeg',data:img.split(',')[1]}});
+ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(key),
+  {method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:.7,maxOutputTokens:1200}})});
+ if(!r.ok)throw 0;const j=await r.json();
+ const t=j.candidates&&j.candidates[0]&&j.candidates[0].content.parts.map(p=>p.text||'').join('');
+ if(!t)throw 0;return t.trim();
+}
+async function webFacts(q){
+ const outs=[];
+ const jobs=[
+  fetch('https://api.duckduckgo.com/?format=json&no_html=1&skip_disambig=1&q='+encodeURIComponent(q))
+   .then(r=>r.json()).then(j=>{
+     if(j.AbstractText)outs.push(j.AbstractText+(j.AbstractURL?' ('+j.AbstractURL+')':''));
+     (j.RelatedTopics||[]).filter(x=>x.Text).slice(0,3).forEach(x=>outs.push(x.Text));
+   }).catch(()=>{}),
+  (async()=>{try{
+    const clean=q.replace(/kya hai|kya hota hai|what is|who is|kon hai|kaun hai|batao|samjhao|\?/gi,'').trim()||q;
+    const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=2&srsearch='+encodeURIComponent(clean));
+    const j=await r.json();const hits=(j.query&&j.query.search)||[];
+    for(const hit of hits.slice(0,2)){
+     const r2=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(hit.title));
+     const j2=await r2.json();if(j2.extract)outs.push(hit.title+': '+j2.extract);
+    }
+   }catch(e){}})()
+ ];
+ await Promise.all(jobs);
+ return outs.filter(Boolean);
+}
+/* local pakka ilm — internet band ho tab bhi jawab */
+function localKB(raw){
+ const s=' '+normalize(raw).toLowerCase()+' ';
+ const kb=[
+  [['shopify'],'**Shopify** online dukaan banane ka system hai — product lagao, rate rakho, customer order kare, paisa account mein. Store manager ka kaam: product ki photo/rate/description theek rakhna, order dekhna, customer ko jawab dena, roz report. Bolo to main tumhare liye poora seekhne ka plan bana kar task bhi add kar dun.'],
+  [['ebay'],'**eBay** duniya bhar mein cheezein bechne ki market hai. Store chalane mein listing, rate, photo, customer message aur order ka khayal rakha jata hai. Shuru mein ek product se seekho, phir bara karo. Bolo to step-by-step plan bana dun.'],
+  [['amazon'],'**Amazon** sab se bari online market hai. Seller product lagata hai, Amazon customer lata hai, fees kat kar paisa milta hai. Account aur listing mein ghalti ho to account band ho sakta hai, is liye har cheez saaf aur asal rakho.'],
+  [['daraz'],'**Daraz** Pakistan ki online market hai — product lagao, order aaye to parcel drop karo, paisa bank mein aata hai. Rate mein Daraz ki fees aur delivery ka kharcha pehle gin lo, warna munafa khatam ho jata hai.'],
+  [['paisa kamana','paise kamana','income','rozgar','kamai'],'Paisa kamane ka asal raasta: **ek hunar, roz ka kaam, sabar.** Tumhare liye best: store manage karna (Shopify/Amazon/eBay) ya video upload ka kaam — paisa lagaye baghair shuru hota hai. Aaj ke 3 kaam: 1) apna kaam saaf likho (CV), 2) 10 serious logon ko message, 3) jawab aaye to foran baat. Bolo "aaj ka plan banao" — main task bhi add kar dungi.'],
+  [['video viral','tiktok','youtube'],'Video viral ka formula: **pehle 2 second mein hook** (sawal ya hairat wali baat), ek hi baat poori video mein, saaf aawaz, bara text, aakhir mein "follow karo / WhatsApp karo". Roz ek video, ek hi time par. Bolo kis cheez ki video hai, main script likh dungi.'],
+  [['english seekh','angrezi'],'English seekhne ka asan tareeqa: roz 10 naye lafz, un se jumla banao, bol kar suno. Main tumhari teacher ban sakti hoon — bolo "mujhe english sikhao", roz ka lesson dungi.'],
+  [['computer seekh','laptop seekh'],'Computer seekhna hai to tartib ye hai: typing, file/folder, internet search, email, Word/Excel ki bunyaad, phir store ka kaam. Bolo, main roz ka plan bana kar task add kar dun.']
+ ];
+ for(const [keys,ans] of kb)if(keys.some(k=>s.includes(k)))return ans;
+ return null;
+}
+async function ai14(prompt,img,onPart){
+ /* 1) asal muft dimagh  2) apni Gemini key  3) web maloomat  4) local ilm */
+ let web='';
+ if(A.web&&navigator.onLine&&!img){
+  try{const f=await webFacts(prompt);if(f.length)web='\n\n[Taza web maloomat — inhi ki bunyaad par jawab do, source ka naam bhi do]\n'+f.join('\n').slice(0,2600)}catch(e){}
+ }
+ try{return await kilo(prompt+web,img,onPart)}catch(e){}
+ try{const t=await geminiKey(prompt+web,img);if(onPart)onPart(t);return t}catch(e){}
+ if(web){const t='Web se jo pakki maloomat mili:\n\n'+web.replace(/^\s*\[.*?\]\s*/,'')+'\n\nAur tafseel chahiye to bolo, main aur dhoondhti hoon.';
+  if(onPart)onPart(t);return t}
+ const kb=localKB(prompt);if(kb){if(onPart)onPart(kb);return kb}
+ return null;
+}
+/* ---------- chat mein jawab (streaming) ---------- */
+function pushJay(text,link,img){
+ pushMsg('jay',text||'',link||null);
+ const m=chat[chat.length-1];if(img)m.img=img;
+ try{renderChat()}catch(e){}
+ return m;
+}
+async function answerAI(prompt,img){
+ stopGen14=false;setStatus('Soch rahi hai… dimagh chal raha hai',true);
+ const stop=$id('stopBtn');if(stop)stop.classList.add('on');
+ const m=pushJay('Soch rahi hai…');
+ let first=true;
+ const onPart=t=>{if(first){first=false} m.text=t;try{renderChat()}catch(e){}};
+ let ans=null;
+ try{ans=await ai14(prompt,img,onPart)}catch(e){}
+ if(stop)stop.classList.remove('on');
+ setStatus('Tayyar hai — bolo ya likho',false);
+ if(stopGen14){m.text=(m.text&&m.text!=='Soch rahi hai…'?m.text+'\n\n':'')+'(Jawab rok diya)';renderChat();return m.text}
+ if(!ans){
+  m.text='Is waqt mera online dimagh jawab nahi de raha (internet ya muft AI band hai) — jhoota jawab nahi dungi.\n\nLekin kaam wala hissa chal raha hai: site kholna, search, note, task, timer, reminder, hisaab, mausam, dollar rate — bolo, foran kar dungi. Internet theek karke yehi sawal dobara poochho, poora jawab dungi.';
+  renderChat();
+  if(ttsOn)speak2(m.text);
+  return m.text;
+ }
+ m.text=ans;renderChat();
+ try{store.set('chat',chat)}catch(e){}
+ if(ttsOn||liveOn)speak2(ans);
+ return ans;
+}
+/* ---------- AGENT: plan bana kar khud kaam ---------- */
+function splitSteps(text){
+ let t=String(text).trim();
+ let parts=t.split(/\s*(?:\bphir\b|\buske baad\b|\bus k baad\b|\bthen\b|;|\n)\s*/i).filter(Boolean);
+ if(parts.length===1){
+  const p2=t.split(/\s+\baur\b\s+(?=(?:note|task|timer|reminder|youtube|whatsapp|daraz|google|gmail|facebook|instagram|tiktok|search|kholo|likho|banao|add|lagao|yaad|mausam|dollar|hisaab)\b)/i).filter(Boolean);
+  if(p2.length>1)parts=p2;
+ }
+ return parts.map(x=>x.trim()).filter(Boolean);
+}
+function num(s){return parseFloat(String(s).replace(/,/g,''))}
+async function weather14(){
+ const get=async(lat,lon,label)=>{
+  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m');
+  const j=await r.json(),c=j.current;
+  const codes={0:'saaf aasmaan',1:'halke badal',2:'badal',3:'ghane badal',45:'dhund',51:'halki boonda baandi',61:'barish',63:'tez barish',71:'barf',80:'barish ke chheente',95:'garaj chamak'};
+  return label+' ka mausam: '+Math.round(c.temperature_2m)+'°C, '+(codes[c.weather_code]||'aam mausam')+', nami '+c.relative_humidity_2m+'%, hawa '+Math.round(c.wind_speed_10m)+' km/h.';
+ };
+ try{
+  if(navigator.geolocation){
+   const p=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:4000}));
+   return await get(p.coords.latitude,p.coords.longitude,'Tumhari jagah');
+  }
+ }catch(e){}
+ try{return await get(30.18,66.99,'Quetta')}catch(e){return 'Mausam abhi check nahi ho saka — internet check karo.'}
+}
+async function currency14(){
+ try{
+  const r=await fetch('https://open.er-api.com/v6/latest/USD');const j=await r.json();
+  return 'Aaj ka rate:\n1 Dollar = '+fmt(j.rates.PKR)+'\n1 Pound = '+fmt(j.rates.PKR/j.rates.GBP)+'\n1 Euro = '+fmt(j.rates.PKR/j.rates.EUR);
+ }catch(e){return 'Rate abhi check nahi ho saka — internet check karo.'}
+}
+function makePoster(text){
+ const c=document.createElement('canvas');c.width=1080;c.height=1080;
+ const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,'#0f172a');g.addColorStop(.55,'#4c1d95');g.addColorStop(1,'#be185d');
+ x.fillStyle=g;x.fillRect(0,0,1080,1080);
+ x.fillStyle='rgba(255,255,255,.14)';
+ for(let i=0;i<90;i++){x.beginPath();x.arc(Math.random()*1080,Math.random()*1080,Math.random()*3+1,0,7);x.fill()}
+ x.fillStyle='#fff';x.textAlign='center';
+ const words=String(text).split(/\s+/);const lines=[];let line='';
+ words.forEach(w=>{if((line+' '+w).length>18){lines.push(line);line=w}else line=(line+' '+w).trim()});
+ if(line)lines.push(line);
+ x.font='800 84px system-ui,sans-serif';
+ lines.slice(0,6).forEach((l,i)=>x.fillText(l,540,420+i*105));
+ x.font='700 40px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.85)';
+ x.fillText('Sky — Jay',540,980);
+ return c.toDataURL('image/png');
+}
+async function execStep(raw,ctx){
+ const n=normalize(raw);
+ const s=' '+n.toLowerCase().replace(/[؟?!.,]/g,' ')+' ';
+ let m;
+ /* yaad / memory */
+ if(m=raw.match(/(?:yaad rakho|yaad kar lo|note kar lo ke)\s+(.+)/i)){
+  A.facts.push(m[1].trim());if(A.facts.length>40)A.facts=A.facts.slice(-40);saveA();
+  return {ok:1,text:'Yaad kar liya: "'+m[1].trim()+'" — ab har jawab mein ye baat yaad rahegi.'};
+ }
+ if(has(s,'kya yaad hai','meri yaad','memory dikhao','yaad wali baatein')){
+  return {ok:1,text:A.facts.length?'Mujhe ye baatein yaad hain:\n'+A.facts.map((f,i)=>(i+1)+'. '+f).join('\n'):'Abhi koi khaas baat yaad nahi ki. Bolo "yaad rakho …" to hamesha yaad rakhungi.'};
+ }
+ if(has(s,'yaad bhool jao','memory saaf','sab bhool jao')){A.facts=[];saveA();return {ok:1,text:'Saari yaad saaf kar di.'}}
+ if(m=raw.match(/mera naam\s+(.+?)\s+hai/i)){A.facts.push('User ka naam '+m[1].trim()+' hai');saveA();
+  return {ok:1,text:'Theek hai '+m[1].trim()+', naam yaad kar liya.'}}
+ if(m=raw.match(/(?:hamesha|custom instruction|hidayat)\s*[:\-]?\s*(.+)/i)&&has(s,'hamesha','hidayat','instruction')){
+  A.custom=m[1].trim();saveA();return {ok:1,text:'Hidayat save kar li — ab har jawab isi tarah dungi: "'+A.custom+'"'};
+ }
+ if(m=raw.match(/project\s+(?:banao|shuru karo|set karo)\s+(.+)/i)){A.project=m[1].trim();saveA();
+  return {ok:1,text:'Project shuru kar diya: "'+A.project+'" — ab har kaam isi ke hisaab se hoga. Band karna ho to bolo "project band karo".'}}
+ if(has(s,'project band')){A.project='';saveA();return {ok:1,text:'Project band kar diya.'}}
+ /* salaam / baat */
+ if(/^\s*(hello|hi|hey|salaam|assalam|aoa|adaab|namaste)\b/i.test(n)&&n.length<40)
+  return {ok:1,text:'Wa-Alaikum-Salaam! Main Jay, hazir hoon. Bolo — sawal poochho ya kaam do, khud kar dungi.'};
+ if(has(s,'kaisi ho','kesi ho','kya haal','kaise ho'))return {ok:1,text:'Main bilkul theek hoon, shukriya! Tum sunao — aaj kya kaam karna hai?'};
+ if(has(s,'tum kaun','tum kon','tumhara naam','apna naam'))return {ok:1,text:'Main Jay hoon — Sky ka ek hi agent. Dimagh bhi mera, haath bhi mere: sawal ka jawab bhi deti hoon aur kaam bhi khud karti hoon.'};
+ if(has(s,'shukriya','thanks','thank you')&&n.length<40)return {ok:1,text:'Khushi hui! Aur koi kaam ho to bolo.'};
+ if(has(s,'allah hafiz','khuda hafiz'))return {ok:1,text:'Allah Hafiz! Jab zaroorat ho, main yahin hoon.'};
+ if(has(s,'kya kar sakti','kya kya kar','sab kuch batao','features','madad karo')&&n.length<60)
+  return {ok:1,text:'Main ek hi agent mein ye sab karti hoon:\n• Har sawal ka jawab — asal AI dimagh se\n• Kaam khud karna — note, task, timer, reminder, hisaab, paisa\n• Site kholna aur search — "daraz par jacket search karo"\n• Plan bana kar task add karna — "aaj ka plan banao"\n• Likhai — application, CV, email, caption, script\n• Tasveer/poster banana, photo/screen dekh kar batana\n• File parh kar jawab, code chalana, data hisaab\n• Mausam, dollar rate, khabrein, translate\n• Yaad rakhna — "yaad rakho …"\nBas bolo, ho jayega.'};
+ /* waqt / tareekh */
+ if(has(s,'time kya','waqt kya','kitne baje','aaj kya din','tareekh kya','date kya'))
+  return {ok:1,text:'Abhi '+new Date().toLocaleTimeString('en-PK',{hour:'numeric',minute:'2-digit'})+' baje hain, '+new Date().toLocaleDateString('en-PK',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.'};
+ /* note / task / list */
+ if(m=n.match(/(?:note|yaad-dihani note)\s+(?:banao|likho|add karo)\s+(.+)/i)){addNote(m[1]);return {ok:1,text:'Note save kar diya: "'+m[1]+'"'}}
+ if(m=n.match(/task\s+(?:add karo|banao|likho)\s+(.+)/i)){addTask(m[1]);return {ok:1,text:'Task add kar diya: "'+m[1]+'"'}}
+ if(m=raw.match(/(?:shopping list|list banao|fehrist)\s*[:\-]?\s*(.+)/i)){
+  const items=m[1].split(/,|،|\baur\b/).map(x=>x.trim()).filter(Boolean);
+  if(items.length>1){items.forEach(i=>addTask('Lena hai: '+i));
+   return {ok:1,text:'List bana kar '+items.length+' task add kar diye:\n'+items.map(i=>'• '+i).join('\n')}}
+ }
+ if(has(s,'task dikhao','kaam dikhao','mere task')){show('work');
+  const t=(typeof tasks!=='undefined'?tasks:[]).filter(x=>!x.done);
+  return {ok:1,text:t.length?'Baaki kaam ye hain:\n'+t.map((x,i)=>(i+1)+'. '+x.text).join('\n'):'Koi baaki task nahi — sab ho gaya, shabash!'}}
+ if(has(s,'note dikhao','mere note')){show('work');
+  const t=(typeof notes!=='undefined'?notes:[]);
+  return {ok:1,text:t.length?'Tumhare note:\n'+t.slice(0,12).map((x,i)=>(i+1)+'. '+x).join('\n'):'Koi note nahi hai.'}}
+ /* reminder / timer */
+ if(m=n.match(/(\d+)\s*(minute|min|second|sec|ghanta|hour)\s*(?:baad)?\s*(?:yaad dilao|reminder|yaad karana)?\s*(.*)/i)&&has(s,'yaad','reminder')){
+  let mins=+m[1];if(/second|sec/.test(m[2]))mins=mins/60;if(/ghanta|hour/.test(m[2]))mins*=60;
+  const what=(m[3]||'').replace(/^(ke|ki|ka)\s+/,'').trim()||'Yaad-dihani';
+  try{rems.push({text:what,at:Date.now()+mins*60000});store.set('rems',rems);renderRems()}catch(e){}
+  try{askNotify()}catch(e){}
+  return {ok:1,text:m[1]+' '+m[2]+' baad yaad dila dungi: "'+what+'"'};
+ }
+ if((m=s.match(/(\d+)\s*(minute|min|second|sec|ghanta|hour)/))&&has(s,'timer')){
+  let mins=+m[1];if(/second|sec/.test(m[2]))mins=mins/60;if(/ghanta|hour/.test(m[2]))mins*=60;
+  startTimer(mins);return {ok:1,text:m[1]+' '+m[2]+' ka timer laga diya — upar gin-ti chal rahi hai.'};
+ }
+ if(has(s,'timer band','timer roko')){try{stopTimer()}catch(e){}return {ok:1,text:'Timer band kar diya.'}}
+ /* paisa */
+ if(m=n.match(/(?:aamdani|income|aaya|mile)\s*(?:rs|rupees?)?\s*(\d[\d,]*)\s*(.*)/i)&&has(s,'aamdani','income')){
+  addMoney(1,num(m[1]),m[2]||'Aamdani');return {ok:1,text:'Aamdani add kar di: '+fmt(num(m[1]))+'. Baaki paisa: '+fmt(moneyBalance().balance)}}
+ if(m=n.match(/(?:kharcha|expense|kharch)\s*(?:rs|rupees?)?\s*(\d[\d,]*)\s*(.*)/i)){
+  addMoney(-1,num(m[1]),m[2]||'Kharcha');return {ok:1,text:'Kharcha add kar diya: '+fmt(num(m[1]))+'. Baaki paisa: '+fmt(moneyBalance().balance)}}
+ if(has(s,'paisa kitna','balance','kitna bacha','hisaab dikhao','paisa dikhao')){
+  const b=moneyBalance();show('money');
+  return {ok:1,text:'Baaki paisa: '+fmt(b.balance)+'\nAamdani kul: '+fmt(b.inc)+' — Kharcha kul: '+fmt(b.exp)}}
+ /* hisaab khaas */
+ if(m=n.match(/(\d[\d,]*)\s*(?:ka|ki|par)?\s*(\d+(?:\.\d+)?)\s*(?:percent|%|feesad)/i)){
+  const a=num(m[1]),p=parseFloat(m[2]),d=a*p/100;
+  return {ok:1,text:fmt(a)+' ka '+p+'% = '+fmt(d)+'\nDiscount ke baad: '+fmt(a-d)}}
+ if(m=n.match(/(?:khareed|buy|cost)\s*(\d[\d,]*).*?(?:bech|sell|sale)\s*(\d[\d,]*)/i)){
+  const b=num(m[1]),v=num(m[2]),p=v-b;
+  return {ok:1,text:'Munafa: '+fmt(p)+' ('+(b?(p/b*100).toFixed(1):0)+'%)'+(p<0?' — ye nuqsan hai, rate barhao ya khareed sasti karo.':'')}}
+ if(m=n.match(/qist.*?(\d[\d,]*).*?(\d+)\s*(?:mahine|month)/i)){
+  const a=num(m[1]),mo=+m[2];return {ok:1,text:'Har mahina qist (bina sood): '+fmt(a/mo)+'\nKul: '+fmt(a)+' — '+mo+' mahine.'}}
+ let math=n.replace(/kitna hua|kitne hue|hisaab|jawab|=/gi,'')
+  .replace(/\bplus\b|\bjama\b/gi,'+').replace(/\bminus\b|\bmanfi\b/gi,'-')
+  .replace(/\bzarb\b|\bmultiply\b/gi,'*').replace(/\btaqseem\b|\bdivide\b/gi,'/').trim();
+ if(/^[\d\s+\-*/().%]+$/.test(math)&&/\d/.test(math)&&/[+\-*/]/.test(math)){
+  try{const v=Function('"use strict";return('+math.replace(/%/g,'/100')+')')();
+   if(isFinite(v))return {ok:1,text:math+' = '+(Math.round(v*100)/100).toLocaleString('en-PK')}}catch(e){}
+ }
+ /* mausam / rate */
+ if(has(s,'mausam','weather','barish hogi','garmi kitni'))return {ok:1,text:await weather14()};
+ if(has(s,'dollar','currency','pound rate','euro rate','rate kya hai'))return {ok:1,text:await currency14()};
+ /* tasveer / poster */
+ if(m=raw.match(/(?:poster banao|poster bana do)\s*[:\-]?\s*(.+)/i)){
+  const img=makePoster(m[1]);return {ok:1,text:'Poster bana diya — neeche hai, dabaa kar save kar lo.',img};
+ }
+ if(m=raw.match(/(?:tasveer banao|image banao|photo banao|drawing banao|tasveer bana do)\s*[:\-]?\s*(.+)/i)){
+  const prompt=m[1].trim();
+  const url='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=1024&height=1024&seed='+Math.floor(Math.random()*99999)+'&nologo=true';
+  return {ok:1,text:'Tasveer bana rahi hoon: "'+prompt+'" — neeche aa jayegi, thoda intezaar karo. Agar na aaye to 1 minute baad dobara bolo (muft tasveer ki limit hoti hai).',img:url};
+ }
+ /* canvas / document */
+ if(m=raw.match(/(?:canvas|document|dastaveez)\s*(?:mein|par)?\s*(?:likho|banao)\s*[:\-]?\s*(.+)/i)){
+  openCanvas(m[1].slice(0,60),m[1]);
+  return {ok:1,text:'Canvas khol diya — wahan likha hai, badal sakte ho, download/print bhi ho jayega.'};
+ }
+ if(has(s,'canvas kholo','canvas dikhao')){openCanvas();return {ok:1,text:'Canvas khol diya.'}}
+ /* code chalao */
+ if(m=raw.match(/code chalao\s*[:\-]?\s*([\s\S]+)/i)){
+  const logs=[];const fake={log:(...a)=>logs.push(a.join(' '))};
+  try{
+   const fn=new Function('console','"use strict";'+m[1]);
+   const out=fn(fake);
+   return {ok:1,text:'Code chal gaya.\n'+(logs.length?'Output:\n'+logs.join('\n'):'')+(out!==undefined?'\nNatija: '+String(out):'')};
+  }catch(e){return {ok:1,text:'Code mein ghalti hai: '+e.message+'\nBolo to theek karke dungi.'}}
+ }
+ /* data hisaab (sources csv) */
+ if(has(s,'data ka hisaab','csv ka hisaab','data analysis','file ka hisaab')){
+  const src=A.sources.find(x=>/\.csv/i.test(x.name))||A.sources[0];
+  if(!src)return {ok:1,text:'Pehle file lagao — neeche "File" button se CSV/text file do, phir hisaab kar dungi.'};
+  const rows=src.text.trim().split(/\n/).filter(Boolean);
+  const head=rows[0].split(/[,;\t]/).map(x=>x.trim());
+  const sums=head.map((h,i)=>{let sum=0,cnt=0;rows.slice(1).forEach(r=>{const v=parseFloat((r.split(/[,;\t]/)[i]||'').replace(/[^0-9.\-]/g,''));if(!isNaN(v)){sum+=v;cnt++}});return cnt?h+': kul '+Math.round(sum*100)/100+' ('+cnt+' adad, ausat '+(Math.round(sum/cnt*100)/100)+')':null}).filter(Boolean);
+  return {ok:1,text:'**'+src.name+'** ka hisaab:\nLinein: '+(rows.length-1)+'\nColumn: '+head.join(', ')+(sums.length?'\n'+sums.join('\n'):'')};
+ }
+ /* screen / tool */
+ if(has(s,'tools kholo','tool dikhao')){show('tools');return {ok:1,text:'Tools khol diye — jo chahiye chuno, ya bolo main khol dun.'}}
+ if(has(s,'setting kholo','settings')){show('set');return {ok:1,text:'Setting khol di.'}}
+ if(has(s,'ghar kholo','home kholo','pehli screen')){show('home');return {ok:1,text:'Ghar wali screen par aa gaye.'}}
+ try{
+  const tool=(typeof TOOLS!=='undefined'?TOOLS:[]).find(t=>s.includes(' '+t[0].toLowerCase())&&has(s,'kholo','chalao','banao'));
+  if(tool){tool[1]();return {ok:1,text:tool[0]+' khol diya — upar hai.'}}
+ }catch(e){}
+ /* password / qr / whatsapp link */
+ if(has(s,'password banao','mazboot password')){
+  const cs='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';let p='';
+  const a=new Uint32Array(16);crypto.getRandomValues(a);a.forEach(x=>p+=cs[x%cs.length]);
+  return {ok:1,text:'Mazboot password: `'+p+'`\nKisi ko mat bhejna, note mein save kar lo.'};
+ }
+ if(m=raw.match(/qr (?:code )?banao\s+(.+)/i)){
+  return {ok:1,text:'QR bana diya — neeche hai.',img:'https://api.qrserver.com/v1/create-qr-code/?size=440x440&data='+encodeURIComponent(m[1].trim())};
+ }
+ if(m=raw.match(/whatsapp (?:par|message|link)\s*(03\d{9}|\+?92\d{10})\s*(.*)/i)){
+  let num2=m[1].replace(/\D/g,'');if(num2.startsWith('0'))num2='92'+num2.slice(1);
+  return {ok:1,text:'WhatsApp tayyar hai — button dabao, message likha hua milega.',
+   link:{url:'https://wa.me/'+num2+'?text='+encodeURIComponent(m[2]||'Assalam-o-Alaikum'),label:'WhatsApp kholo'}};
+ }
+ /* site / search */
+ const url=intentUrl(raw);
+ if(url){
+  const site=findSite(s);
+  let opened=false;
+  if(!ctx.fromVoice){try{opened=!!window.open(url,'_blank')}catch(e){}}
+  const label=site?site[0]+(has(s,'search')?' search':' kholo'):'Search kholo';
+  if(opened)return {ok:1,text:(site?site[0]:'Search')+(has(s,'search')?' par search kar diya':' khol diya')+'.',link:{url,label:'Dobara kholo'}};
+  return {ok:1,text:'Tayyar hai — neeche wala button dabao, '+(site?site[0]:'search')+' khul jayega.',link:{url,label}};
+ }
+ return null; /* dimagh wala sawal */
+}
+/* ---------- plan: socho, phir khud task banao ---------- */
+async function doPlan(raw){
+ const topic=raw.replace(/aaj ka plan banao|aaj ka plan bana do|mera plan banao|plan banao|plan bana do|aaj ka plan|mera plan/gi,'').trim()||'aaj ka kaam';
+ setStatus('Plan soch rahi hai…',true);
+ const m=pushJay('Plan soch rahi hai…');
+ let ans=await ai14('Mere liye asal, karne wala plan banao: "'+topic+'". Roman Urdu. Pehle 1 line mein maqsad, phir number wale chhote steps (har step ek line, aaj karne wala), aakhir mein pehla kaam jo abhi karna hai. Paisay ki guarantee nahi. 8 steps se zyada nahi.');
+ if(!ans){
+  ans='**Plan: '+topic+'**\n\n1. Maqsad saaf likho — kya hasil karna hai\n2. Pehla chhota kaam chuno jo aaj ho sake\n3. Zaroori cheezein ikathi karo\n4. 25 minute timer laga kar sirf wahi kaam karo\n5. Jo ho gaya wo tick karo, jo reh gaya wo kal ke task mein daalo\n6. Raat ko hisaab aur report dekho\n\nPehla kaam abhi: step 1 likh kar mujhe bhejo.';
+ }
+ m.text=ans;renderChat();setStatus('Tayyar hai — bolo ya likho',false);
+ const steps=ans.split('\n').map(l=>l.match(/^\s*\d+[.)]\s*(.+)/)).filter(Boolean).map(x=>x[1].replace(/\*\*/g,'').trim()).slice(0,8);
+ if(steps.length){steps.forEach(st=>addTask(st));
+  pushJay('Plan ke '+steps.length+' steps task mein add kar diye — "task dikhao" bolo to list aa jayegi. Pehla step abhi shuru karo, main saath hoon.');}
+ if(ttsOn)speak2(ans);
+ return ans;
+}
+async function deepResearch(raw){
+ const q=raw.replace(/deep research|gehri tehqeeq|tehqeeq karo|research karo/gi,'').trim()||raw;
+ setStatus('Gehri tehqeeq ho rahi hai…',true);
+ const m=pushJay('Gehri tehqeeq ho rahi hai — web se maloomat la rahi hoon…');
+ const facts=await webFacts(q);
+ let ans=null;
+ if(facts.length){
+  ans=await ai14('Is sawal par gehri tehqeeq wali report Roman Urdu mein do: "'+q+'".\nNeeche web maloomat hai, inhi par bunyaad rakho, jhooti baat nahi:\n'+facts.join('\n').slice(0,3200)+'\nReport: pehle khulasa, phir aham baatein number mein, phir tumhare liye matlab/action, aakhir mein sources ke naam.');
+ }
+ if(!ans)ans=facts.length?'**Tehqeeq: '+q+'**\n\n'+facts.join('\n\n'):'Is par web se pakki maloomat nahi mili. Sawal thoda saaf karke dobara poochho, ya internet check karo.';
+ m.text=ans;renderChat();setStatus('Tayyar hai — bolo ya likho',false);
+ if(ttsOn)speak2(ans);
+ return ans;
+}
+/* ---------- Canvas (document) ---------- */
+function openCanvas(title,text){
+ let d=$id('canvasDrawer');
+ if(!d){
+  d=document.createElement('div');d.className='canvasdrawer';d.id='canvasDrawer';
+  d.innerHTML='<div class="back"></div><div class="panel"><h3 style="margin:4px 0">Canvas — document</h3>'+
+   '<input id="cvTitle" placeholder="Document ka naam">'+
+   '<textarea id="cvText" placeholder="Yahan likho… ya Jay se kaho likh de"></textarea>'+
+   '<div class="rowb"><button id="cvImprove">Jay se behtar karao</button><button id="cvLong">Lamba karo</button>'+
+   '<button id="cvShort">Chhota karo</button><button id="cvCopy">Copy</button>'+
+   '<button id="cvDown">Download</button><button id="cvPrint">Print / PDF</button>'+
+   '<button id="cvNote">Note save</button><button id="cvClose">Band karo</button></div>'+
+   '<div style="font-size:13px;opacity:.8">Canvas ka likha khud save hota hai — band karke dobara kholo, wahi milega.</div></div>';
+  document.body.appendChild(d);
+  d.querySelector('.back').onclick=()=>d.classList.remove('on');
+  $id('cvClose').onclick=()=>d.classList.remove('on');
+  const save=()=>{A.canvas={title:$id('cvTitle').value,text:$id('cvText').value};saveA()};
+  $id('cvTitle').oninput=save;$id('cvText').oninput=save;
+  const aiEdit=async(instr)=>{
+   const cur=$id('cvText').value.trim();if(!cur){toast('Pehle kuch likho');return}
+   toast('Jay likh rahi hai…');
+   const out=await ai14(instr+'\n\n---\n'+cur.slice(0,4000));
+   if(out){$id('cvText').value=out;save();toast('Ho gaya')}else toast('Online dimagh band hai, dobara try karo');
+  };
+  $id('cvImprove').onclick=()=>aiEdit('Is likhai ko behtar, saaf aur asar wala bana do. Roman Urdu rakho. Sirf behtar wala text do:');
+  $id('cvLong').onclick=()=>aiEdit('Is likhai ko tafseel se lamba kar do, Roman Urdu mein. Sirf naya text do:');
+  $id('cvShort').onclick=()=>aiEdit('Is likhai ko chhota aur saaf kar do, matlab wahi rahe. Sirf naya text do:');
+  $id('cvCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($id('cvText').value);toast('Copy ho gaya')};
+  $id('cvDown').onclick=()=>{
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob([$id('cvText').value],{type:'text/plain'}));
+   a.download=($id('cvTitle').value||'sky-document')+'.txt';a.click();
+  };
+  $id('cvPrint').onclick=()=>{
+   const w=window.open('','_blank');
+   w.document.write('<html><head><title>'+esc($id('cvTitle').value||'Sky')+'</title><style>body{font-family:sans-serif;padding:36px;line-height:1.8;white-space:pre-wrap}</style></head><body><h1>'+esc($id('cvTitle').value||'')+'</h1>'+esc($id('cvText').value)+'<script>window.print()<\/script><\/body><\/html>');
+   w.document.close();
+  };
+  $id('cvNote').onclick=()=>{addNote(($id('cvTitle').value?($id('cvTitle').value+': '):'')+$id('cvText').value.slice(0,500));toast('Note save ho gaya')};
+ }
+ if(title!==undefined)$id('cvTitle').value=title;
+ if(text!==undefined)$id('cvText').value=text;
+ if(title===undefined&&A.canvas){$id('cvTitle').value=A.canvas.title||'';$id('cvText').value=A.canvas.text||''}
+ A.canvas={title:$id('cvTitle').value,text:$id('cvText').value};saveA();
+ d.classList.add('on');
+}
+/* ---------- File / Sources (Notebook) ---------- */
+async function readFile14(f){
+ if(/\.pdf$/i.test(f.name)){
+  try{
+   if(!window.pdfjsLib){
+    await new Promise((res,rej)=>{const sc=document.createElement('script');
+     sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+     sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+   }
+   const buf=await f.arrayBuffer();
+   const pdf=await window.pdfjsLib.getDocument({data:buf}).promise;
+   let txt='';
+   for(let i=1;i<=Math.min(pdf.numPages,20);i++){
+    const page=await pdf.getPage(i);const tc=await page.getTextContent();
+    txt+=tc.items.map(x=>x.str).join(' ')+'\n';
+   }
+   return txt;
+  }catch(e){return ''}
+ }
+ try{return await f.text()}catch(e){return ''}
+}
+async function addFiles(files){
+ let added=0;
+ for(const f of files){
+  const txt=await readFile14(f);
+  if(txt&&txt.trim()){
+   A.sources=A.sources.filter(x=>x.name!==f.name);
+   A.sources.push({name:f.name,text:txt.slice(0,24000)});
+   added++;
+  }
+ }
+ if(A.sources.length>6)A.sources=A.sources.slice(-6);
+ saveA();
+ if(added)pushJay(added+' file parh li aur yaad kar li: '+A.sources.map(x=>x.name).join(', ')+'\nAb is file ke baray mein kuch bhi poochho, ya bolo "file ka khulasa do" / "audio overview sunao".');
+ else pushJay('File parhi nahi ja saki. Text, CSV, JSON ya PDF file do.');
+}
+/* ---------- Screen / Camera dekhna ---------- */
+async function grabFrame(stream){
+ const v=document.createElement('video');v.srcObject=stream;v.muted=true;
+ await v.play();await sleep(700);
+ const c=document.createElement('canvas');
+ const sc=Math.min(1,900/(v.videoWidth||900));
+ c.width=(v.videoWidth||900)*sc;c.height=(v.videoHeight||600)*sc;
+ c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+ stream.getTracks().forEach(t=>t.stop());
+ return c.toDataURL('image/jpeg',.82);
+}
+async function screenLook(){
+ try{
+  toast('Screen chuno jo Jay ko dikhani hai');
+  const stream=await navigator.mediaDevices.getDisplayMedia({video:true});
+  const img=await grabFrame(stream);
+  pushMsg('me','Meri screen dekho');
+  chat[chat.length-1].img=img;renderChat();
+  await answerAI('Is screen mein kya hai? Roman Urdu mein batao, aur agar koi ghalti ya kaam nazar aaye to wo bhi batao.',img);
+ }catch(e){pushJay('Screen nahi mili — ijazat do to main dekh kar bata dungi. Photo laga kar bhi poochh sakte ho.')}
+}
+async function cameraLook(){
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+  const img=await grabFrame(stream);
+  pushMsg('me','Camera se dekho');
+  chat[chat.length-1].img=img;renderChat();
+  await answerAI('Is photo mein kya hai? Roman Urdu mein tafseel se batao.',img);
+ }catch(e){pushJay('Camera nahi khula — ijazat do, ya photo laga kar poochho.')}
+}
+/* ---------- Live Voice (bol kar baat, lagatar) ---------- */
+let liveOn=false,liveRec=null;
+async function liveLoop(){
+ while(liveOn){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){pushJay('Live voice ke liye Chrome chahiye.');liveOn=false;break}
+  const heard=await new Promise(res=>{
+   try{
+    liveRec=new SR();liveRec.lang='ur-PK';liveRec.interimResults=false;liveRec.maxAlternatives=1;
+    setStatus('Live — sun rahi hai, bolo',true);
+    liveRec.onresult=e=>res(e.results[0][0].transcript||'');
+    liveRec.onerror=()=>res('');
+    liveRec.onend=()=>{};
+    liveRec.start();
+   }catch(e){res('')}
+  });
+  if(!liveOn)break;
+  if(!heard.trim()){await sleep(400);continue}
+  await agentSend(heard,true);
+ }
+ setStatus('Tayyar hai — bolo ya likho',false);
+ const b=$id('liveBtn');if(b)b.classList.remove('on');
+}
+/* ---------- Agent ka asal bhejna ---------- */
+let busy14=false;
+async function agentSend(text,fromVoice){
+ text=String(text||'').trim();
+ /* photo lagi ho to wo bhi */
+ let img=null;
+ const prev=$id('attPrev'),attImg=$id('attImg');
+ if(prev&&prev.classList.contains('on')&&attImg&&attImg.src&&attImg.src.startsWith('data:')){
+  img=attImg.src;prev.classList.remove('on');
+ }
+ if(!text&&!img)return;
+ if(busy14){toast('Ek kaam ho raha hai, zara ruko');return}
+ busy14=true;
+ try{
+  const ta=$id('chatIn');if(ta){ta.value='';ta.style.height='auto'}
+  pushMsg('me',text||'Is photo ko dekho');
+  if(img){chat[chat.length-1].img=img;renderChat()}
+  if(A.temp){/* temporary chat: yaad mein save nahi */}
+  const s=' '+normalize(text).toLowerCase()+' ';
+  if(img&&!has(s,'note','task','timer')){await answerAI(text||'Is photo mein kya hai? Roman Urdu mein batao.',img);return}
+  if(has(s,'deep research','gehri tehqeeq','tehqeeq karo','research karo')){await deepResearch(text);return}
+  if(A.deep&&!img&&!/^(hello|hi|salaam|note|task|timer|yaad rakho)/i.test(text)&&!intentUrl(text)){await deepResearch(text);return}
+  if(has(s,'plan banao','plan bana do','aaj ka plan','mera plan banao')){await doPlan(text);return}
+  if(has(s,'audio overview','sunao khulasa','bol kar khulasa')){
+   const src=A.sources.length?A.sources.map(x=>x.name+': '+x.text.slice(0,2500)).join('\n'):'';
+   const ans=await answerAI('Is ka bol kar sunane wala khulasa Roman Urdu mein do, dost ki tarah, 1 minute ka:\n'+(src||text));
+   await speak2(ans);return;
+  }
+  if(has(s,'file ka khulasa','khulasa do','summary do','summarize')){
+   if(!A.sources.length&&text.length<40){pushJay('Pehle file lagao (neeche File button), ya text yahin likh kar bhejo — khulasa kar dungi.');return}
+   await answerAI('Khulasa Roman Urdu mein do, aham baatein number mein:\n'+text);return;
+  }
+  /* multi-step agent */
+  const steps=splitSteps(text);
+  const results=[];
+  let needAI=null;
+  for(const step of steps){
+   const r=await execStep(step,{fromVoice});
+   if(r)results.push(r);
+   else needAI=needAI?needAI+' phir '+step:step;
+  }
+  if(results.length){
+   if(steps.length>1||results.length>1){
+    const body='Kaam ho gaya:\n'+results.map(r=>'✓ '+r.text).join('\n');
+    const link=(results.find(r=>r.link)||{}).link;
+    const im=(results.find(r=>r.img)||{}).img;
+    pushJay(body,link,im);
+    if(ttsOn||liveOn)await speak2(body);
+   }else{
+    const r=results[0];
+    pushJay(r.text,r.link,r.img);
+    if(ttsOn||liveOn)await speak2(r.text);
+   }
+  }
+  if(needAI){
+   /* agent khud soch kar jawab + agar kaam banta ho to kar bhi de */
+   const ans=await answerAI(needAI);
+   /* jawab mein steps hon aur user ne karne ko kaha ho to task bana do */
+   if(has(s,'kar do','bana do','shuru karo','add karo')&&ans){
+    const st=ans.split('\n').map(l=>l.match(/^\s*\d+[.)]\s*(.+)/)).filter(Boolean).map(x=>x[1].replace(/\*\*/g,'').trim()).slice(0,6);
+    if(st.length>=2){st.forEach(x=>addTask(x));pushJay('In steps ko task mein bhi add kar diya hai — ek ek karke tick karte jao.')}
+   }
+  }
+ }catch(e){
+  try{pushJay('Ek ghalti ho gayi, dobara bolo — main phir koshish karti hoon.')}catch(_){}
+ }finally{busy14=false;setStatus('Tayyar hai — bolo ya likho',false)}
+}
+/* ---------- UI: agent bar + Sab Kuch panel ---------- */
+function prefill(t){const ta=$id('chatIn');if(ta){ta.value=t;ta.focus();ta.dispatchEvent(new Event('input'))}}
+window.skyFeat=function(name){
+ try{closeModal()}catch(e){}
+ const F={
+  agent:()=>prefill('Aaj ka plan banao aur task add karo'),
+  deep:()=>prefill('Deep research karo: '),
+  canvas:()=>openCanvas(),
+  image:()=>prefill('Tasveer banao '),
+  poster:()=>prefill('Poster banao '),
+  live:()=>toggleLive(),
+  file:()=>{const f=$id('file14');if(f)f.click()},
+  screen:()=>screenLook(),
+  camera:()=>cameraLook(),
+  memory:()=>agentSend('kya yaad hai'),
+  project:()=>prefill('Project banao '),
+  custom:()=>prefill('Hamesha '),
+  audio:()=>agentSend('Audio overview sunao'),
+  data:()=>agentSend('Data ka hisaab karo'),
+  code:()=>prefill('Code chalao: console.log(500+250)'),
+  temp:()=>toggleTemp(),
+  research2:()=>prefill('Deep research karo: online paisa kamana'),
+  write:()=>prefill('Ek achi si application likh do'),
+  translate:()=>prefill('Is ka English mein tarjuma karo: '),
+  plan:()=>agentSend('Aaj ka plan banao')
+ };
+ if(F[name])F[name]();
+};
+function toggleTemp(){
+ A.temp=!A.temp;saveA();paintBar();
+ if(A.temp)pushJay('Temporary chat on — ye baatein yaad mein save nahi hongi. Band karne par chat saaf ho jayegi.');
+ else{try{clearChat()}catch(e){}pushJay('Temporary chat band, chat saaf kar di. Ab normal chat hai.')}
+}
+function toggleLive(){
+ liveOn=!liveOn;
+ const b=$id('liveBtn');if(b)b.classList.toggle('on',liveOn);
+ if(liveOn){pushJay('Live voice on — bolo, main sun kar jawab dungi, phir khud sunna shuru kar dungi. Band karne ke liye Live button dobara dabao.',false);liveLoop()}
+ else{try{liveRec&&liveRec.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+}
+function paintBar(){
+ const bar=$id('agentbar');if(!bar)return;
+ bar.querySelectorAll('[data-tog]').forEach(b=>{
+  const k=b.dataset.tog;
+  b.classList.toggle('on',k==='web'?A.web:k==='deep'?A.deep:k==='temp'?A.temp:false);
+ });
+ const sel=$id('presetSel');if(sel)sel.value=A.preset;
+}
+function buildUI14(){
+ const home=$id('scr-home');if(!home||$id('agentbar'))return;
+ const bar=document.createElement('div');bar.className='agentbar';bar.id='agentbar';
+ bar.innerHTML=
+  '<select id="presetSel" title="Mahir dost (Gem/GPT)">'+
+   Object.keys(PRESETS).map(k=>'<option value="'+k+'">'+esc(PRESETS[k][0])+'</option>').join('')+'</select>'+
+  '<button data-f="agent">Agent plan</button>'+
+  '<button data-tog="deep">Deep Research</button>'+
+  '<button data-tog="web">Web</button>'+
+  '<button data-f="canvas">Canvas</button>'+
+  '<button data-f="image">Tasveer</button>'+
+  '<button id="liveBtn">Live Voice</button>'+
+  '<button data-f="file">File</button>'+
+  '<button data-f="screen">Screen</button>'+
+  '<button data-tog="temp">Temporary</button>'+
+  '<button id="sabBtn"><b>Sab Kuch</b></button>';
+ const chatbox=home.querySelector('.chatbox');
+ home.insertBefore(bar,chatbox);
+ const file=document.createElement('input');file.type='file';file.id='file14';file.multiple=true;
+ file.accept='.txt,.md,.csv,.json,.pdf,text/*,application/pdf';file.style.display='none';
+ document.body.appendChild(file);
+ file.onchange=()=>{if(file.files.length)addFiles([...file.files]);file.value=''};
+ bar.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>window.skyFeat(b.dataset.f));
+ bar.querySelectorAll('[data-tog]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.tog;
+  if(k==='web'){A.web=!A.web;saveA();toast(A.web?'Web maloomat on':'Web maloomat off')}
+  if(k==='deep'){A.deep=!A.deep;saveA();toast(A.deep?'Deep Research on — sawal par gehri tehqeeq hogi':'Deep Research off');
+   if(A.deep)prefill('Deep research karo: ')}
+  if(k==='temp')toggleTemp();
+  paintBar();
+ });
+ $id('liveBtn').onclick=toggleLive;
+ $id('presetSel').onchange=e=>{A.preset=e.target.value;saveA();
+  toast(PRESETS[A.preset][0]+' aa gaya');pushJay('Ab main "'+PRESETS[A.preset][0]+'" hoon. Bolo, kya kaam hai?',false)};
+ $id('sabBtn').onclick=()=>{
+  const items=[
+   ['agent','Agent','Plan bana kar khud kaam kare, task add kare'],
+   ['deep','Deep Research','Web se gehri tehqeeq, report bana kar de'],
+   ['canvas','Canvas','Document likho, behtar karao, download/print'],
+   ['image','Tasveer banana','Bolo kaisi tasveer chahiye, bana dungi'],
+   ['poster','Poster','Naam/rate wala poster foran banao'],
+   ['live','Live Voice','Bol kar lagatar baat, haath lagaye baghair'],
+   ['file','File / Notebook','PDF, CSV, text parh kar jawab doon'],
+   ['screen','Screen dekhna','Apni screen dikhao, main parh kar bataun'],
+   ['camera','Camera','Camera se photo le kar bataun kya hai'],
+   ['memory','Memory','Jo yaad rakha hai wo dekho'],
+   ['project','Project','Ek project set karo, sab kaam usi hisaab se'],
+   ['custom','Meri Hidayat','Hamesha kaisay jawab dun, ye set karo'],
+   ['audio','Audio Overview','File/baat ka bol kar khulasa sunao'],
+   ['data','Data Hisaab','CSV file ka kul, ausat, ginti'],
+   ['code','Code Chalana','JavaScript code yahin chala kar natija'],
+   ['write','Likhai','Application, CV, email, caption, script'],
+   ['translate','Tarjuma','Urdu/English tarjuma foran'],
+   ['plan','Aaj Ka Plan','Din ka plan + task khud add'],
+   ['temp','Temporary Chat','Baatein save nahi hongi'],
+   ['research2','Paisa Research','Online kamai par tehqeeq']
+  ];
+  openModal('Sky — Sab Kuch, Ek Agent',
+   '<div style="font-size:13.5px;line-height:1.6">ChatGPT aur Gemini wali sab kaam ki cheezein ek hi agent mein. Jo chahiye dabao, ya chat mein bol do.</div>'+
+   '<div class="featgrid">'+items.map(i=>'<button onclick="skyFeat(\''+i[0]+'\')"><b>'+i[1]+'</b>'+i[2]+'</button>').join('')+'</div>'+
+   '<div style="font-size:12.5px;opacity:.75;line-height:1.6">Sach baat: Sky browser mein chalta hai. Poore PC ke program khud click karna Jay PC Tez (Setting → PC Control) laptop par karta hai. Muft AI par sawal jata hai — password, CNIC ya bank ki baat chat mein mat likho.</div>');
+ };
+ paintBar();
+ /* chips agent wale */
+ const chips=$id('chips');
+ if(chips){
+  const C=['Aaj ka plan banao','Deep research karo: Shopify store','Note banao rate check karna phir task add karo store check','Tasveer banao laal jacket ki photo','500 + 250 kitna hua','Mausam kaisa hai','Yaad rakho mera store Quetta mein hai','Application likh do'];
+  chips.innerHTML=C.map(c=>'<button class="chip">'+esc(c)+'</button>').join('');
+  chips.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>agentSend(C[i]));
+ }
+ /* setting card */
+ const set=$id('scr-set');
+ if(set&&!$id('agentCard')){
+  const card=document.createElement('div');card.className='card';card.id='agentCard';
+  card.innerHTML='<h3>Sky Agent — poora dimagh</h3>'+
+   '<div class="brainstat" id="agentStat"></div>'+
+   '<div class="row"><button class="btn" id="brainTest">Dimagh test karo</button>'+
+   '<button class="btn ghost" id="memClear">Yaad saaf karo</button></div>'+
+   '<div class="out" id="brainTestOut"></div>'+
+   '<div style="font-size:12.5px;opacity:.75;line-height:1.6;margin-top:8px">Dimagh muft online AI se chalta hai, key ki zaroorat nahi. Apni free Gemini key lagi ho to wo bhi raasta hai. Sawal AI ko jata hai — password/CNIC/bank ki baat mat likho.</div>';
+  set.appendChild(card);
+  const paint=()=>{const el=$id('agentStat');if(el)el.innerHTML=
+   '• Mahir dost: <b>'+esc(PRESETS[A.preset][0])+'</b><br>'+
+   '• Yaad wali baatein: <b>'+A.facts.length+'</b> · Files: <b>'+A.sources.length+'</b><br>'+
+   '• Web maloomat: <b>'+(A.web?'on':'off')+'</b> · Internet: <b>'+(navigator.onLine?'on':'band')+'</b><br>'+
+   '• Project: <b>'+esc(A.project||'koi nahi')+'</b>'};
+  paint();
+  $id('brainTest').onclick=async()=>{
+   $id('brainTestOut').textContent='Dimagh se poochh rahi hoon…';
+   const t0=Date.now();
+   const ans=await ai14('Sirf ek line Roman Urdu mein jawab do: tum kaun ho aur kya kar sakti ho?');
+   $id('brainTestOut').textContent=ans?('Dimagh chal raha hai ('+Math.round((Date.now()-t0)/1000)+' second): '+ans):'Dimagh abhi jawab nahi de raha — internet check karo. Kaam wala hissa (note/task/hisaab) phir bhi chalega.';
+   paint();
+  };
+  $id('memClear').onclick=()=>{A.facts=[];A.sources=[];saveA();paint();toast('Yaad aur files saaf kar di')};
+ }
+ const paintBadge=()=>{const badge=document.querySelector('.logo small');if(badge)badge.textContent='v14';
+  const mn=$id('modelName');if(mn)mn.textContent='Sky Agent'};
+ paintBadge();let _bt=0;const _bi=setInterval(()=>{paintBadge();if(++_bt>15)clearInterval(_bi)},700);
+ if(!store.get('v14seen',false)){
+  store.set('v14seen',true);
+  setTimeout(()=>pushJay('Assalam-o-Alaikum! Ab main ek hi agent hoon — dimagh bhi, haath bhi.\n\nSawal poochho to asal AI se jawab dungi. Kaam do to khud kar dungi: "aaj ka plan banao", "note banao … phir task add karo …", "tasveer banao …", "deep research karo …".\n\nUpar "Sab Kuch" dabao — ChatGPT/Gemini wali sab cheezein wahan hain.',false),600);
+ }
+}
+/* ---------- purani send ki jagah agent ---------- */
+window.sendChat=function(text,fromVoice){agentSend(text,fromVoice)};
+window.skyRedo=function(i){
+ for(let j=i-1;j>=0;j--)if(chat[j].who==='me'){answerAI(chat[j].text);return}
+};
+document.addEventListener('click',e=>{
+ if(e.target&&e.target.id==='stopBtn'){stopGen14=true;e.target.classList.remove('on');setStatus('Tayyar hai — bolo ya likho',false)}
+});
+buildUI14();
+window.skyAgent={send:agentSend,ai:ai14,exec:execStep,split:splitSteps};
+})();
+</script>
+
 </body></html>
