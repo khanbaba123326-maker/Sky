@@ -90,7 +90,7 @@ nav button.on{color:var(--acc)}
 .sheet h3{margin:0 0 12px;font-size:19px}
 .search{margin-top:14px}
 </style></head><body>
-<header><div class="hwrap"><div class="logo">Sky<span>.</span> <small style="font-size:12px;color:var(--mut);font-weight:700">v10</small></div>
+<header><div class="hwrap"><div class="logo">Sky<span>.</span> <small style="font-size:12px;color:var(--mut);font-weight:700">v11</small></div>
 <div class="hclock"><b id="clock">--:--</b><small id="dateLine"></small></div>
 <button class="iconbtn" id="ttsBtn" title="Aawaz on/off">🔊</button>
 <button class="iconbtn" id="themeBtn" title="Rang badlo">◐</button></div></header>
@@ -415,7 +415,8 @@ function waGen(){let n=$('waNum').value.replace(/\D/g,'');if(n.startsWith('0'))n
 window.open('https://wa.me/'+n+'?text='+encodeURIComponent($('waMsg').value),'_blank')}
 function invPrint(){const rows=$('invItems').value.split('\n').filter(Boolean).map(l=>{const p=l.split(',').map(x=>x.trim());
 const q=+p[1]||1,r=+p[2]||0;return{name:p[0],q,r,t:q*r}});const total=rows.reduce((a,b)=>a+b.t,0);
-const w=window.open('','_blank');w.document.write(`<html><head><title>Bill</title><style>body{font-family:sans-serif;padding:34px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:10px;text-align:left}</style></head><body><h1>${esc($('invShop').value||'Bill')}</h1><p>Customer: ${esc($('invCust').value)}<br>Tareekh: ${new Date().toLocaleDateString('en-PK')}</p><table><tr><th>Cheez</th><th>Adad</th><th>Rate</th><th>Kul</th></tr>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.q}</td><td>${fmt(r.r)}</td><td>${fmt(r.t)}</td></tr>`).join('')}</table><h2>Kul: ${fmt(total)}</h2><p>Shukriya! Phir aaiye ga.</p><script>window.print()<\/script></body></html>`);w.document.close()}
+const w=window.open('','_blank');w.document.write(`<html><head><title>Bill</title><style>body{font-family:sans-serif;padding:34px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:10px;text-align:left}</style></head><body><h1>${esc($('invShop').value||'Bill')}</h1><p>Customer: ${esc($('invCust').value)}<br>Tareekh: ${new Date().toLocaleDateString('en-PK')}</p><table><tr><th>Cheez</th><th>Adad</th><th>Rate</th><th>Kul</th></tr>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.q}</td><td>${fmt(r.r)}</td><td>${fmt(r.t)}</td></tr>`).join('')}</table><h2>Kul: ${fmt(total)}</h2><p>Shukriya! Phir aaiye ga.</p><script>window.print()<\/script>
+</body></html>`);w.document.close()}
 function txDo(k){const v=$('txIn').value;
 $('txOut').textContent=k==='up'?v.toUpperCase():k==='low'?v.toLowerCase():`Harf: ${v.length} · Lafz: ${v.trim()?v.trim().split(/\s+/).length:0}`}
 function bmiCalc(){const w=+$('bmiW').value,h=+$('bmiH').value/100;if(!w||!h)return;const b=w/(h*h);
@@ -451,4 +452,136 @@ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swReloaded)r
 navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 renderTasks();renderNotes();renderRems();renderHabits();renderMoney();
 document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();show('home');$('chatIn').focus()}});
-</script></body></html>
+</script>
+<style id="sky-v11">
+/* ===== Sky v11 — bara premium system ===== */
+:root{--bg:#070a14;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--txt:#f5f7ff;--mut:#a7b0c8;--acc:#6d8dff;--pink:#ff6b9d;--ok:#35e0a1;--line:rgba(255,255,255,.11);--grad:linear-gradient(120deg,#6d8dff,#a06bff 45%,#ff6b9d)}
+body.light{--bg:#eef1f9;--card:rgba(255,255,255,.78);--card2:rgba(255,255,255,.95);--txt:#10162b;--mut:#5b657f;--line:rgba(16,22,43,.1)}
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(900px 520px at 12% -10%,rgba(109,141,255,.38),transparent 60%),
+ radial-gradient(800px 500px at 95% 0%,rgba(255,107,157,.28),transparent 60%),
+ radial-gradient(900px 700px at 50% 115%,rgba(53,224,161,.16),transparent 60%),var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(#000,transparent 55%)}
+body.light::after{opacity:.25;background-image:radial-gradient(rgba(16,22,43,.14) 1px,transparent 1px)}
+header{background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(20px) saturate(1.5);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1240px;padding:12px 18px}
+.logo{font-size:32px;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo span{-webkit-text-fill-color:var(--pink)}
+.logo small{-webkit-text-fill-color:var(--mut)}
+.iconbtn{width:46px;height:46px;border-radius:15px;background:var(--card);backdrop-filter:blur(12px);transition:.2s}
+.iconbtn:hover{transform:translateY(-2px);border-color:rgba(160,107,255,.55)}
+main{max-width:1240px;padding:20px 18px 118px}
+.hero,.chatbox,.card,.panel,section.card{background:var(--card);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);border-radius:30px;box-shadow:0 24px 60px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12)}
+.hero{padding:16px;gap:16px}
+@media(min-width:820px){.hero{grid-template-columns:330px 1fr;padding:22px}.stage{height:330px}}
+.stage{border-radius:24px;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.stage::after{content:"";position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);pointer-events:none}
+.hero h1{font-size:clamp(28px,5vw,46px);letter-spacing:-1px;background:linear-gradient(100deg,var(--txt),#b9c6ff 55%,#ffb3cb);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.light .hero h1{background:linear-gradient(100deg,#10162b,#4059c9 60%,#d6417c);-webkit-background-clip:text;background-clip:text}
+.hero p{font-size:16.5px}.hero>div:last-child{display:flex;flex-direction:column;justify-content:center}
+.chip{background:var(--card);backdrop-filter:blur(10px);padding:11px 16px;font-size:14.5px;transition:.18s}
+.chip:hover{transform:translateY(-2px);border-color:rgba(160,107,255,.6)}
+.chatbox{margin-top:16px;overflow:hidden}
+.msgs{height:min(42dvh,440px);padding:18px}
+.msg{font-size:16px;padding:13px 16px;border-radius:20px;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.msg.me{background:var(--grad);border-bottom-right-radius:7px}
+.msg.jay{background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:7px}
+.tile,.tool{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.tile:hover,.tool:hover{transform:translateY(-4px);border-color:rgba(160,107,255,.6);box-shadow:0 16px 34px rgba(0,0,0,.28)}
+.btn,.actbtn{background:var(--grad)!important;color:#fff!important;border:0!important;box-shadow:0 10px 26px rgba(109,141,255,.35)}
+input,textarea,select{background:var(--card2)!important;border:1px solid var(--line)!important;color:var(--txt)!important;border-radius:14px!important}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(160,107,255,.65);outline-offset:1px}
+nav{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(640px,calc(100% - 24px));bottom:14px!important;border-top:0!important;padding:6px;border-radius:26px;background:color-mix(in srgb,var(--bg) 66%,transparent);backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--line);box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.nwrap{max-width:none}nav button{border-radius:19px;transition:.18s;padding:10px 0}
+nav button.on{background:var(--grad);color:#fff}
+#micBtn.rec{background:linear-gradient(120deg,#ff416c,#ff4b2b)!important;color:#fff!important;animation:micpulse 1s ease-in-out infinite}
+@keyframes micpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,65,108,.55)}50%{box-shadow:0 0 0 14px rgba(255,65,108,0)}}
+.voicebar{display:flex;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.voicebar select{flex:1;min-width:170px;padding:10px}
+.voicebar button{padding:10px 14px;border-radius:13px;border:1px solid var(--line);background:var(--card2);color:var(--txt);cursor:pointer;font-weight:700}
+h2{letter-spacing:-.4px}
+@media(max-width:560px){.hclock small{font-size:10.5px}.hclock b{font-size:15px}.logo{font-size:27px}main{padding:14px 12px 112px}.stage{height:215px}.msgs{height:34dvh;min-height:170px}}
+</style>
+<script id="sky-v11-js">
+/* ===== Sky v11 — aawaz theek: sahi female voice, intezaar, saaf bolna ===== */
+(function(){
+let voices=[];
+function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){voices=[]}fillPicker();return voices}
+function score(v){
+ const n=(v.name||'').toLowerCase(),l=(v.lang||'').toLowerCase();let s=0;
+ if(l.startsWith('ur'))s+=60; else if(l.startsWith('hi'))s+=52; else if(l==='en-in')s+=40; else if(l.startsWith('en-gb'))s+=26; else if(l.startsWith('en'))s+=18;
+ if(/female|zira|aria|jenny|neerja|heera|kalpana|swara|veena|priya|ananya|kajal|sonia|natasha|emma|amy|salli|joanna/.test(n))s+=34;
+ if(/natural|neural|online|premium|enhanced/.test(n))s+=16;
+ if(/male|david|ravi|hemant|george|ryan|christopher|eric|guy/.test(n))s-=38;
+ if(v.localService)s+=4;
+ return s}
+function bestVoice(){
+ const saved=store.get('voiceName','');
+ if(saved){const v=voices.find(x=>x.name===saved);if(v)return v}
+ return [...voices].sort((a,b)=>score(b)-score(a))[0]||null}
+function clean(t){return String(t||'')
+ .replace(/https?:\/\/\S+/g,' link ')
+ .replace(/[*_#`>|]/g,' ')
+ .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,' ')
+ .replace(/\bRs\.?\b/g,'rupees').replace(/₹/g,'rupees').replace(/£/g,'pounds').replace(/\$/g,'dollars')
+ .replace(/\s+/g,' ').trim()}
+window.speak=function(text){
+ if(!ttsOn||!('speechSynthesis'in window))return;
+ const say=clean(text);if(!say)return;
+ if(!voices.length)loadVoices();
+ speechSynthesis.cancel();
+ /* lambe jumle chhote hisso mein — aawaz atakti nahi, saaf rehti hai */
+ const parts=say.match(/[^.!?۔]+[.!?۔]*/g)||[say];
+ const v=bestVoice();
+ parts.forEach((part,i)=>{
+  const u=new SpeechSynthesisUtterance(part.trim());
+  if(v){u.voice=v;u.lang=v.lang}else u.lang='hi-IN';
+  u.rate=0.96;u.pitch=1.08;u.volume=1;
+  if(i===0)u.onstart=()=>setStatus('Bol rahi hai',true);
+  if(i===parts.length-1)u.onend=u.onerror=()=>setStatus('Tayyar hai — bolo ya likho',false);
+  speechSynthesis.speak(u)});
+ try{speechSynthesis.resume()}catch(e){}};
+/* voice chunne ki patti chat ke neeche */
+function fillPicker(){
+ const sel=document.getElementById('voiceSel');if(!sel||!voices.length)return;
+ const cur=store.get('voiceName','');
+ const sorted=[...voices].sort((a,b)=>score(b)-score(a)).slice(0,30);
+ sel.innerHTML='<option value="">Jay ki aawaz: khud best chuni hui</option>'+sorted.map(v=>`<option value="${esc(v.name)}" ${v.name===cur?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}
+function addBar(){
+ const box=document.querySelector('.chatbox');if(!box||document.getElementById('voiceSel'))return;
+ const d=document.createElement('div');d.className='voicebar';
+ d.innerHTML='<select id="voiceSel" aria-label="Jay ki aawaz chuno"></select><button id="voiceTest" type="button">Aawaz suno</button>';
+ box.appendChild(d);
+ d.querySelector('#voiceSel').onchange=e=>{store.set('voiceName',e.target.value);speak('Assalam-o-Alaikum! Main Jay hoon. Ye meri aawaz hai, ab saaf sunai degi.')};
+ d.querySelector('#voiceTest').onclick=()=>{if(!ttsOn){ttsOn=true;store.set('tts',true);ttsIcon()}speak('Assalam-o-Alaikum! Main Jay hoon. Bolo, aaj kya kaam karna hai? Main khud kar dungi.')};
+ fillPicker()}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,400);setTimeout(loadVoices,1500)}
+addBar();
+/* mic: Urdu + English dono samajhne ke liye zyada alternatives, beech mein ruke nahi */
+const oldStart=window.startMic;
+window.startMic=function(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){oldStart();return}
+ if(listening){try{rec.stop()}catch(e){}return}
+ try{rec=new SR()}catch(e){oldStart();return}
+ rec.lang='ur-PK';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=3;
+ let gotFinal=false;
+ rec.onstart=()=>{listening=true;$('micBtn').classList.add('rec');setStatus('Sun rahi hai… bolo',true);toast('Bolo, main sun rahi hoon')};
+ rec.onresult=e=>{
+  let best='';
+  for(const r of e.results){let cand=r[0].transcript;
+   for(let i=1;i<r.length;i++){if(/kholo|search|youtube|daraz|note|timer|hello|salaam/i.test(normalize(r[i].transcript))){cand=r[i].transcript;break}}
+   best+=cand}
+  $('chatIn').value=best;
+  if(e.results[e.results.length-1].isFinal&&best.trim()){gotFinal=true;sendChat(best,true)}};
+ rec.onerror=e=>{listening=false;$('micBtn').classList.remove('rec');setStatus('Tayyar hai — bolo ya likho',false);
+  const msgs={'not-allowed':'Mic ki ijazat nahi mili. Browser mein mic Allow karo, phir dobara dabao.','service-not-allowed':'Mic ki ijazat nahi mili. Browser mein mic Allow karo.','no-speech':'Aawaz nahi aayi. Mic ke qareeb bol kar dobara try karo.','audio-capture':'Mic nahi mila. Headphone ya mic check karo.','network':'Aawaz pehchanne ke liye internet chahiye. Internet on karke dobara bolo.','language-not-supported':'Urdu aawaz is device par nahi chalti. Neeche likh kar bhejo.'};
+  if(e.error!=='aborted')jaySay(msgs[e.error]||'Aawaz samajh nahi aayi. Dobara bolo ya likh kar bhejo.')};
+ rec.onend=()=>{listening=false;$('micBtn').classList.remove('rec');if(!gotFinal)setStatus('Tayyar hai — bolo ya likho',false)};
+ try{rec.start()}catch(e){jaySay('Mic shuru nahi ho saka. Dobara dabao.')}};
+$('micBtn').onclick=window.startMic;
+const st=document.getElementById('stage');if(st)st.onclick=()=>window.startMic();
+})();
+</script>
+</body></html>
