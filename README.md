@@ -5,7 +5,7 @@ Mobile aur PC dono ke liye apna system. Ek hi file `index.html` hai, koi install
 Live: https://khanbaba123326-maker.github.io/Sky/
 
 ## Design
-Premium andhera design, asal character ke saath. Andhera mode pehle khulta
+Premium andhera design, asal real-time 3D Jay ke saath — cartoon/tasveer nahi, zinda 3D character: saans leti hai, palak jhapakti hai, bolne par munh hilta hai, nazar aur sar ungli/cursor ke peeche jaata hai, tap karne par haath hila kar salaam karti hai. Emoji sajawat khatam, saaf asal app wala design. Andhera mode pehle khulta
 hai, upar wale button se ujala mode bhi hai. Har cheez par naram animation:
 scroll par ubharna, dabane par jawab, screen badalne par slide.
 

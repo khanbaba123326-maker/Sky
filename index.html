@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sky</title>
+<title>Sky — Mera Apna System</title>
 <meta name="theme-color" content="#0b1026">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1300,6 +1300,286 @@ try{
 })();
 </script>
 <!-- /SKY V7 -->
+
+<!-- Sky v8: real 3D Jay, saaf premium design, fake/cartoon khatam -->
+<style>
+body{background:#0b0c0f!important}
+body.light{background:#f5f5f7!important}
+body::before{background:radial-gradient(900px 480px at 50% -160px,rgba(120,140,190,.10),transparent 62%),var(--pbg)!important}
+body.light::before{background:radial-gradient(900px 480px at 50% -160px,rgba(90,110,170,.08),transparent 62%),var(--pbg)!important}
+.hlogo{font-weight:700;letter-spacing:-.02em}
+#jayLive{transform:none!important;background:#101216}
+#jayStage{height:560px;background:radial-gradient(125% 92% at 50% 16%,#31363f 0%,#1c1f26 52%,#101216 100%)}
+@media(max-width:860px){#jayStage{height:min(66vh,540px)}}
+#jay3d{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:pan-y}
+#jayShade{background:linear-gradient(180deg,rgba(0,0,0,.14),transparent 24%,transparent 62%,rgba(5,6,9,.78) 100%)}
+#jayLoad{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#e8eaf0;z-index:3;transition:opacity .5s}
+#jayLoad.gone{opacity:0;pointer-events:none}
+#jayLoad .ring{width:52px;height:52px;border-radius:50%;border:3px solid rgba(255,255,255,.16);border-top-color:#fff;animation:skySpin .9s linear infinite}
+@keyframes skySpin{to{transform:rotate(360deg)}}
+@keyframes skyHint{0%,78%{opacity:1}100%{opacity:0;visibility:hidden}}
+.hclock b{color:var(--ptxt)!important}
+.hclock span{color:var(--pmut)!important}
+#liveBar{position:relative!important;top:auto!important}
+#jayLoad b{font-size:17px;font-weight:600}
+#jayLoad span{font-size:13.5px;color:rgba(255,255,255,.65)}
+#jayLoad .bar{width:min(240px,64%);height:4px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
+#jayLoad .bar i{display:block;height:100%;width:0;background:#fff;border-radius:4px;transition:width .25s}
+#jayHint{animation:skyHint 7s ease forwards;position:absolute;top:16px;right:18px;z-index:2;background:rgba(10,10,14,.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.85);border-radius:980px;padding:6px 12px;font-size:12px;font-weight:500;pointer-events:none}
+.tile .ic{font-weight:700;font-size:19px;color:var(--ptxt)}
+nav#bottomNav button .ic svg{width:22px;height:22px;display:block;margin:0 auto 2px}
+.iconbtn{font-size:0!important}
+.iconbtn svg{width:20px;height:20px}
+#micBtn{font-size:0!important}
+#micBtn svg{width:23px;height:23px}
+.chip{font-weight:550}
+h2.sec{letter-spacing:-.01em}
+footer{color:var(--pmut)}
+</style>
+<script>
+(function(){
+/* ---- emoji sajawat khatam: saaf asal app wala feel ---- */
+var EMO=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu;
+function stripEmoji(root){
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;
+  while(n=w.nextNode()){
+    if(n.parentElement&&/SCRIPT|STYLE|TEXTAREA/.test(n.parentElement.tagName))continue;
+    if(EMO.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(EMO,'').replace(/\s{2,}/g,' ').replace(/^\s+/,'')}
+    EMO.lastIndex=0;
+  }
+}
+stripEmoji(document.body);
+/* tool tiles: emoji ki jagah pehla harf */
+document.querySelectorAll('.tile').forEach(function(t){
+  var ic=t.querySelector('.ic'),b=t.querySelector('b');
+  if(ic&&b&&!ic.querySelector('img,svg'))ic.textContent=(b.textContent.trim()[0]||'S').toUpperCase();
+});
+/* nav: asal SVG icon */
+var NAVICON={
+ home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+ kaam:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
+ paisa:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.1" fill="currentColor"/>',
+ tools:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+ setting:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>'
+};
+document.querySelectorAll('nav#bottomNav button').forEach(function(b){
+  var ic=b.querySelector('.ic'),p=NAVICON[b.dataset.scr];
+  if(ic&&p)ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+});
+/* header + mic button: SVG */
+var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg>';
+var DOWN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4.5 19.5h15"/></svg>';
+var MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
+var tb=document.getElementById('themeBtn');if(tb)tb.innerHTML=MOON;
+document.querySelectorAll('header .iconbtn').forEach(function(b){
+  if(b.id!=='themeBtn')b.innerHTML=DOWN;
+});
+var mic=document.getElementById('micBtn');if(mic)mic.innerHTML=MIC;
+var logo=document.querySelector('.hlogo');if(logo)logo.textContent='Sky';
+/* stage: purani tasveer wali Jay hatao, asal 3D ke liye jagah banao */
+var card=document.getElementById('jayLive');
+if(card){
+  card.innerHTML='<div id="jayStage">'
+   +'<canvas id="jay3d" role="img" aria-label="Jay — real-time 3D"></canvas>'
+   +'<div id="jayShade"></div>'
+   +'<div id="jayLoad"><div class="ring"></div><b>Jay aa rahi hai</b><div class="bar"><i id="jayLoadBar"></i></div><span id="jayLoadTxt">Real 3D character load ho raha hai…</span></div>'
+   +'<div id="jayTop"><span class="live"><i></i>LIVE</span></div>'
+   +'<div id="jayHint">Ungli ghumao — Jay tumhein dekhegi</div>'
+   +'<div id="jayBar"><div><b>Jay</b><span id="jayLiveStatus">Online hai — bolo, kya kaam hai?</span></div>'
+   +'<div id="jayWave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>';
+}
+window.__skyStripEmoji=stripEmoji;
+setTimeout(function(){stripEmoji(document.body)},900);
+setTimeout(function(){stripEmoji(document.body)},2800);
+setTimeout(function(){stripEmoji(document.body)},5000);
+setInterval(function(){var lb=document.getElementById('liveBar');if(lb)stripEmoji(lb)},1500);
+})();
+</script>
+<script type="importmap">
+{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+
+const stage=document.getElementById('jayStage');
+const canvas=document.getElementById('jay3d');
+const loadBox=document.getElementById('jayLoad');
+const loadBar=document.getElementById('jayLoadBar');
+const loadTxt=document.getElementById('jayLoadTxt');
+const statusEl=document.getElementById('jayLiveStatus');
+
+const MODELS=[
+ 'https://cdn.jsdelivr.net/gh/met4citizen/TalkingHead@main/avatars/avaturn.glb',
+ 'https://three.ws/avatars/default.glb'
+];
+
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.12;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(30,1,.1,100);
+camera.position.set(0,1.50,2.55);
+camera.lookAt(0,1.22,0);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x2a2d36,.85));
+const key=new THREE.DirectionalLight(0xfff2e6,2.6);
+key.position.set(1.8,3,2.6);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);
+key.shadow.camera.left=-1.2;key.shadow.camera.right=1.2;
+key.shadow.camera.top=2.2;key.shadow.camera.bottom=-.2;
+scene.add(key);
+const fill=new THREE.DirectionalLight(0xcfe0ff,.75);fill.position.set(-2.6,1.6,2.2);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xffe3f0,1.7);rim.position.set(-.6,2.6,-2.4);scene.add(rim);
+
+const floor=new THREE.Mesh(new THREE.CircleGeometry(1.6,48),new THREE.ShadowMaterial({opacity:.32}));
+floor.rotation.x=-Math.PI/2;floor.position.y=0.001;floor.receiveShadow=true;scene.add(floor);
+
+function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight;
+  if(!w||!h)return;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h;
+  camera.position.z=w<h?3.05:2.55;
+  camera.updateProjectionMatrix();
+}
+resize();
+new ResizeObserver(resize).observe(stage);
+addEventListener('resize',resize);
+
+let model=null,bones={},base={},morphMeshes=[];
+let lookX=0,lookY=0,tX=0,tY=0,waveUntil=-1,talkAmt=0;
+addEventListener('pointermove',e=>{
+  tX=Math.max(-1,Math.min(1,(e.clientX/innerWidth-.5)*2));
+  tY=Math.max(-1,Math.min(1,(e.clientY/innerHeight-.5)*2));
+},{passive:true});
+canvas.addEventListener('click',()=>{
+  waveUntil=performance.now()/1000+2.4;
+  if(window.charTap)charTap();
+});
+
+function setMorph(name,v){
+  for(const o of morphMeshes){
+    const i=o.morphTargetDictionary[name];
+    if(i!==undefined)o.morphTargetInfluences[i]=v;
+  }
+}
+
+function onModel(gltf){
+  model=gltf.scene;
+  model.traverse(o=>{
+    if(o.isBone){bones[o.name]=o;base[o.name]=o.rotation.clone()}
+    if(o.isMesh){o.frustumCulled=false;o.castShadow=true;
+      if(o.morphTargetDictionary)morphMeshes.push(o)}
+  });
+  scene.add(model);
+  loadBox.classList.add('gone');
+  if(statusEl)statusEl.textContent='Online hai — bolo, kya kaam hai?';
+  window.__sky3dReady=true;
+}
+
+function tryLoad(i){
+  if(i>=MODELS.length){
+    loadTxt.textContent='Character load nahi ho saka — internet check kar ke page refresh karo.';
+    const ring=loadBox.querySelector('.ring');if(ring)ring.style.display='none';
+    return;
+  }
+  const loader=new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  loader.load(MODELS[i],onModel,e=>{
+    if(e.total>0){
+      const p=Math.round(e.loaded/e.total*100);
+      loadBar.style.width=p+'%';
+      loadTxt.textContent='Real 3D character load ho raha hai… '+p+'%';
+    }else if(e.loaded>0){
+      loadTxt.textContent='Real 3D character load ho raha hai… '+(e.loaded/1048576).toFixed(1)+' MB';
+    }
+  },()=>tryLoad(i+1));
+}
+tryLoad(0);
+
+const clock=new THREE.Clock();
+let t=0,nextBlink=1.4,blinkT=-1;
+function animate(){
+  requestAnimationFrame(animate);
+  const dt=Math.min(clock.getDelta(),.05);
+  const homeOn=document.getElementById('scr-home')?.classList.contains('on');
+  if(document.hidden||!homeOn)return;
+  t+=dt;
+  lookX+=(tX-lookX)*Math.min(1,dt*5);
+  lookY+=(tY-lookY)*Math.min(1,dt*5);
+  if(model){
+    const breath=Math.sin(t*1.35);
+    const speaking=document.body.classList.contains('speaking');
+    const listening=document.body.classList.contains('listening');
+    talkAmt+=((speaking?1:0)-talkAmt)*Math.min(1,dt*7);
+    const wave=performance.now()/1000<waveUntil;
+    const la=bones.LeftArm,ra=bones.RightArm,lfa=bones.LeftForeArm,rfa=bones.RightForeArm;
+    const head=bones.Head,neck=bones.Neck,sp1=bones.Spine1,sp2=bones.Spine2,hips=bones.Hips;
+    if(la){la.rotation.x=base.LeftArm.x+1.30+breath*.02;
+           la.rotation.z=base.LeftArm.z+Math.sin(t*.8)*.02}
+    if(ra){
+      if(wave){ra.rotation.x=base.RightArm.x-2.45+Math.sin(t*9)*.28}
+      else{ra.rotation.x=base.RightArm.x+1.30-breath*.02}
+      ra.rotation.z=base.RightArm.z-Math.sin(t*.8+1)*.02;
+    }
+    if(lfa)lfa.rotation.y=base.LeftForeArm.y-.30+breath*.03;
+    if(rfa)rfa.rotation.y=base.RightForeArm.y+(wave?.5:.30)-breath*.03;
+    if(sp2)sp2.rotation.x=base.Spine2.x+breath*.016;
+    if(sp1)sp1.rotation.x=base.Spine1.x+breath*.010;
+    if(hips)hips.rotation.z=base.Hips.z+Math.sin(t*.45)*.012;
+    const idleYaw=Math.sin(t*.42)*.10, idlePitch=Math.sin(t*.7)*.03;
+    if(head){
+      head.rotation.y=base.Head.y+lookX*.52+idleYaw*(1-Math.abs(lookX));
+      head.rotation.x=base.Head.x+lookY*.30+idlePitch+(listening?.10:0)+(speaking?Math.sin(t*7)*.022:0);
+      head.rotation.z=base.Head.z+Math.sin(t*.37)*.028+(listening?.07:0);
+    }
+    if(neck){
+      neck.rotation.y=base.Neck.y+lookX*.20;
+      neck.rotation.x=base.Neck.x+lookY*.12;
+    }
+    model.position.y=breath*.0035;
+    /* palak jhapakna */
+    if(t>nextBlink){blinkT=0;nextBlink=t+2.1+Math.random()*2.8}
+    if(blinkT>=0){
+      blinkT+=dt;const p=blinkT/.22;
+      const v=p>=1?0:Math.sin(p*Math.PI);
+      setMorph('eyeBlinkLeft',v);setMorph('eyeBlinkRight',v);
+      if(p>=1)blinkT=-1;
+    }
+    /* aankhein bhi dekhti hain */
+    setMorph('eyeLookOutLeft',Math.max(0,lookX)*.55);
+    setMorph('eyeLookInLeft',Math.max(0,-lookX)*.55);
+    setMorph('eyeLookInRight',Math.max(0,lookX)*.55);
+    setMorph('eyeLookOutRight',Math.max(0,-lookX)*.55);
+    setMorph('eyesLookDown',Math.max(0,lookY)*.5);
+    setMorph('eyesLookUp',Math.max(0,-lookY)*.5);
+    /* muskurahat + bolne par munh */
+    const smile=listening?.42:.30;
+    setMorph('mouthSmile',smile*(1-talkAmt*.55));
+    setMorph('mouthSmileLeft',smile*.7*(1-talkAmt*.55));
+    setMorph('mouthSmileRight',smile*.7*(1-talkAmt*.55));
+    setMorph('browInnerUp',listening?.35:0);
+    const mouth=talkAmt*(Math.max(0,Math.sin(t*11.3))*.55+Math.max(0,Math.sin(t*5.7+1.3))*.30);
+    setMorph('jawOpen',mouth*.75);
+    setMorph('mouthOpen',mouth*.55);
+    setMorph('viseme_aa',mouth*.65);
+    setMorph('viseme_O',talkAmt*Math.max(0,Math.sin(t*7.9+2))*.35);
+    setMorph('viseme_E',talkAmt*Math.max(0,Math.sin(t*9.1+4))*.30);
+  }
+  renderer.render(scene,camera);
+}
+animate();
+</script>
 
 </body>
 </html>
