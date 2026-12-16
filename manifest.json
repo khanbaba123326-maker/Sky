@@ -1,15 +1,15 @@
 {
  "name": "Sky — Apna ChatGPT",
  "short_name": "Sky",
- "description": "Sky v28: apna ChatGPT jaisa system — ek chat mein sawal, soch, code, website, tasveer, video, research, files, voice aur poora kaam.",
+ "description": "Sky v30: ek screen, ek chat, ek input — sawal, soch, code, website, tasveer, video, research, files, voice, sab ek jagah.",
  "lang": "ur",
  "dir": "ltr",
  "start_url": ".",
  "scope": ".",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#0b0f1e",
- "theme_color": "#0b0f1e",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "categories": [
   "productivity",
   "utilities"
