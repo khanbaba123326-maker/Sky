@@ -1,4 +1,4 @@
-# Sky — Mera Apna System (v12)
+# Sky — Mera Apna System (v13 — Poora System)
 
 ChatGPT / Gemini / Claude jaisa bara AI system, mobile + PC dono, poora Roman Urdu.
 Jay se chat karo — bolo ya likho, wo khud jawab bhi deti hai aur kaam bhi karti hai.
@@ -22,3 +22,10 @@ hai — Google tabhi khulta hai jab tum khud kaho.
 - App ki tarah lag sakta hai (Setting → App lagao), offline bhi chalta hai
 - Data sirf apne mobile/PC mein rehta hai, backup export/import hai
 - 18 tools, 31 sites ek tap mein
+
+v13 mein naya — poora system ek hi jagah:
+- Device Hub: iPhone / Android / Windows / Mac / Linux pehchan, har device par app lagane ki guide + asal install button, QR/share se doosre device par bhejna
+- Data sync: poora data file ya code se mobile se PC par le jao
+- Notifications, wake lock, fullscreen, torch (jo device sach mein kar sake)
+- Naye asal tools: document maker (letter/CV print-PDF), spreadsheet formula + CSV, photo resize/filter, file/JSON tools, calendar .ics, contact .vcf, maps qareebi jagah, translate Urdu/English, khabrein BBC Urdu/Dawn
+- PC Control: pc/ folder mein Jay PC Tez — Windows laptop par aawaz se poora PC control (125 tests pass). Browser se poora PC click nahi hota, ye system laptop par chalta hai.

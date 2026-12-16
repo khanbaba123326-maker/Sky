@@ -1,0 +1,20 @@
+{
+  "language": "ur",
+  "wake_word": "jay",
+  "tts": true,
+  "tts_rate": 175,
+  "confirm_dangerous": true,
+  "speed_mode": "tez",
+  "history_enabled": true,
+  "preview_plans": true,
+  "_help": {
+    "language": "ur = Roman Urdu, en = English",
+    "wake_word": "woh lafz jis par JAY sunna shuru kare, maslan 'jay'",
+    "tts": "true = bol kar jawab, false = sirf screen par text",
+    "tts_rate": "bolne ki raftaar, 100 (ahista) se 300 (tez)",
+    "confirm_dangerous": "true = delete/shutdown/payment se pehle poochho",
+    "speed_mode": "tez = sab se tez, balanced = darmiyana, safe = har step confirm",
+    "history_enabled": "true = commands yaad rakho ('phir se karo' ke liye)",
+    "preview_plans": "true = multi-step plan pehle dikhao, phir chalao"
+  }
+}

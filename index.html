@@ -937,4 +937,1462 @@ buildUI();syncChats();renderChat();
 const badge=document.querySelector('.logo small');if(badge)badge.textContent='v12';
 })();
 </script>
+<style id="sky-v13-devices">
+/* ===== Sky v13 — Device Hub (har device par Sky) ===== */
+.dh-card{margin:12px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.dh-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.dh-head .dh-ico{width:46px;height:46px;flex:none;border-radius:15px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,rgba(109,141,255,.35),rgba(255,107,157,.3));border:1px solid var(--line)}
+.dh-head h3{margin:0;font-size:21px;background:linear-gradient(120deg,#6d8dff,#a06bff 45%,#ff6b9d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dh-head p{margin:2px 0 0;color:var(--mut);font-size:13.5px;line-height:1.45}
+.dh-grid{display:grid;gap:12px;margin-top:14px}
+@media(min-width:860px){.dh-grid{grid-template-columns:1fr 1fr}.dh-wide{grid-column:1/-1}}
+.dh-panel{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:16px;min-width:0}
+.dh-panel h4{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+.dh-panel p{color:var(--mut);line-height:1.55;font-size:14px;margin:8px 0}
+.dh-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.dh-row:last-child{border-bottom:none}
+.dh-row span{color:var(--mut);flex:none}
+.dh-row b{text-align:right;word-break:break-word;font-weight:700}
+.dh-ok{color:var(--ok)}.dh-bad{color:var(--pink)}.dh-warn{color:#ffb84d}
+.dh-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.dh-btns .btn{flex:1;min-width:130px;text-align:center;text-decoration:none}
+.dh-btns .btn[disabled]{opacity:.45;pointer-events:none}
+.dh-status{margin-top:10px;font-size:14px;line-height:1.55;color:var(--mut)}
+.dh-status b{color:var(--txt)}
+.dh-guide{border:1px solid var(--line);border-radius:14px;margin-top:8px;background:var(--card);overflow:hidden}
+.dh-guide summary{cursor:pointer;padding:12px 14px;font-weight:700;font-size:14.5px;list-style:none;display:flex;align-items:center;gap:8px}
+.dh-guide summary::-webkit-details-marker{display:none}
+.dh-guide summary .dh-tag{margin-left:auto;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(120deg,#6d8dff,#ff6b9d);padding:3px 9px;border-radius:99px}
+.dh-guide ol{margin:0;padding:2px 16px 14px 34px;color:var(--mut);line-height:1.65;font-size:14px}
+.dh-guide ol b{color:var(--txt)}
+.dh-link{display:flex;gap:8px;margin-top:10px}
+.dh-link input{flex:1;min-width:0;margin:0;font-size:14px}
+.dh-link .btn{flex:none}
+.dh-qr{display:flex;gap:16px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.dh-qr img{width:168px;height:168px;border-radius:16px;background:#fff;padding:8px;border:1px solid var(--line)}
+.dh-qr .dh-qtxt{flex:1;min-width:170px;color:var(--mut);font-size:14px;line-height:1.6}
+.dh-qr .dh-qtxt b{color:var(--txt)}
+.dh-code{width:100%;min-height:84px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;resize:vertical}
+.dh-ctl{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.dh-ctl:last-child{border-bottom:none}
+.dh-ctl .dh-cico{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--card);border:1px solid var(--line)}
+.dh-ctl .dh-cgrow{flex:1;min-width:0}
+.dh-ctl .dh-cgrow b{display:block;font-size:15px}
+.dh-ctl .dh-cgrow small{color:var(--mut);line-height:1.45;display:block;margin-top:1px}
+.dh-ctl .btn{flex:none;padding:10px 15px;font-size:14px}
+.dh-ctl .btn.on{background:var(--ok)}
+.dh-limits{margin:0;padding-left:20px;color:var(--mut);line-height:1.7;font-size:14px}
+.dh-limits b{color:var(--txt)}
+.dh-badge{display:flex;align-items:center;gap:9px;width:100%;text-align:left;cursor:pointer;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:9px 16px;margin-bottom:12px;font-size:13.5px;font-weight:600;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.dh-badge:active{transform:scale(.985)}
+.dh-badge .dh-bdot{width:9px;height:9px;flex:none;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(53,224,161,.22)}
+.dh-badge .dh-bdot.off{background:var(--pink);box-shadow:0 0 0 4px rgba(255,107,157,.22)}
+.dh-badge span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dh-badge i{font-style:normal;color:var(--mut);flex:none}
+@media(max-width:640px){.dh-card{padding:14px;border-radius:22px}.dh-qr img{width:148px;height:148px}}
+</style>
+<script id="sky-v13-devices-js">
+/* ===== Sky v13 — Device Hub: pehchan, install guide, share/QR, data sync,
+   notification, asal device controls. Jo browser nahi kar sakta, wo saaf likha hai. ===== */
+(function(){
+'use strict';
+var $id=function(id){return document.getElementById(id)};
+function escD(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toastD(m){try{toast(m)}catch(e){}}
+function fmtBytes(n){if(n==null||isNaN(n))return'maloom nahi';if(n<1024)return n+' B';if(n<1048576)return(n/1024).toFixed(1)+' KB';if(n<1073741824)return(n/1048576).toFixed(1)+' MB';return(n/1073741824).toFixed(2)+' GB'}
+
+/* ---------- device pehchan (pure function — test ho sakta hai) ---------- */
+function parseUA(ua,touch){
+ ua=String(ua||'');touch=touch||0;
+ var os='Maloom nahi',kind='pc',icon='🖥️',model='';
+ if(/iPhone|iPod/.test(ua)){os='iPhone';kind='iphone';icon='📱'}
+ else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&touch>1)){os='iPad';kind='ipad';icon='📱'}
+ else if(/Android/.test(ua)){os='Android';kind=/Mobile/.test(ua)?'android':'android-tab';icon='📱';
+  var mm=ua.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build|\))/);if(mm)model=mm[1].trim()}
+ else if(/Windows/.test(ua)){os='Windows';kind='windows'}
+ else if(/CrOS/.test(ua)){os='Chromebook';kind='chromeos';icon='💻'}
+ else if(/Macintosh|Mac OS X/.test(ua)){os='Mac';kind='mac';icon='💻'}
+ else if(/Linux/.test(ua)){os='Linux';kind='linux'}
+ var browser='Browser',ver='';
+ function grab(re,name){var m=ua.match(re);if(m){browser=name;ver=(m[1]||'').split('.')[0];return true}return false}
+ if(grab(/Edg(?:A|iOS)?\/([\d.]+)/,'Edge')){}
+ else if(grab(/OPR\/([\d.]+)/,'Opera')){}
+ else if(grab(/SamsungBrowser\/([\d.]+)/,'Samsung Internet')){}
+ else if(grab(/CriOS\/([\d.]+)/,'Chrome')){}
+ else if(grab(/FxiOS\/([\d.]+)/,'Firefox')){}
+ else if(grab(/Chrome\/([\d.]+)/,'Chrome')){}
+ else if(grab(/Firefox\/([\d.]+)/,'Firefox')){}
+ else if(grab(/Version\/([\d.]+)[^)]*Safari/,'Safari')){}
+ else if(/Safari/.test(ua))browser='Safari';
+ return{os:os,kind:kind,icon:icon,model:model,browser:browser,version:ver};
+}
+var DEV=parseUA(navigator.userAgent,navigator.maxTouchPoints);
+var isIOS=(DEV.kind==='iphone'||DEV.kind==='ipad');
+var isStandalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+
+/* ---------- data sync: collect / apply / code (pure-ish, test ho sakta hai) ---------- */
+function collectData(){
+ var data={};
+ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(k&&k.indexOf('sky_')===0)data[k]=localStorage.getItem(k)}
+ return data;
+}
+function dataStats(data){
+ var n=0,bytes=0;
+ Object.keys(data).forEach(function(k){n++;bytes+=k.length+String(data[k]).length});
+ return{count:n,bytes:bytes*2}; /* UTF-16 andaza */
+}
+function applyData(data){
+ var n=0;
+ Object.keys(data).forEach(function(k){
+  if(k.indexOf('sky_')===0&&typeof data[k]==='string'){localStorage.setItem(k,data[k]);n++}});
+ return n;
+}
+function encodeSky(data){
+ var json=JSON.stringify({app:'sky',v:13,at:new Date().toISOString(),data:data});
+ var bytes=new TextEncoder().encode(json),bin='';
+ for(var i=0;i<bytes.length;i+=32768)
+  bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
+ return 'SKY1:'+btoa(bin);
+}
+function decodeSky(code){
+ code=String(code||'').trim().replace(/\s+/g,'');
+ if(code.indexOf('SKY1:')===0)code=code.slice(5);
+ var bin=atob(code),bytes=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ var obj=JSON.parse(new TextDecoder().decode(bytes));
+ var data=(obj&&obj.data&&typeof obj.data==='object')?obj.data:obj;
+ if(!data||typeof data!=='object')throw new Error('code ghalat hai');
+ var clean={};
+ Object.keys(data).forEach(function(k){
+  if(k.indexOf('sky_')===0&&typeof data[k]==='string')clean[k]=data[k]});
+ if(!Object.keys(clean).length)throw new Error('code mein Sky data nahi mila');
+ return clean;
+}
+window.SkyDevices={parseUA:parseUA,collect:collectData,apply:applyData,
+ encode:encodeSky,decode:decodeSky,device:DEV};
+
+/* ---------- install prompt (apna listener + maujooda deferredPrompt) ---------- */
+var myPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();myPrompt=e;refreshInstall()});
+window.addEventListener('appinstalled',function(){myPrompt=null;isStandalone=true;refreshInstall();toastD('Sky app lag gaya! 🎉')});
+function getPrompt(){
+ if(myPrompt)return myPrompt;
+ try{if(typeof deferredPrompt!=='undefined'&&deferredPrompt)return deferredPrompt}catch(e){}
+ return null;
+}
+
+/* ---------- guides ---------- */
+var GUIDES=[
+ {k:'iphone',t:'📱 iPhone / iPad par lagao',steps:[
+  'Sky ko <b>Safari</b> mein kholo. (iPhone par Chrome se "Add to Home Screen" nahi hota — ye Apple ki pabandi hai.)',
+  'Neeche wala <b>Share</b> button dabao (chaukor dabba, upar teer ⬆️).',
+  'List mein <b>"Add to Home Screen"</b> dabao.',
+  'Upar right par <b>"Add"</b> dabao — Sky ka icon home screen par aa jayega.',
+  'Ab Sky ko wahi icon se kholo: poori screen chalega, aur notification bhi tabhi chalegi (iOS 16.4 ya naya).']},
+ {k:'android',t:'📱 Android par lagao',steps:[
+  'Sky ko <b>Chrome</b> mein kholo.',
+  'Upar right par <b>⋮</b> (teen nuqte) dabao.',
+  '<b>"Install app"</b> ya <b>"Add to Home screen"</b> dabao.',
+  '<b>"Install"</b> dabao — Sky app ki tarah lag jayega.',
+  'Agar upar "Abhi app lagao" wala button dikhe to wahi dabao, ek tap mein ho jayega.']},
+ {k:'windows',t:'🖥️ Windows PC par lagao',steps:[
+  'Sky ko <b>Chrome</b> ya <b>Edge</b> mein kholo.',
+  'Address bar ke right kinare par <b>install wala icon</b> (monitor + teer) dabao, phir <b>"Install"</b>.',
+  'Icon na dikhe to menu <b>⋮</b> → <b>"Save and share"</b> → <b>"Install Sky…"</b> (Edge mein: <b>⋮ → Apps → Install this site as an app</b>).',
+  'Desktop shortcut chahiye to: menu <b>⋮</b> → <b>"Save and share"</b> → <b>"Create shortcut…"</b> → <b>"Open as window"</b> par tick karke Create.']},
+ {k:'mac',t:'💻 Mac par lagao',steps:[
+  '<b>Chrome</b> mein: address bar ke right par <b>install icon</b> dabao → <b>"Install"</b>. Ya menu <b>⋮</b> → <b>"Save and share"</b> → <b>"Install Sky…"</b>.',
+  '<b>Safari</b> mein (macOS Sonoma ya naya): upar menu <b>File</b> → <b>"Add to Dock…"</b> → Add. Sky Dock se app ki tarah khulega.',
+  'Desktop shortcut: address bar ke shuru wala icon pakad kar desktop par kheench (drag) do.']},
+ {k:'other',t:'🐧 Linux / Chromebook / Firefox',steps:[
+  '<b>Chrome/Chromium</b> mein wahi tareeqa hai: address bar ka install icon, ya menu <b>⋮</b> → <b>"Save and share"</b> → <b>"Install Sky…"</b>.',
+  '<b>Firefox</b> (PC) mein website ko app lagane ki sahulat nahi hai — ye Firefox ki kami hai, Sky ki nahi. <b>Ctrl+D</b> se bookmark bana lo, ya Chrome/Edge use karo.']}
+];
+function guideFor(kind){
+ if(kind==='iphone'||kind==='ipad')return'iphone';
+ if(kind==='android'||kind==='android-tab')return'android';
+ if(kind==='windows')return'windows';
+ if(kind==='mac')return'mac';
+ return'other';
+}
+
+/* ---------- UI banana ---------- */
+var els={};
+function row(label,id,val){return '<div class="dh-row"><span>'+label+'</span><b id="'+id+'">'+val+'</b></div>'}
+function build(){
+ var set=$id('scr-set');if(!set||$id('dhCard'))return;
+ var url=location.href;
+ var isFile=location.protocol==='file:';
+ var card=document.createElement('div');
+ card.className='dh-card';card.id='dhCard';
+ card.innerHTML=
+ '<div class="dh-head"><div class="dh-ico">'+DEV.icon+'</div><div>'+
+  '<h3>Device Hub</h3><p>Har device par Sky — pehchan, app lagana, doosre device par bhejna aur data le jana. Sab asal, koi jhoot nahi.</p></div></div>'+
+ '<div class="dh-grid">'+
+
+ /* 1 — pehchan */
+ '<div class="dh-panel"><h4>'+DEV.icon+' Ye device</h4>'+
+  row('Device','dhOs',escD(DEV.os+(DEV.model?' · '+DEV.model:'')))+
+  row('Browser','dhBrowser',escD(DEV.browser+(DEV.version?' '+DEV.version:'')))+
+  row('Chal raha hai','dhMode',isStandalone?'<span class="dh-ok">App ki tarah (home screen se)</span>':'Browser ke andar')+
+  row('Screen','dhScreen','—')+
+  row('Battery','dhBattery','check ho rahi hai…')+
+  row('Internet','dhOnline','—')+
+  row('Jagah (storage)','dhStorage','check ho rahi hai…')+
+  row('Sky ka data','dhSkyData','—')+
+  row('Zuban / waqt','dhLang',escD((navigator.language||'')+' · '+((Intl.DateTimeFormat().resolvedOptions().timeZone)||'')))+
+  '<div class="dh-btns"><button class="btn ghost" id="dhPersist">Data mehfooz rakho</button></div>'+
+  '<div class="dh-status" id="dhPersistOut">Browser kabhi purana data saaf kar deta hai. Ye button dabane se Sky ka data mitne se bacha rehta hai — aakhri faisla browser ka hota hai.</div>'+
+ '</div>'+
+
+ /* 2 — install */
+ '<div class="dh-panel"><h4>⬇️ Sky is device par lagao</h4>'+
+  '<div class="dh-status" id="dhInstallStat" style="margin-top:0"></div>'+
+  '<div class="dh-btns"><button class="btn" id="dhInstallBtn">Abhi app lagao</button></div>'+
+  GUIDES.map(function(g){
+   var mine=guideFor(DEV.kind)===g.k;
+   return '<details class="dh-guide"'+(mine?' open':'')+'><summary>'+g.t+
+    (mine?'<span class="dh-tag">TUMHARA DEVICE</span>':'')+'</summary><ol>'+
+    g.steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></details>';
+  }).join('')+
+ '</div>'+
+
+ /* 3 — doosre device par bhejna */
+ '<div class="dh-panel dh-wide"><h4>🔗 Doosre device par bhejo</h4>'+
+  '<p>Ye link doosre phone/PC par kholo to Sky wahan bhi chalega. QR code doosre phone ke camera se scan karo — link likhne ki zaroorat nahi.</p>'+
+  (isFile?'<p class="dh-warn"><b>Sachi baat:</b> Sky abhi is device ki file se khula hai, is liye ye link/QR doosre device par kaam nahi karega. Sky ko internet wale pate (https) par rakho, phir link har device par chalega.</p>':'')+
+  '<div class="dh-link"><input id="dhUrl" readonly value="'+escD(url)+'"><button class="btn" id="dhCopyLink">Link copy</button></div>'+
+  '<div class="dh-btns">'+
+   '<button class="btn" id="dhShare">Share karo</button>'+
+   '<a class="btn ghost" id="dhWhats" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Sky app kholo: '+url)+'">WhatsApp par bhejo</a>'+
+  '</div>'+
+  '<div class="dh-qr"><img id="dhQr" alt="Sky ka QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data='+encodeURIComponent(url)+'">'+
+   '<div class="dh-qtxt"><b>QR scan karo</b><br>Doosre phone ka camera is code par rakho, upar link aayega, use dabao — Sky khul jayega.<br><br>QR banane ke liye internet chahiye. QR na dikhe to upar wala link copy karke bhej do:<br><b style="word-break:break-all">'+escD(url)+'</b></div></div>'+
+ '</div>'+
+
+ /* 4 — data sync */
+ '<div class="dh-panel dh-wide"><h4>🔄 Data doosre device par le jao</h4>'+
+  '<p>Task, note, paisa, chat — Sky ka <b>poora data</b> is device se nikaal kar doosre device mein daalo. Pehle yahan se file ya code banao, phir doosre device par Sky khol kar yahi hisa kholo aur wapas lao.</p>'+
+  '<div class="dh-status" id="dhDataStat" style="margin-top:0"></div>'+
+  '<div class="dh-btns">'+
+   '<button class="btn" id="dhExport">📁 File download karo</button>'+
+   '<label class="btn ghost" style="cursor:pointer">📂 File se data lao<input type="file" id="dhImportFile" accept=".json,application/json" hidden></label>'+
+  '</div>'+
+  '<div class="dh-btns"><button class="btn ghost" id="dhMakeCode">Copy-paste code banao</button></div>'+
+  '<textarea class="dh-code" id="dhCode" placeholder="Code yahan aayega — ya doosre device ka code yahan paste karo" style="display:none"></textarea>'+
+  '<div class="dh-btns" id="dhCodeBtns" style="display:none">'+
+   '<button class="btn" id="dhCopyCode">Code copy karo</button>'+
+   '<button class="btn ghost" id="dhApplyCode">Is code se data lao</button>'+
+  '</div>'+
+  '<p><b>Khayal rakho:</b> file/code mein tumhara saara Sky data hota hai — agar Setting mein AI key save ki hai to wo bhi. Ye kisi ajnabi ko mat bhejo. Data laane se is device ka purana Sky data badal jayega, is liye pehle backup file download kar lena behtar hai.</p>'+
+ '</div>'+
+
+ /* 5 — notification */
+ '<div class="dh-panel"><h4>🔔 Notification</h4>'+
+  '<div class="dh-status" id="dhNotifStat" style="margin-top:0"></div>'+
+  '<div class="dh-btns"><button class="btn" id="dhNotifBtn">Ijazat do</button>'+
+  '<button class="btn ghost" id="dhNotifTest">Test notification bhejo</button></div>'+
+  '<p>Sachi baat: ye notification tabhi aayegi jab Sky khula ho ya peeche chal raha ho. App poori tarah band ho to browser notification nahi bhej sakta — us ke liye alag server chahiye hota hai, jo Sky ke paas nahi hai.</p>'+
+ '</div>'+
+
+ /* 6 — device controls */
+ '<div class="dh-panel"><h4>🎛️ Device controls</h4>'+
+  '<div class="dh-ctl"><div class="dh-cico">💡</div><div class="dh-cgrow"><b>Screen jaagti rakho</b><small id="dhWakeStat">Kaam ke waqt screen band nahi hogi.</small></div><button class="btn ghost" id="dhWakeBtn">On karo</button></div>'+
+  '<div class="dh-ctl"><div class="dh-cico">⛶</div><div class="dh-cgrow"><b>Poori screen</b><small id="dhFsStat">Sky poori screen par chalega, address bar gayab.</small></div><button class="btn ghost" id="dhFsBtn">On karo</button></div>'+
+  '<div class="dh-ctl"><div class="dh-cico">📳</div><div class="dh-cgrow"><b>Vibrate</b><small id="dhVibStat">Phone hilega — test karke dekho.</small></div><button class="btn ghost" id="dhVibBtn">Hilao</button></div>'+
+  '<div class="dh-ctl"><div class="dh-cico">🔦</div><div class="dh-cgrow"><b>Torch (flash light)</b><small id="dhTorchStat">Camera ki light jalegi. Ijazat maangega.</small></div><button class="btn ghost" id="dhTorchBtn">On karo</button></div>'+
+ '</div>'+
+
+ /* 7 — sachi baat */
+ '<div class="dh-panel dh-wide"><h4>⚠️ Sachi baat — browser kya NAHI kar sakta</h4>'+
+  '<ul class="dh-limits">'+
+  '<li><b>Doosre device ko control nahi kar sakta</b> — na us ki screen dekh sakta hai, na us par kuch chala sakta hai. Har device par Sky alag lagana padta hai, data upar wale tareeqe se le jana padta hai.</li>'+
+  '<li><b>Phone ki setting nahi badal sakta</b> — brightness, volume, Wi-Fi, airplane mode: ye sab browser ke haath mein nahi.</li>'+
+  '<li><b>iPhone par</b> battery ki maloomat, vibrate aur torch browser ko nahi milte — ye Apple ki pabandi hai. Upar jo "nahi milta" likha aaye, wo sach hai.</li>'+
+  '<li><b>Data khud-ba-khud sync nahi hota</b> — koi server nahi hai. Mobile se PC par data file ya code se hi jayega.</li>'+
+  '<li><b>Band app mein notification nahi aati</b> — upar notification wale hisse mein tafseel hai.</li>'+
+  '</ul></div>'+
+
+ '</div>';
+ var h=set.querySelector('h2.sec');
+ if(h&&h.nextSibling)set.insertBefore(card,h.nextSibling);
+ else if(h)set.appendChild(card);
+ else set.insertBefore(card,set.firstChild);
+
+ ['dhOs','dhBrowser','dhMode','dhScreen','dhBattery','dhOnline','dhStorage','dhSkyData',
+  'dhInstallStat','dhInstallBtn','dhUrl','dhCopyLink','dhShare','dhQr','dhDataStat',
+  'dhExport','dhImportFile','dhMakeCode','dhCode','dhCodeBtns','dhCopyCode','dhApplyCode',
+  'dhNotifStat','dhNotifBtn','dhNotifTest','dhWakeBtn','dhWakeStat','dhFsBtn','dhFsStat',
+  'dhVibBtn','dhVibStat','dhTorchBtn','dhTorchStat','dhPersist','dhPersistOut']
+ .forEach(function(id){els[id]=$id(id)});
+
+ buildBadge();
+ wire();
+ refreshAll();
+}
+
+/* ---------- home par chhota device badge ---------- */
+var badgeEl=null,badgeTxt=null,badgeDot=null;
+function buildBadge(){
+ var home=$id('scr-home');if(!home||$id('dhBadge'))return;
+ badgeEl=document.createElement('button');
+ badgeEl.className='dh-badge';badgeEl.id='dhBadge';
+ badgeEl.title='Device Hub kholo';
+ badgeEl.innerHTML='<span class="dh-bdot" id="dhBadgeDot"></span><span id="dhBadgeTxt"></span><i>Device Hub ›</i>';
+ home.insertBefore(badgeEl,home.firstChild);
+ badgeTxt=$id('dhBadgeTxt');badgeDot=$id('dhBadgeDot');
+ badgeEl.onclick=function(){
+  if(typeof show==='function')show('set');
+  else{document.querySelectorAll('.screen').forEach(function(x){x.classList.toggle('on',x.id==='scr-set')});
+   document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.scr==='set')})}
+  window.scrollTo({top:0,behavior:'smooth'});
+ };
+}
+var batteryTxt='';
+function refreshBadge(){
+ if(!badgeTxt)return;
+ badgeTxt.textContent=DEV.icon+' '+DEV.os+(DEV.model?' '+DEV.model:'')+' · '+DEV.browser+
+  ' · '+(navigator.onLine?'Online':'Offline')+(batteryTxt?' · 🔋 '+batteryTxt:'')+
+  (isStandalone?' · App laga hai':'');
+ if(badgeDot)badgeDot.className='dh-bdot'+(navigator.onLine?'':' off');
+}
+
+/* ---------- pehchan refresh ---------- */
+function refreshScreen(){
+ if(!els.dhScreen)return;
+ var dpr=window.devicePixelRatio||1;
+ els.dhScreen.textContent=screen.width+'×'+screen.height+' · saafai '+dpr+'x'+
+  (navigator.maxTouchPoints?' · touch hai':'');
+}
+function refreshOnline(){
+ var on=navigator.onLine,extra='';
+ var c=navigator.connection;
+ if(on&&c&&c.effectiveType)extra=' ('+String(c.effectiveType).toUpperCase()+
+  (c.downlink?' · ~'+c.downlink+' Mbps':'')+')';
+ if(els.dhOnline)els.dhOnline.innerHTML=on?'<span class="dh-ok">Online</span>'+escD(extra):'<span class="dh-bad">Offline</span>';
+ refreshBadge();
+}
+function refreshSkyData(){
+ var st=dataStats(collectData());
+ if(els.dhSkyData)els.dhSkyData.textContent=st.count+' cheezein · '+fmtBytes(st.bytes);
+ if(els.dhDataStat)els.dhDataStat.innerHTML='Is device par abhi <b>'+st.count+' cheezein</b> save hain ('+fmtBytes(st.bytes)+').';
+}
+function refreshStorage(){
+ if(!els.dhStorage)return;
+ if(!(navigator.storage&&navigator.storage.estimate)){
+  els.dhStorage.textContent='is browser mein maloom nahi hota';return}
+ navigator.storage.estimate().then(function(e){
+  els.dhStorage.textContent=fmtBytes(e.usage)+' istemal · '+fmtBytes(e.quota)+' tak mil sakti hai';
+ }).catch(function(){els.dhStorage.textContent='maloom nahi ho saki'});
+}
+function refreshBattery(){
+ if(!els.dhBattery)return;
+ if(!navigator.getBattery){
+  els.dhBattery.innerHTML=isIOS?'iPhone Safari battery nahi batata':'is browser mein maloom nahi hoti';
+  batteryTxt='';refreshBadge();return}
+ navigator.getBattery().then(function(b){
+  function upd(){
+   batteryTxt=Math.round(b.level*100)+'%'+(b.charging?' ⚡':'');
+   els.dhBattery.textContent=Math.round(b.level*100)+'%'+(b.charging?' (charge ho rahi hai ⚡)':'');
+   refreshBadge();
+  }
+  upd();b.addEventListener('levelchange',upd);b.addEventListener('chargingchange',upd);
+ }).catch(function(){els.dhBattery.textContent='maloom nahi ho saki'});
+}
+function refreshModel(){
+ if(!(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues))return;
+ navigator.userAgentData.getHighEntropyValues(['model','platformVersion']).then(function(v){
+  if(v&&v.model&&els.dhOs){DEV.model=v.model;
+   els.dhOs.textContent=DEV.os+' · '+v.model;refreshBadge()}
+ }).catch(function(){});
+}
+
+/* ---------- install ---------- */
+function refreshInstall(){
+ if(!els.dhInstallStat)return;
+ var btn=els.dhInstallBtn;
+ if(isStandalone){
+  els.dhInstallStat.innerHTML='<span class="dh-ok"><b>Sky app ki tarah laga hua hai ✓</b></span> Home screen / desktop ke icon se khulta hai.';
+  btn.style.display='none';return;
+ }
+ if(getPrompt()){
+  els.dhInstallStat.innerHTML='Is device par Sky <b>ek tap</b> mein app ban sakta hai.';
+  btn.style.display='';btn.disabled=false;return;
+ }
+ btn.style.display='none';
+ if(isIOS)els.dhInstallStat.innerHTML='iPhone par install button nahi hota — neeche wale <b>iPhone steps</b> se lagao, 10 second lagenge.';
+ else if(location.protocol==='file:')els.dhInstallStat.innerHTML='Sky file se khula hai, is liye app nahi lag sakta. Internet wale pate (https) se kholo to install ho jayega.';
+ else els.dhInstallStat.innerHTML='Install button abhi nahi aaya — neeche apne device wale steps se lagao. Kabhi kabhi browser thodi der baad button deta hai.';
+}
+
+/* ---------- notification ---------- */
+function notifState(){
+ if(!('Notification' in window))return'none';
+ return Notification.permission; /* granted | denied | default */
+}
+function refreshNotif(){
+ if(!els.dhNotifStat)return;
+ var s=notifState();
+ if(s==='none')els.dhNotifStat.innerHTML=isIOS&&!isStandalone
+  ?'iPhone par notification sirf tab chalegi jab Sky <b>home screen se app ki tarah</b> khula ho (iOS 16.4+). Pehle upar wale steps se lagao.'
+  :'Is browser mein notification ki sahulat nahi hai.';
+ else if(s==='granted')els.dhNotifStat.innerHTML='<span class="dh-ok"><b>Ijazat mili hui hai ✓</b></span> Test button dabakar dekho.';
+ else if(s==='denied')els.dhNotifStat.innerHTML='<span class="dh-bad"><b>Ijazat band hai.</b></span> Browser ki site setting mein jaakar Notification ko Allow karo, phir page dobara kholo. Ye button ab kaam nahi karega — browser rokta hai.';
+ else els.dhNotifStat.innerHTML='Abhi ijazat nahi maangi gayi. Button dabao, browser poochega.';
+ els.dhNotifBtn.disabled=(s==='granted'||s==='denied'||s==='none');
+ els.dhNotifTest.disabled=(s!=='granted');
+}
+function askNotif(){
+ if(!('Notification' in window)){toastD('Is browser mein notification nahi hai');return}
+ var done=function(){refreshNotif();
+  toastD(Notification.permission==='granted'?'Notification on ho gayi ✓':'Ijazat nahi mili')};
+ try{var p=Notification.requestPermission(done);
+  if(p&&p.then)p.then(done).catch(function(){})}catch(e){done()}
+}
+function testNotif(){
+ if(notifState()!=='granted'){toastD('Pehle ijazat do');return}
+ var title='Sky 🔔',opts={body:'Notification chal rahi hai! Ye test tha.',icon:'icon.svg'};
+ function fallback(){try{new Notification(title,opts);toastD('Test notification bhej di')}catch(e){toastD('Notification nahi gayi — browser ne roka')}}
+ if(navigator.serviceWorker&&navigator.serviceWorker.ready){
+  var done=false;
+  var to=setTimeout(function(){if(!done){done=true;fallback()}},1500);
+  navigator.serviceWorker.ready.then(function(reg){
+   if(done)return;done=true;clearTimeout(to);
+   return reg.showNotification(title,opts).then(function(){toastD('Test notification bhej di')});
+  }).catch(function(){if(!done){done=true;clearTimeout(to);fallback()}});
+ }else fallback();
+}
+
+/* ---------- device controls ---------- */
+var wakeLock=null,wakeWanted=false;
+function refreshWake(){
+ if(!els.dhWakeBtn)return;
+ if(!('wakeLock' in navigator)){
+  els.dhWakeBtn.disabled=true;els.dhWakeBtn.textContent='Nahi hota';
+  els.dhWakeStat.textContent=isIOS?'iPhone Safari screen jaagti rakhne nahi deta — ye Apple ki pabandi hai.':'Is browser mein ye sahulat nahi hai.';
+  return}
+ els.dhWakeBtn.textContent=wakeLock?'Band karo':'On karo';
+ els.dhWakeBtn.className='btn '+(wakeLock?'on':'ghost');
+ els.dhWakeStat.textContent=wakeLock?'Screen jaag rahi hai — band nahi hogi.':'Kaam ke waqt screen band nahi hogi.';
+}
+function toggleWake(){
+ if(!('wakeLock' in navigator))return;
+ if(wakeLock){wakeWanted=false;wakeLock.release().catch(function(){});wakeLock=null;refreshWake();return}
+ wakeWanted=true;
+ navigator.wakeLock.request('screen').then(function(w){
+  wakeLock=w;refreshWake();toastD('Screen jaagti rahegi 💡');
+  w.addEventListener('release',function(){if(wakeLock===w)wakeLock=null;refreshWake()});
+ }).catch(function(){wakeWanted=false;toastD('Screen jaagti nahi reh saki')});
+}
+document.addEventListener('visibilitychange',function(){
+ if(wakeWanted&&document.visibilityState==='visible'&&!wakeLock&&'wakeLock' in navigator)
+  navigator.wakeLock.request('screen').then(function(w){wakeLock=w;refreshWake()}).catch(function(){});
+});
+
+function fsElement(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+function refreshFs(){
+ if(!els.dhFsBtn)return;
+ var el=document.documentElement;
+ if(!(el.requestFullscreen||el.webkitRequestFullscreen)){
+  els.dhFsBtn.disabled=true;els.dhFsBtn.textContent='Nahi hota';
+  els.dhFsStat.textContent=isIOS?'iPhone Safari poori screen nahi deta. Sky ko home screen se kholo to bina address bar chalega.':'Is browser mein poori screen ki sahulat nahi hai.';
+  return}
+ var on=!!fsElement();
+ els.dhFsBtn.textContent=on?'Band karo':'On karo';
+ els.dhFsBtn.className='btn '+(on?'on':'ghost');
+}
+function toggleFs(){
+ try{
+  if(fsElement()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+  else{var el=document.documentElement;
+   var p=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);
+   if(p&&p.catch)p.catch(function(){toastD('Poori screen nahi hui')})}
+ }catch(e){toastD('Poori screen nahi hui')}
+}
+document.addEventListener('fullscreenchange',refreshFs);
+document.addEventListener('webkitfullscreenchange',refreshFs);
+
+function refreshVib(){
+ if(!els.dhVibBtn)return;
+ if(!navigator.vibrate){
+  els.dhVibBtn.disabled=true;els.dhVibBtn.textContent='Nahi hota';
+  els.dhVibStat.textContent=isIOS?'iPhone par browser vibrate nahi kar sakta — Apple ki pabandi hai.':'Is device/browser mein vibrate nahi hai (PC par hota bhi nahi).';
+ }
+}
+
+var torchStream=null,torchTrack=null;
+function stopTorch(){
+ if(torchTrack){try{torchTrack.applyConstraints({advanced:[{torch:false}]})}catch(e){}}
+ if(torchStream)torchStream.getTracks().forEach(function(t){t.stop()});
+ torchStream=null;torchTrack=null;
+ if(els.dhTorchBtn){els.dhTorchBtn.textContent='On karo';els.dhTorchBtn.className='btn ghost'}
+ if(els.dhTorchStat)els.dhTorchStat.textContent='Camera ki light jalegi. Ijazat maangega.';
+}
+function toggleTorch(){
+ if(torchTrack){stopTorch();toastD('Torch band');return}
+ if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){
+  els.dhTorchStat.textContent='Is browser mein camera ki ijazat wala raasta nahi hai, torch nahi jal sakti.';return}
+ els.dhTorchBtn.disabled=true;els.dhTorchStat.textContent='Camera khul raha hai…';
+ navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(stream){
+  var track=stream.getVideoTracks()[0];
+  var caps=(track&&track.getCapabilities)?track.getCapabilities():{};
+  if(!caps.torch){
+   stream.getTracks().forEach(function(t){t.stop()});
+   els.dhTorchBtn.disabled=false;
+   els.dhTorchStat.textContent=isIOS
+    ?'iPhone par browser torch nahi jala sakta — Apple ki pabandi hai. Control Center se torch jalao.'
+    :'Is device/browser mein torch control nahi milta. Kuch Android Chrome mein chalta hai, sab mein nahi.';
+   return;
+  }
+  return track.applyConstraints({advanced:[{torch:true}]}).then(function(){
+   torchStream=stream;torchTrack=track;
+   els.dhTorchBtn.disabled=false;els.dhTorchBtn.textContent='Band karo';
+   els.dhTorchBtn.className='btn on';
+   els.dhTorchStat.textContent='Torch jal rahi hai 🔦 Band karne ke liye button dabao.';
+   toastD('Torch on 🔦');
+  });
+ }).catch(function(){
+  els.dhTorchBtn.disabled=false;
+  els.dhTorchStat.textContent=location.protocol!=='https:'&&location.hostname!=='localhost'
+   ?'Torch ke liye Sky ka https par hona zaroori hai — browser ki shart hai.'
+   :'Camera ki ijazat nahi mili, is liye torch nahi jali.';
+ });
+}
+
+/* ---------- copy helper ---------- */
+function copyText(txt,okMsg){
+ function fallback(){
+  var ta=document.createElement('textarea');ta.value=txt;
+  ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+  ta.select();try{document.execCommand('copy');toastD(okMsg)}catch(e){toastD('Copy nahi hua — khud select karke copy karo')}
+  ta.remove();
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText)
+  navigator.clipboard.writeText(txt).then(function(){toastD(okMsg)}).catch(fallback);
+ else fallback();
+}
+
+/* ---------- data laana (file/code dono) ---------- */
+function confirmApply(data,source){
+ var st=dataStats(data);
+ if(!confirm(source+' se '+st.count+' cheezein ('+fmtBytes(st.bytes)+') aayengi.\n\nIs device ka purana Sky data badal jayega. Pakka lao?'))return;
+ try{
+  var n=applyData(data);
+  toastD(n+' cheezein aa gayin — Sky dobara khul raha hai');
+  setTimeout(function(){location.reload()},800);
+ }catch(e){toastD('Data nahi aaya — jagah kam hai ya file kharab hai')}
+}
+
+/* ---------- wire ---------- */
+function wire(){
+ els.dhInstallBtn.onclick=function(){
+  var p=getPrompt();if(!p){refreshInstall();return}
+  p.prompt();
+  Promise.resolve(p.userChoice).then(function(r){
+   if(r&&r.outcome==='accepted')toastD('Sky lag raha hai… 🎉');
+   else toastD('Theek hai, baad mein laga lena');
+   myPrompt=null;
+   try{if(typeof deferredPrompt!=='undefined')deferredPrompt=null}catch(e){}
+   refreshInstall();
+  }).catch(function(){});
+ };
+ els.dhCopyLink.onclick=function(){copyText(location.href,'Link copy ho gaya — doosre device par bhejo')};
+ els.dhShare.onclick=function(){
+  var data={title:'Sky — Mera Apna System',text:'Sky app kholo:',url:location.href};
+  if(navigator.share&&(!navigator.canShare||navigator.canShare(data)))
+   navigator.share(data).catch(function(){});
+  else copyText(location.href,'Share wala button is browser mein nahi — link copy kar diya');
+ };
+ if(els.dhQr)els.dhQr.onerror=function(){
+  this.style.display='none';
+  var t=this.parentNode.querySelector('.dh-qtxt');
+  if(t)t.innerHTML='<b>QR nahi ban saka</b> (internet band hai ya QR wali site nahi khuli).<br>Upar wala link copy karke doosre device par bhejo:<br><b style="word-break:break-all">'+escD(location.href)+'</b>';
+ };
+ els.dhExport.onclick=function(){
+  var data=collectData(),st=dataStats(data);
+  var blob=new Blob([JSON.stringify({app:'sky',v:13,at:new Date().toISOString(),data:data},null,1)],{type:'application/json'});
+  var d=new Date(),pad=function(n){return(n<10?'0':'')+n};
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='sky-data-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  toastD('File download ho gayi ('+st.count+' cheezein) — doosre device par bhejo');
+ };
+ els.dhImportFile.onchange=function(){
+  var f=this.files&&this.files[0];this.value='';if(!f)return;
+  f.text().then(function(t){
+   var obj=JSON.parse(t);
+   var data=(obj&&obj.data&&typeof obj.data==='object')?obj.data:obj;
+   var clean={};
+   Object.keys(data||{}).forEach(function(k){
+    if(k.indexOf('sky_')===0&&typeof data[k]==='string')clean[k]=data[k]});
+   if(!Object.keys(clean).length){toastD('Is file mein Sky data nahi mila');return}
+   confirmApply(clean,'File');
+  }).catch(function(){toastD('File parhi nahi gayi — sahi Sky wali file chuno')});
+ };
+ els.dhMakeCode.onclick=function(){
+  var code=encodeSky(collectData());
+  els.dhCode.style.display='';els.dhCodeBtns.style.display='';
+  els.dhCode.value=code;
+  var kb=(code.length/1024).toFixed(1);
+  toastD('Code ban gaya ('+kb+' KB) — copy karke doosre device par bhejo');
+  if(code.length>60000)els.dhDataStat.innerHTML='<span class="dh-warn"><b>Code bara hai ('+kb+' KB)</b> — WhatsApp par toot sakta hai. File wala tareeqa zyada pakka hai.</span>';
+ };
+ els.dhCopyCode.onclick=function(){
+  if(!els.dhCode.value){toastD('Pehle code banao');return}
+  copyText(els.dhCode.value,'Code copy ho gaya');
+ };
+ els.dhApplyCode.onclick=function(){
+  var v=els.dhCode.value.trim();
+  if(!v){toastD('Pehle code paste karo');return}
+  try{confirmApply(decodeSky(v),'Code')}
+  catch(e){toastD('Code ghalat hai — poora code paste karo, ek harf bhi kam na ho')}
+ };
+ /* paste karne par code wala hisa khud dikh jaye */
+ els.dhCode.addEventListener('focus',function(){els.dhCodeBtns.style.display=''});
+ var showCodeBtn=document.createElement('button');
+ showCodeBtn.className='btn ghost';showCodeBtn.textContent='Code paste karke data lao';
+ showCodeBtn.onclick=function(){
+  els.dhCode.style.display='';els.dhCodeBtns.style.display='';els.dhCode.focus();
+  toastD('Doosre device ka code yahan paste karo');
+ };
+ els.dhMakeCode.parentNode.appendChild(showCodeBtn);
+
+ els.dhNotifBtn.onclick=askNotif;
+ els.dhNotifTest.onclick=testNotif;
+ els.dhWakeBtn.onclick=toggleWake;
+ els.dhFsBtn.onclick=toggleFs;
+ els.dhVibBtn.onclick=function(){
+  if(navigator.vibrate&&navigator.vibrate([90,60,90,60,160]))toastD('Phone hila 📳');
+  else toastD('Vibrate nahi hua');
+ };
+ els.dhTorchBtn.onclick=toggleTorch;
+ els.dhPersist.onclick=function(){
+  if(!(navigator.storage&&navigator.storage.persist)){
+   els.dhPersistOut.textContent='Is browser mein ye sahulat nahi hai.';return}
+  navigator.storage.persist().then(function(ok){
+   els.dhPersistOut.innerHTML=ok
+    ?'<span class="dh-ok"><b>Ho gaya ✓</b></span> Browser Sky ka data khud nahi mitayega.'
+    :'Browser ne abhi mana kar diya. Sky ko app ki tarah lagane aur roz istemal karne se aksar ijazat mil jati hai.';
+  }).catch(function(){els.dhPersistOut.textContent='Koshish nahi chali.'});
+ };
+ window.addEventListener('online',refreshOnline);
+ window.addEventListener('offline',refreshOnline);
+ if(navigator.connection&&navigator.connection.addEventListener)
+  navigator.connection.addEventListener('change',refreshOnline);
+ window.addEventListener('resize',refreshScreen);
+ window.addEventListener('orientationchange',refreshScreen);
+}
+
+function refreshAll(){
+ refreshScreen();refreshOnline();refreshSkyData();refreshStorage();
+ refreshBattery();refreshModel();refreshInstall();refreshNotif();
+ refreshWake();refreshFs();refreshVib();refreshBadge();
+ var badge=document.querySelector('.logo small');
+ if(badge)badge.textContent='v13';
+}
+
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+else build();
+})();
+</script>
+
+<style id="sky-v13-work">
+/* ===== Sky v13 — asal kaam ke tools (document, sheet, photo, file, calendar, contact, maps, translate, news) ===== */
+.w13-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.w13-btns>*{flex:1;min-width:120px}
+.w13-ghost{background:var(--card2)!important;color:var(--txt)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+a.btn.w13-link{display:inline-block;text-decoration:none;text-align:center}
+.w13-note{color:var(--mut);font-size:13px;line-height:1.55;margin-top:8px}
+.w13-err{color:var(--pink);font-size:14px;line-height:1.55;margin-top:8px;word-break:break-word}
+.w13-ok{color:var(--ok);font-size:14px;line-height:1.55;margin-top:8px;word-break:break-word}
+.w13-paper{background:#fff;color:#111;border-radius:14px;padding:22px 20px;margin-top:12px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.65;white-space:pre-wrap;word-break:break-word;max-height:46dvh;overflow:auto}
+.w13-paper h1{font-size:21px;margin:0 0 4px;text-align:center}
+.w13-paper .w13-sub{text-align:center;color:#444;margin-bottom:12px}
+.w13-scroll{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:14px}
+table.w13-sheet{border-collapse:collapse;width:100%;min-width:520px}
+table.w13-sheet th{background:var(--card2);color:var(--mut);font-size:12px;padding:6px;border:1px solid var(--line);min-width:34px}
+table.w13-sheet td{border:1px solid var(--line);padding:0}
+table.w13-sheet td input{margin:0!important;border:0!important;border-radius:0!important;padding:9px 8px!important;font-size:14px!important;min-width:92px;background:transparent!important}
+table.w13-sheet td input:focus{outline:2px solid var(--acc);outline-offset:-2px}
+table.w13-sheet td.w13-num input{text-align:right;font-variant-numeric:tabular-nums}
+.w13-canvas{max-width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:10px;display:block;background:repeating-conic-gradient(rgba(127,127,127,.18) 0% 25%,transparent 0% 50%) 0 0/18px 18px}
+.w13-range{width:100%;accent-color:var(--acc)}
+.w13-news a{display:block;padding:11px 13px;margin-top:8px;background:var(--card2);border:1px solid var(--line);border-radius:14px;color:var(--txt);text-decoration:none;line-height:1.45}
+.w13-news a small{display:block;color:var(--mut);margin-top:3px}
+.w13-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:480px){.w13-grid2{grid-template-columns:1fr}}
+.w13-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.w13-stats span{background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
+</style>
+<script id="sky-v13-work-js">
+/* ===== Sky v13 — asal kaam ke tools. Sab kaam browser mein hota hai; internet sirf Translate/News/Maps link ke liye. ===== */
+(function(){
+'use strict';
+const G=typeof window!=='undefined'?window:globalThis;
+const store13=typeof store!=='undefined'&&store&&store.get?store:{get:(k,d)=>d,set:()=>{}};
+const esc13=s=>String(s==null?'':s).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dl(name,content,type){const b=content instanceof Blob?content:new Blob([content],{type:type||'text/plain;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Download ho gaya: '+name)}
+function val(id){const e=$(id);return e?e.value:''}
+function setOut(id,html,cls){const e=$(id);if(e){e.innerHTML=html;e.className=cls||'out'}}
+
+/* ---------- pure logic (node test ke liye bhi) ---------- */
+function wordStats(t){t=String(t||'');const words=t.trim()?t.trim().split(/\s+/).length:0;
+ const lines=t?t.split('\n').length:0;const sentences=(t.match(/[.!?؟۔]+/g)||[]).length;
+ return{words,chars:t.length,charsNoSpace:t.replace(/\s/g,'').length,lines,sentences,
+  readMin:words?Math.max(1,Math.round(words/180)):0}}
+function jsonPretty(t){try{return{ok:true,text:JSON.stringify(JSON.parse(t),null,2)}}catch(e){return{ok:false,error:String(e.message||e)}}}
+function jsonMinify(t){try{return{ok:true,text:JSON.stringify(JSON.parse(t))}}catch(e){return{ok:false,error:String(e.message||e)}}}
+
+/* CSV: quoted field, comma, newline sab sambhalta hai */
+function csvParse(text){const rows=[];let row=[],cur='',q=false;const s=String(text||'').replace(/^\uFEFF/,'');
+ for(let i=0;i<s.length;i++){const c=s[i];
+  if(q){if(c==='"'){if(s[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+  else if(c==='"'&&cur==='')q=true;
+  else if(c===','){row.push(cur);cur=''}
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;row.push(cur);cur='';rows.push(row);row=[]}
+  else cur+=c}
+ if(cur!==''||row.length){row.push(cur);rows.push(row)}
+ return rows.filter(r=>r.length>1||String(r[0]||'').trim()!=='')}
+function csvStringify(rows){return rows.map(r=>r.map(c=>{const v=String(c==null?'':c);
+ return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n')}
+
+/* Spreadsheet formula: =SUM(A1:A5) =AVERAGE =MIN =MAX =COUNT, =A1+B2*2, =A1-B1 waghera */
+function colToIdx(col){let n=0;for(const ch of col.toUpperCase())n=n*26+(ch.charCodeAt(0)-64);return n-1}
+function idxToCol(i){let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
+function cellNum(data,ref,seen){const raw=data[ref];if(raw==null||String(raw).trim()==='')return null;
+ if(String(raw).trim().startsWith('=')){const v=evalFormula(data,String(raw).trim(),seen);return typeof v==='number'&&isFinite(v)?v:null}
+ const n=Number(String(raw).replace(/,/g,''));return isFinite(n)&&String(raw).trim()!==''?n:null}
+function rangeRefs(a,b){const m1=a.match(/^([A-Za-z]+)(\d+)$/),m2=b.match(/^([A-Za-z]+)(\d+)$/);if(!m1||!m2)return[];
+ const c1=colToIdx(m1[1]),c2=colToIdx(m2[1]),r1=+m1[2],r2=+m2[2],out=[];
+ for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++)for(let c=Math.min(c1,c2);c<=Math.max(c1,c2);c++)out.push(idxToCol(c)+r);
+ return out}
+function evalFormula(data,raw,seen){seen=seen||new Set();
+ let expr=String(raw).slice(1).trim();if(!expr)return '#Ghalti';
+ /* function calls pehle */
+ let guard=0;
+ while(/\b(SUM|AVERAGE|AVG|MIN|MAX|COUNT)\s*\(/i.test(expr)&&guard++<20){
+  expr=expr.replace(/\b(SUM|AVERAGE|AVG|MIN|MAX|COUNT)\s*\(([^()]*)\)/i,(all,fn,args)=>{
+   const nums=[];
+   args.split(',').forEach(part=>{part=part.trim();if(!part)return;
+    const rg=part.match(/^([A-Za-z]+\d+)\s*:\s*([A-Za-z]+\d+)$/);
+    if(rg)rangeRefs(rg[1],rg[2]).forEach(ref=>{const n=cellNum(data,ref.toUpperCase(),seen);if(n!=null)nums.push(n)});
+    else if(/^[A-Za-z]+\d+$/.test(part)){const n=cellNum(data,part.toUpperCase(),seen);if(n!=null)nums.push(n)}
+    else{const n=Number(part);if(isFinite(n))nums.push(n)}});
+   fn=fn.toUpperCase();
+   if(fn==='COUNT')return String(nums.length);
+   if(!nums.length)return '0';
+   if(fn==='SUM')return String(nums.reduce((a,b)=>a+b,0));
+   if(fn==='MIN')return String(Math.min.apply(null,nums));
+   if(fn==='MAX')return String(Math.max.apply(null,nums));
+   return String(nums.reduce((a,b)=>a+b,0)/nums.length)})}
+ /* cell refs */
+ let bad=false;
+ expr=expr.replace(/\b([A-Za-z]+)(\d+)\b/g,(all,col,row)=>{const ref=(col+row).toUpperCase();
+  if(seen.has(ref)){bad=true;return '0'}
+  const n=cellNum(data,ref,new Set(seen).add(ref));return '('+(n==null?0:n)+')'});
+ if(bad)return '#Ghalti (gol chakkar)';
+ expr=expr.replace(/%/g,'/100');
+ if(!/^[0-9+\-*/().\s]+$/.test(expr))return '#Ghalti';
+ try{const v=Function('"use strict";return('+expr+')')();
+  return typeof v==='number'&&isFinite(v)?Math.round(v*100)/100:'#Ghalti'}catch(e){return '#Ghalti'}}
+function cellDisplay(data,ref){const raw=data[ref];if(raw==null)return '';
+ const t=String(raw).trim();if(t.startsWith('=')){const v=evalFormula(data,t,new Set([ref]));return String(v)}
+ return String(raw)}
+
+/* Document */
+const DOC_TEMPLATES={
+ application:{label:'Application (darkhwast)',subject:'Darkhwast baraye [kaam / chhutti / nokri]',
+  body:'Muhtaram Janab,\n\nAdab arz hai ke main [apna masla / darkhwast yahan likhein].\n\nMeharbani farma kar meri darkhwast par ghaur farmayein. Main aap ka bohat mashkoor rahoon ga.\n\nShukriya.'},
+ letter:{label:'Letter (khat)',subject:'',
+  body:'Pyare dost,\n\nAssalam-o-Alaikum. Umeed hai aap khairiyat se honge.\n\n[Yahan apni baat likhein.]\n\nApna khayal rakhiye ga. Jawab ka intezaar rahe ga.\n\nAap ka dost,'},
+ cv:{label:'CV (resume)',subject:'',
+  body:'MAQSAD\nMehnati aur zimmedar kaam karne wala — [apna kaam / skill likhein].\n\nTALEEM\n- [Degree / class], [school / college ka naam], [saal]\n\nTAJURBA\n- [Kaam ka naam], [jagah], [kab se kab tak]\n- [Doosra kaam]\n\nSKILLS\n- [Skill 1], [Skill 2], [Skill 3]\n\nZUBANEIN\n- Urdu, English'}};
+function docText(f){const lines=[];
+ if(f.type==='cv'){lines.push((f.name||'Apna Naam').toUpperCase());
+  if(f.contact)lines.push(f.contact);lines.push('');lines.push(f.body||'');return lines.join('\n')}
+ if(f.name)lines.push(f.name);if(f.contact)lines.push(f.contact);
+ lines.push('Tareekh: '+(f.date||new Date().toLocaleDateString('en-PK')));lines.push('');
+ if(f.to)lines.push('Ba-khidmat: '+f.to);
+ if(f.subject)lines.push('Mozu: '+f.subject);
+ if(f.to||f.subject)lines.push('');
+ lines.push(f.body||'');lines.push('');
+ lines.push(f.type==='application'?'Al-Arz,':'Khair-andesh,');
+ if(f.name)lines.push(f.name);
+ return lines.join('\n')}
+function docHtml(f){const title=f.type==='cv'?(f.name||'CV'):(DOC_TEMPLATES[f.type]?DOC_TEMPLATES[f.type].label:'Document');
+ return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc13(title)+'</title>'+
+ '<style>body{font-family:Georgia,serif;font-size:16px;line-height:1.7;color:#111;max-width:720px;margin:40px auto;padding:0 24px;white-space:pre-wrap}h1{text-align:center;font-size:24px;margin:0 0 2px}.sub{text-align:center;color:#444;margin-bottom:18px}@media print{body{margin:10mm}}</style></head><body>'+
+ (f.type==='cv'?'<h1>'+esc13(f.name||'Apna Naam')+'</h1>'+(f.contact?'<div class="sub">'+esc13(f.contact)+'</div>':'')+esc13(f.body||'')
+  :esc13(docText(f)))+'</body></html>'}
+
+/* Calendar .ics + Google link */
+function icsEsc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function icsDate(date,time){return String(date).replace(/-/g,'')+'T'+String(time||'09:00').replace(':','')+'00'}
+function icsBuild(f){const now=new Date();
+ const stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sky//v13//UR','BEGIN:VEVENT',
+  'UID:sky-'+now.getTime()+'@sky.app','DTSTAMP:'+stamp,
+  'DTSTART:'+icsDate(f.date,f.start),'DTEND:'+icsDate(f.date,f.end),
+  'SUMMARY:'+icsEsc(f.title),'LOCATION:'+icsEsc(f.place||''),'DESCRIPTION:'+icsEsc(f.detail||''),
+  'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(f.title),'END:VALARM',
+  'END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function gcalLink(f){return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(f.title||'')+
+ '&dates='+icsDate(f.date,f.start)+'/'+icsDate(f.date,f.end)+'&ctz=Asia/Karachi'+
+ '&details='+encodeURIComponent(f.detail||'')+'&location='+encodeURIComponent(f.place||'')}
+
+/* Contact .vcf */
+function vcfEsc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function vcfBuild(f){const lines=['BEGIN:VCARD','VERSION:3.0','FN:'+vcfEsc(f.name),'N:'+vcfEsc(f.name)+';;;;'];
+ if(f.phone)lines.push('TEL;TYPE=CELL:'+String(f.phone).replace(/[^\d+]/g,''));
+ if(f.email)lines.push('EMAIL:'+vcfEsc(f.email));
+ if(f.org)lines.push('ORG:'+vcfEsc(f.org));
+ if(f.addr)lines.push('ADR:;;'+vcfEsc(f.addr)+';;;;');
+ if(f.note)lines.push('NOTE:'+vcfEsc(f.note));
+ lines.push('END:VCARD');return lines.join('\r\n')}
+
+/* Maps */
+function mapsSearchLink(q,near){const query=near?q+' near '+near:q;
+ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query)}
+function mapsDirLink(from,to,mode){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(from||'')+
+ '&destination='+encodeURIComponent(to||'')+'&travelmode='+encodeURIComponent(mode||'driving')}
+
+/* Translate */
+function detectLang(t){return /[\u0600-\u06FF]/.test(String(t||''))?'ur':'en'}
+function translateApiUrl(text,from,to){return 'https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+
+ '&langpair='+encodeURIComponent(from+'|'+to)}
+function googleTranslateLink(text,from,to){return 'https://translate.google.com/?sl='+encodeURIComponent(from)+
+ '&tl='+encodeURIComponent(to)+'&text='+encodeURIComponent(text)+'&op=translate'}
+
+/* News RSS parse (regex — browser aur node dono mein chalta hai) */
+function xmlText(s){return String(s||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')
+ .replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>')
+ .replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim()}
+function rssParse(xml,limit){const items=[];const re=/<item[\s>]([\s\S]*?)<\/item>/g;let m;
+ while((m=re.exec(String(xml||'')))&&items.length<(limit||15)){const b=m[1];
+  const pick=tag=>{const r=b.match(new RegExp('<'+tag+'[^>]*>([\\s\\S]*?)</'+tag+'>'));return r?xmlText(r[1]):''};
+  const title=pick('title'),link=pick('link');
+  if(title&&link)items.push({title,link,date:pick('pubDate')})}
+ return items}
+
+/* Photo */
+function photoFilter(f){const parts=[];
+ if(f.kind==='gray')parts.push('grayscale(100%)');
+ else if(f.kind==='sepia')parts.push('sepia(80%)');
+ else if(f.kind==='warm')parts.push('sepia(35%) saturate(130%)');
+ else if(f.kind==='cool')parts.push('hue-rotate(15deg) saturate(110%)');
+ parts.push('brightness('+(f.bright==null?100:f.bright)+'%)');
+ parts.push('contrast('+(f.contrast==null?100:f.contrast)+'%)');
+ parts.push('saturate('+(f.sat==null?100:f.sat)+'%)');
+ return parts.join(' ')}
+function photoSize(ow,oh,targetW,rotate){const swap=rotate===90||rotate===270;
+ const sw=swap?oh:ow,sh=swap?ow:oh;const w=Math.max(1,Math.round(targetW||sw));
+ return{w,h:Math.max(1,Math.round(sh*w/sw))}}
+
+/* ---------- 1. Document maker ---------- */
+function docFields(){return{type:val('w13DocType')||'application',name:val('w13DocName').trim(),
+ contact:val('w13DocContact').trim(),to:val('w13DocTo').trim(),subject:val('w13DocSubject').trim(),
+ body:val('w13DocBody'),date:new Date().toLocaleDateString('en-PK')}}
+function w13DocPreview(){const f=docFields();store13.set('w13doc',f);
+ const p=$('w13DocPaper');if(p)p.textContent=docText(f);
+ const s=wordStats(f.body);setOut('w13DocStat','Lafz: '+s.words+' · Harf: '+s.chars+' · Draft khud save ho gaya hai.','w13-note')}
+function w13DocTemplate(){const t=DOC_TEMPLATES[val('w13DocType')];if(!t)return;
+ $('w13DocBody').value=t.body;if(t.subject)$('w13DocSubject').value=t.subject;w13DocPreview();
+ toast('Namuna bhar diya — ab apni baat likh lo')}
+function w13DocDownload(kind){const f=docFields();if(!f.body.trim()){toast('Pehle kuch likho');return}
+ const base=(f.type==='cv'?'cv-':f.type+'-')+(f.name||'sky').replace(/[^\w\- ]/g,'').trim().replace(/\s+/g,'-').toLowerCase();
+ if(kind==='txt')dl(base+'.txt',docText(f));
+ else dl(base+'.doc',docHtml(f),'application/msword')}
+function w13DocPrint(){const f=docFields();if(!f.body.trim()){toast('Pehle kuch likho');return}
+ let fr=$('w13PrintFrame');
+ if(!fr){fr=document.createElement('iframe');fr.id='w13PrintFrame';
+  fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr)}
+ const d=fr.contentWindow.document;d.open();d.write(docHtml(f));d.close();
+ setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){toast('Print nahi khula — .doc download kar lo')}},350);
+ toast('Print / PDF ki khidki khul rahi hai — wahan "Save as PDF" bhi milta hai')}
+function openDoc(){const saved=store13.get('w13doc',null)||{};
+ openModal('Document maker — Letter / Application / CV',
+ '<label>Kis qisam ka document?</label><select id="w13DocType">'+
+ '<option value="application">Application (darkhwast)</option><option value="letter">Letter (khat)</option>'+
+ '<option value="cv">CV (resume)</option></select>'+
+ '<div class="w13-grid2"><div><label>Apna naam</label><input id="w13DocName" placeholder="Maslan: Naimat Ullah"></div>'+
+ '<div><label>Phone / pata (ek line)</label><input id="w13DocContact" placeholder="03xx-xxxxxxx, Quetta"></div></div>'+
+ '<label>Jis ko likh rahe ho (application mein)</label><input id="w13DocTo" placeholder="Maslan: Manager Sahib, ABC Company">'+
+ '<label>Mozu (subject)</label><input id="w13DocSubject" placeholder="Maslan: Darkhwast baraye nokri">'+
+ '<label>Asal baat</label><textarea id="w13DocBody" rows="8" placeholder="Yahan likho, ya neeche namuna bhar lo"></textarea>'+
+ '<div class="w13-btns"><button class="btn w13-ghost" onclick="w13DocTemplate()">Namuna bharo</button>'+
+ '<button class="btn" onclick="w13DocPrint()">Print / PDF</button></div>'+
+ '<div class="w13-btns"><button class="btn w13-ghost" onclick="w13DocDownload(\'txt\')">.txt download</button>'+
+ '<button class="btn w13-ghost" onclick="w13DocDownload(\'doc\')">.doc download (Word)</button></div>'+
+ '<div id="w13DocStat" class="w13-note"></div><div class="w13-paper" id="w13DocPaper"></div>');
+ $('w13DocType').value=saved.type||'application';$('w13DocName').value=saved.name||'';
+ $('w13DocContact').value=saved.contact||'';$('w13DocTo').value=saved.to||'';
+ $('w13DocSubject').value=saved.subject||'';$('w13DocBody').value=saved.body||'';
+ ['w13DocType','w13DocName','w13DocContact','w13DocTo','w13DocSubject','w13DocBody'].forEach(id=>{
+  $(id).addEventListener('input',w13DocPreview);$(id).addEventListener('change',w13DocPreview)});
+ w13DocPreview()}
+
+/* ---------- 2. Spreadsheet ---------- */
+let sheet=store13.get('w13sheet',null)||{rows:10,cols:6,data:{}};
+function sheetSave(){store13.set('w13sheet',sheet)}
+function sheetRender(focusRef){const host=$('w13SheetHost');if(!host)return;
+ let html='<div class="w13-scroll"><table class="w13-sheet"><tr><th></th>';
+ for(let c=0;c<sheet.cols;c++)html+='<th>'+idxToCol(c)+'</th>';
+ html+='</tr>';
+ for(let r=1;r<=sheet.rows;r++){html+='<tr><th>'+r+'</th>';
+  for(let c=0;c<sheet.cols;c++){const ref=idxToCol(c)+r;const raw=sheet.data[ref]||'';
+   const disp=ref===focusRef?raw:cellDisplay(sheet.data,ref);
+   const num=/^-?[\d,.]+$/.test(String(disp).trim());
+   html+='<td class="'+(num?'w13-num':'')+'"><input data-ref="'+ref+'" value="'+esc13(disp)+'" '+
+    'onfocus="w13CellFocus(this)" onblur="w13CellBlur(this)" onkeydown="if(event.key===\'Enter\')this.blur()"></td>'}
+  html+='</tr>'}
+ host.innerHTML=html+'</table></div>'}
+function w13CellFocus(inp){inp.value=sheet.data[inp.dataset.ref]||''}
+function w13CellBlur(inp){const ref=inp.dataset.ref;const v=inp.value.trim();
+ if(v)sheet.data[ref]=v;else delete sheet.data[ref];sheetSave();sheetRender()}
+function w13SheetAddRow(){sheet.rows=Math.min(60,sheet.rows+5);sheetSave();sheetRender()}
+function w13SheetAddCol(){sheet.cols=Math.min(16,sheet.cols+1);sheetSave();sheetRender()}
+function w13SheetClear(){sheet={rows:10,cols:6,data:{}};sheetSave();sheetRender();toast('Table saaf ho gayi')}
+function w13SheetSample(){sheet={rows:10,cols:6,data:{A1:'Cheez',B1:'Adad',C1:'Rate',D1:'Kul',
+ A2:'Jacket',B2:'2',C2:'2400',D2:'=B2*C2',A3:'Tracksuit',B3:'3',C3:'3000',D3:'=B3*C3',
+ A4:'Hoodie',B4:'1',C4:'3400',D4:'=B4*C4',A5:'Kul jama',D5:'=SUM(D2:D4)',A6:'Ausat rate',D6:'=AVERAGE(C2:C4)'}};
+ sheetSave();sheetRender();toast('Namuna aa gaya — D wale khane formula se khud hisaab karte hain')}
+function w13SheetCsv(){const rows=[];
+ for(let r=1;r<=sheet.rows;r++){const row=[];
+  for(let c=0;c<sheet.cols;c++)row.push(cellDisplay(sheet.data,idxToCol(c)+r));
+  rows.push(row)}
+ while(rows.length&&rows[rows.length-1].every(v=>v===''))rows.pop();
+ if(!rows.length){toast('Table khaali hai');return}
+ dl('sky-table.csv','\uFEFF'+csvStringify(rows),'text/csv;charset=utf-8')}
+function w13SheetUpload(inp){const f=inp.files&&inp.files[0];if(!f)return;
+ f.text().then(t=>{const rows=csvParse(t);if(!rows.length){toast('CSV khaali lagi');return}
+  sheet={rows:Math.max(10,Math.min(60,rows.length)),cols:Math.max(6,Math.min(16,Math.max.apply(null,rows.map(r=>r.length)))),data:{}};
+  rows.forEach((row,r)=>row.forEach((v,c)=>{if(String(v).trim()!=='')sheet.data[idxToCol(c)+(r+1)]=String(v)}));
+  sheetSave();sheetRender();toast('CSV aa gaya: '+rows.length+' linein')})
+ .catch(()=>toast('File nahi parhi gayi'))}
+function openSheet(){sheet=store13.get('w13sheet',null)||sheet;
+ openModal('Spreadsheet — table aur hisaab',
+ '<div class="w13-note">Khane mein number ya lafz likho. Formula <b>=</b> se shuru hota hai: '+
+ '<b>=SUM(D2:D4)</b> jama, <b>=AVERAGE(C2:C4)</b> ausat, <b>=B2*C2</b>, <b>=A1-B1</b>, <b>=MIN</b>, <b>=MAX</b>, <b>=COUNT</b>. '+
+ 'Formula wale khane par tap karo to formula dikhe ga. Table khud save hoti hai.</div>'+
+ '<div id="w13SheetHost"></div>'+
+ '<div class="w13-btns"><button class="btn w13-ghost" onclick="w13SheetSample()">Namuna bharo</button>'+
+ '<button class="btn w13-ghost" onclick="w13SheetAddRow()">+ 5 linein</button>'+
+ '<button class="btn w13-ghost" onclick="w13SheetAddCol()">+ 1 column</button></div>'+
+ '<div class="w13-btns"><button class="btn" onclick="w13SheetCsv()">CSV download</button>'+
+ '<label class="btn w13-ghost" style="text-align:center;cursor:pointer">CSV lao<input type="file" accept=".csv,text/csv" hidden onchange="w13SheetUpload(this)"></label>'+
+ '<button class="btn w13-ghost" onclick="w13SheetClear()">Saaf karo</button></div>');
+ sheetRender()}
+
+/* ---------- 3. Photo tools ---------- */
+let photoImg=null,photoName='sky-photo',photoRotate=0,photoOrigSize=0;
+function photoDraw(){const cv=$('w13Canvas');if(!cv||!photoImg)return;
+ const targetW=+$('w13PhotoW').value||photoImg.naturalWidth;
+ const size=photoSize(photoImg.naturalWidth,photoImg.naturalHeight,targetW,photoRotate);
+ cv.width=size.w;cv.height=size.h;const ctx=cv.getContext('2d');
+ const fmt=val('w13PhotoFmt')||'image/jpeg';
+ if(fmt==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,size.w,size.h)}
+ ctx.filter=photoFilter({kind:val('w13PhotoFilter'),bright:+$('w13Bright').value,
+  contrast:+$('w13Contrast').value,sat:+$('w13Sat').value});
+ ctx.save();ctx.translate(size.w/2,size.h/2);ctx.rotate(photoRotate*Math.PI/180);
+ const dw=photoRotate===90||photoRotate===270?size.h:size.w;
+ const dh=photoRotate===90||photoRotate===270?size.w:size.h;
+ ctx.drawImage(photoImg,-dw/2,-dh/2,dw,dh);ctx.restore();
+ const q=(+$('w13Quality').value||82)/100;
+ cv.toBlob(b=>{if(b)setOut('w13PhotoInfo','Nayi photo: '+size.w+'×'+size.h+' · takreeban '+
+  Math.round(b.size/1024)+' KB'+(photoOrigSize?' (asal '+Math.round(photoOrigSize/1024)+' KB)':'')+
+  ' · Quality '+Math.round(q*100)+'%','w13-note')},fmt,q)}
+function w13PhotoLoad(inp){const f=inp.files&&inp.files[0];if(!f)return;
+ photoName=f.name.replace(/\.[^.]+$/,'')||'sky-photo';photoOrigSize=f.size;photoRotate=0;
+ const img=new Image();
+ img.onload=()=>{photoImg=img;$('w13PhotoW').value=Math.min(img.naturalWidth,1600);
+  setOut('w13PhotoOrig','Asal photo: '+img.naturalWidth+'×'+img.naturalHeight+' · '+Math.round(f.size/1024)+' KB','w13-ok');
+  photoDraw()};
+ img.onerror=()=>setOut('w13PhotoOrig','Ye photo nahi khuli — doosri photo try karo.','w13-err');
+ img.src=URL.createObjectURL(f)}
+function w13PhotoRotate(){photoRotate=(photoRotate+90)%360;photoDraw()}
+function w13PhotoDownload(){const cv=$('w13Canvas');if(!cv||!photoImg){toast('Pehle photo chuno');return}
+ const fmt=val('w13PhotoFmt')||'image/jpeg';
+ const ext=fmt==='image/png'?'png':fmt==='image/webp'?'webp':'jpg';
+ cv.toBlob(b=>{if(b)dl(photoName+'-sky.'+ext,b);else toast('Photo nahi bani')},fmt,(+$('w13Quality').value||82)/100)}
+function openPhoto(){photoImg=null;photoRotate=0;
+ openModal('Photo tools — size, filter, format',
+ '<label>Photo chuno</label><input type="file" accept="image/*" onchange="w13PhotoLoad(this)">'+
+ '<div id="w13PhotoOrig" class="w13-note">Photo chuno, phir neeche se size aur rang badlo. Sab kuch isi mobile/PC par hota hai, photo kahin nahi jaati.</div>'+
+ '<canvas id="w13Canvas" class="w13-canvas" width="320" height="200"></canvas>'+
+ '<div class="w13-grid2"><div><label>Chaurai (width, pixel)</label><input id="w13PhotoW" type="number" min="16" max="8000" value="1080"></div>'+
+ '<div><label>Format</label><select id="w13PhotoFmt"><option value="image/jpeg">JPG (chhoti file)</option>'+
+ '<option value="image/png">PNG (saaf, bari file)</option><option value="image/webp">WebP (sab se chhoti)</option></select></div></div>'+
+ '<label>Filter</label><select id="w13PhotoFilter"><option value="none">Koi filter nahi</option>'+
+ '<option value="gray">Kala-safed (grayscale)</option><option value="sepia">Purani photo (sepia)</option>'+
+ '<option value="warm">Garam rang (warm)</option><option value="cool">Thanda rang (cool)</option></select>'+
+ '<label>Roshni (brightness)</label><input id="w13Bright" class="w13-range" type="range" min="40" max="180" value="100">'+
+ '<label>Contrast</label><input id="w13Contrast" class="w13-range" type="range" min="40" max="180" value="100">'+
+ '<label>Rang gehra (saturation)</label><input id="w13Sat" class="w13-range" type="range" min="0" max="200" value="100">'+
+ '<label>Quality (file chhoti karne ke liye kam karo)</label><input id="w13Quality" class="w13-range" type="range" min="20" max="100" value="82">'+
+ '<div id="w13PhotoInfo" class="w13-note"></div>'+
+ '<div class="w13-btns"><button class="btn w13-ghost" onclick="w13PhotoRotate()">Ghumao 90°</button>'+
+ '<button class="btn" onclick="w13PhotoDownload()">Photo download</button></div>');
+ ['w13PhotoW','w13PhotoFmt','w13PhotoFilter','w13Bright','w13Contrast','w13Sat','w13Quality'].forEach(id=>{
+  $(id).addEventListener('input',photoDraw);$(id).addEventListener('change',photoDraw)})}
+
+/* ---------- 4. File tools ---------- */
+let fileName='sky-file.txt';
+function w13FileStats(){const s=wordStats(val('w13FileText'));
+ const host=$('w13FileStats');if(host)host.innerHTML=
+ '<span>Lafz: '+s.words+'</span><span>Harf: '+s.chars+'</span><span>Linein: '+s.lines+'</span>'+
+ '<span>Parhne mein: '+s.readMin+' minute</span>'}
+function w13FileLoad(inp){const f=inp.files&&inp.files[0];if(!f)return;fileName=f.name;
+ if(f.size>2*1024*1024){setOut('w13FileMsg','File bohat bari hai (2 MB se zyada) — chhoti text file lao.','w13-err');return}
+ f.text().then(t=>{$('w13FileText').value=t;$('w13FileName').value=fileName;w13FileStats();
+  setOut('w13FileMsg','File khul gayi: '+f.name+' ('+Math.round(f.size/1024)+' KB). Neeche badal kar download kar sakte ho.','w13-ok')})
+ .catch(()=>setOut('w13FileMsg','File nahi parhi gayi.','w13-err'))}
+function w13FileJson(kind){const t=val('w13FileText');if(!t.trim()){toast('Pehle JSON likho ya file lao');return}
+ const r=kind==='min'?jsonMinify(t):jsonPretty(t);
+ if(r.ok){$('w13FileText').value=r.text;w13FileStats();
+  setOut('w13FileMsg',kind==='min'?'JSON chhota kar diya.':'JSON saaf kar diya — har cheez apni line par.','w13-ok')}
+ else setOut('w13FileMsg','JSON mein ghalti hai: '+r.error,'w13-err')}
+function w13FileCase(kind){let t=val('w13FileText');
+ if(kind==='up')t=t.toUpperCase();else if(kind==='low')t=t.toLowerCase();
+ else t=t.toLowerCase().replace(/(^|\s)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+ $('w13FileText').value=t;w13FileStats()}
+function w13FileDownload(){const name=(val('w13FileName').trim()||fileName||'sky-file.txt');
+ dl(name,val('w13FileText'))}
+function openFile(){openModal('File tools — parho, badlo, gino',
+ '<label>Text / JSON / CSV file chuno</label><input type="file" accept=".txt,.json,.csv,.md,.log,text/*,application/json" onchange="w13FileLoad(this)">'+
+ '<div id="w13FileMsg" class="w13-note">Ya neeche khud text likh / paste kar do.</div>'+
+ '<textarea id="w13FileText" rows="9" placeholder="Text yahan aayega"></textarea>'+
+ '<div class="w13-stats" id="w13FileStats"></div>'+
+ '<div class="w13-btns"><button class="btn w13-ghost" onclick="w13FileJson(\'pretty\')">JSON saaf karo</button>'+
+ '<button class="btn w13-ghost" onclick="w13FileJson(\'min\')">JSON chhota karo</button></div>'+
+ '<div class="w13-btns"><button class="btn w13-ghost" onclick="w13FileCase(\'up\')">BARA</button>'+
+ '<button class="btn w13-ghost" onclick="w13FileCase(\'low\')">chhota</button>'+
+ '<button class="btn w13-ghost" onclick="w13FileCase(\'title\')">Har Lafz Bara</button></div>'+
+ '<label>Download ka naam</label><input id="w13FileName" value="sky-file.txt">'+
+ '<div class="w13-btns"><button class="btn" onclick="w13FileDownload()">File download</button>'+
+ '<button class="btn w13-ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById(\'w13FileText\').value);toast(\'Copy ho gaya\')">Copy karo</button></div>');
+ $('w13FileText').addEventListener('input',w13FileStats);w13FileStats()}
+
+/* ---------- 5. Calendar event ---------- */
+function calFields(){return{title:val('w13CalTitle').trim(),date:val('w13CalDate'),
+ start:val('w13CalStart')||'09:00',end:val('w13CalEnd')||'10:00',
+ place:val('w13CalPlace').trim(),detail:val('w13CalDetail').trim()}}
+function calCheck(f){if(!f.title)return 'Pehle kaam ka naam likho.';
+ if(!f.date)return 'Tareekh chuno.';
+ if(f.end<=f.start)return 'Khatam ka time shuru se baad rakho.';
+ return ''}
+function w13CalIcs(){const f=calFields();const err=calCheck(f);
+ if(err){setOut('w13CalMsg',err,'w13-err');return}
+ dl(f.title.replace(/[^\w\- ]/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'.ics',
+  icsBuild(f),'text/calendar;charset=utf-8');
+ setOut('w13CalMsg','.ics file download ho gayi — usay kholo to calendar mein kaam lag jayega, 30 minute pehle yaad bhi dilayega.','w13-ok')}
+function w13CalGoogle(){const f=calFields();const err=calCheck(f);
+ if(err){setOut('w13CalMsg',err,'w13-err');return}
+ window.open(gcalLink(f),'_blank')}
+function openCal(){const today=new Date();const iso=today.toISOString().slice(0,10);
+ openModal('Calendar event — yaad wala kaam',
+ '<label>Kaam kya hai?</label><input id="w13CalTitle" placeholder="Maslan: Customer ko call karni hai">'+
+ '<label>Tareekh</label><input id="w13CalDate" type="date" value="'+iso+'">'+
+ '<div class="w13-grid2"><div><label>Shuru</label><input id="w13CalStart" type="time" value="09:00"></div>'+
+ '<div><label>Khatam</label><input id="w13CalEnd" type="time" value="10:00"></div></div>'+
+ '<label>Jagah</label><input id="w13CalPlace" placeholder="Maslan: Quetta, dukaan par">'+
+ '<label>Tafseel</label><textarea id="w13CalDetail" rows="3" placeholder="Jo yaad rakhna hai"></textarea>'+
+ '<div id="w13CalMsg" class="w13-note">.ics file mobile/PC ke calendar mein khulti hai. Google Calendar wala button seedha Google mein kholta hai (Pakistan time).</div>'+
+ '<div class="w13-btns"><button class="btn" onclick="w13CalIcs()">.ics download</button>'+
+ '<button class="btn w13-ghost" onclick="w13CalGoogle()">Google Calendar mein lagao</button></div>')}
+
+/* ---------- 6. Contact card ---------- */
+function w13Vcf(){const f={name:val('w13VcName').trim(),phone:val('w13VcPhone').trim(),
+ email:val('w13VcEmail').trim(),org:val('w13VcOrg').trim(),addr:val('w13VcAddr').trim(),note:val('w13VcNote').trim()};
+ if(!f.name){setOut('w13VcMsg','Pehle naam likho.','w13-err');return}
+ if(!f.phone&&!f.email){setOut('w13VcMsg','Number ya email — ek zaroor likho.','w13-err');return}
+ dl(f.name.replace(/[^\w\- ]/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'.vcf',
+  vcfBuild(f),'text/vcard;charset=utf-8');
+ setOut('w13VcMsg','Contact card download ho gaya — WhatsApp par bhej do, doosra banda ek tap mein number save kar lega.','w13-ok')}
+function openContact(){const saved=store13.get('w13contact',null)||{};
+ openModal('Contact card — number bhejo asaan se',
+ '<label>Naam</label><input id="w13VcName" placeholder="Apna naam">'+
+ '<label>Mobile number</label><input id="w13VcPhone" type="tel" placeholder="03xx-xxxxxxx">'+
+ '<label>Email</label><input id="w13VcEmail" type="email" placeholder="naam@gmail.com">'+
+ '<label>Dukaan / company</label><input id="w13VcOrg" placeholder="Maslan: AK Khan Enterprises">'+
+ '<label>Pata</label><input id="w13VcAddr" placeholder="Sheher, ilaqa">'+
+ '<label>Note</label><input id="w13VcNote" placeholder="Maslan: Subah 9 se raat 9 tak call karo">'+
+ '<div id="w13VcMsg" class="w13-note">.vcf file banti hai jo har mobile mein contact save kar deti hai.</div>'+
+ '<div class="w13-btns"><button class="btn" onclick="w13VcfSave()">Contact card download (.vcf)</button></div>');
+ $('w13VcName').value=saved.name||'';$('w13VcPhone').value=saved.phone||'';
+ $('w13VcEmail').value=saved.email||'';$('w13VcOrg').value=saved.org||'';
+ $('w13VcAddr').value=saved.addr||'';$('w13VcNote').value=saved.note||''}
+function w13VcfSave(){store13.set('w13contact',{name:val('w13VcName'),phone:val('w13VcPhone'),
+ email:val('w13VcEmail'),org:val('w13VcOrg'),addr:val('w13VcAddr'),note:val('w13VcNote')});w13Vcf()}
+
+/* ---------- 7. Maps ---------- */
+let mapsNear='';
+function w13MapsGo(q){const area=val('w13MapsArea').trim();
+ const near=mapsNear||area;window.open(mapsSearchLink(q,near),'_blank')}
+function w13MapsDir(){const from=val('w13MapsFrom').trim(),to=val('w13MapsTo').trim();
+ if(!to){setOut('w13MapsMsg','Pehle batao jana kahan hai.','w13-err');return}
+ window.open(mapsDirLink(from||mapsNear||val('w13MapsArea').trim(),to,val('w13MapsMode')),'_blank')}
+function w13MapsLocate(){if(!navigator.geolocation){
+  setOut('w13MapsMsg','Is device par location nahi milti — sheher ka naam likh do, kaam chal jayega.','w13-err');return}
+ setOut('w13MapsMsg','Location dhoond rahi hoon… mobile ijazat mange to "Allow" dabana.','w13-note');
+ navigator.geolocation.getCurrentPosition(p=>{mapsNear=p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5);
+  setOut('w13MapsMsg','Location mil gayi. Ab neeche wala koi button dabao — sab se qareebi jagah pehle aayegi.','w13-ok')},
+  ()=>setOut('w13MapsMsg','Location nahi mili (ijazat nahi di ya GPS band hai). Sheher / ilaqa likh kar bhi dhoond sakte ho.','w13-err'),
+  {timeout:10000})}
+function openMaps(){mapsNear='';const area=store13.get('w13area','Quetta');
+ openModal('Maps — qareebi jagah aur rasta',
+ '<label>Sheher / ilaqa</label><input id="w13MapsArea" value="'+esc13(area)+'" placeholder="Maslan: Quetta, Satellite Town">'+
+ '<div class="w13-btns"><button class="btn w13-ghost" onclick="w13MapsLocate()">Meri location lo (sab se qareeb)</button></div>'+
+ '<div id="w13MapsMsg" class="w13-note">Button dabane se Google Maps khulega — wahan asal jagah, faasla aur rasta dikhega. Internet chahiye.</div>'+
+ '<div class="w13-btns">'+
+ '<button class="btn" onclick="w13MapsGo(\'hospital\')">Hospital</button>'+
+ '<button class="btn" onclick="w13MapsGo(\'pharmacy medical store\')">Pharmacy / dawai</button></div>'+
+ '<div class="w13-btns">'+
+ '<button class="btn w13-ghost" onclick="w13MapsGo(\'bank\')">Bank</button>'+
+ '<button class="btn w13-ghost" onclick="w13MapsGo(\'ATM\')">ATM</button>'+
+ '<button class="btn w13-ghost" onclick="w13MapsGo(\'petrol pump\')">Petrol pump</button></div>'+
+ '<div class="w13-btns">'+
+ '<button class="btn w13-ghost" onclick="w13MapsGo(\'restaurant\')">Khana / restaurant</button>'+
+ '<button class="btn w13-ghost" onclick="w13MapsGo(\'mobile shop\')">Mobile dukaan</button>'+
+ '<button class="btn w13-ghost" onclick="w13MapsGo(\'bus stand\')">Bus adda</button></div>'+
+ '<h3 style="margin:16px 0 4px">Rasta batao (directions)</h3>'+
+ '<label>Kahan se</label><input id="w13MapsFrom" placeholder="Khaali chhoro to upar wala sheher / location lagegi">'+
+ '<label>Kahan jana hai</label><input id="w13MapsTo" placeholder="Maslan: Civil Hospital Quetta">'+
+ '<label>Kaise jana hai</label><select id="w13MapsMode"><option value="driving">Gaari / bike</option>'+
+ '<option value="walking">Paidal</option><option value="transit">Bus</option></select>'+
+ '<div class="w13-btns"><button class="btn" onclick="w13MapsDir()">Rasta kholo</button></div>');
+ $('w13MapsArea').addEventListener('change',e=>store13.set('w13area',e.target.value.trim()))}
+
+/* ---------- 8. Translate ---------- */
+function trDir(){const d=val('w13TrDir')||'auto';const t=val('w13TrIn');
+ if(d==='en-ur')return{from:'en',to:'ur'};if(d==='ur-en')return{from:'ur',to:'en'};
+ const from=detectLang(t);return{from,to:from==='ur'?'en':'ur'}}
+function w13TrGoogle(){const t=val('w13TrIn').trim();if(!t){toast('Pehle kuch likho');return}
+ const d=trDir();window.open(googleTranslateLink(t,d.from,d.to),'_blank')}
+function w13TrSwap(){const a=$('w13TrIn'),b=$('w13TrOut');const tmp=a.value;a.value=b.value;b.value=tmp;
+ const sel=$('w13TrDir');sel.value=sel.value==='en-ur'?'ur-en':sel.value==='ur-en'?'en-ur':'auto'}
+async function w13Translate(){const t=val('w13TrIn').trim();
+ if(!t){toast('Pehle kuch likho');return}
+ if(t.length>450||new Blob([t]).size>480){setOut('w13TrMsg','Ek dafa mein chhota hissa bhejo (chhota jumla rakho) — ya Google Translate wala button dabao, wahan lamba bhi chalega.','w13-err');return}
+ const d=trDir();setOut('w13TrMsg','Tarjuma ho raha hai…','w13-note');
+ const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+ const timer=ctrl?setTimeout(()=>ctrl.abort(),12000):null;
+ try{const r=await fetch(translateApiUrl(t,d.from,d.to),ctrl?{signal:ctrl.signal}:undefined);
+  if(timer)clearTimeout(timer);
+  const j=await r.json();
+  const out=j&&j.responseData&&j.responseData.translatedText;
+  if(!out||/INVALID|QUERY LENGTH|MYMEMORY WARNING/i.test(out))throw new Error('quota');
+  $('w13TrOut').value=out;
+  setOut('w13TrMsg','Ho gaya ('+(d.from==='ur'?'Urdu → English':'English → Urdu')+'). Muft service hai, kabhi kabhi lafz ulta-seedha ho sakta hai — ahem baat Google par bhi dekh lena.','w13-ok')}
+ catch(e){if(timer)clearTimeout(timer);
+  setOut('w13TrMsg','Tarjuma nahi hua — internet check karo, ya neeche "Google Translate mein kholo" dabao, wahan zaroor ho jayega.','w13-err')}}
+function openTranslate(){openModal('Translate — Urdu / English',
+ '<label>Kis taraf tarjuma?</label><select id="w13TrDir">'+
+ '<option value="auto">Khud pehchano (Urdu likha to English, English likha to Urdu)</option>'+
+ '<option value="en-ur">English → Urdu</option><option value="ur-en">Urdu → English</option></select>'+
+ '<label>Yahan likho</label><textarea id="w13TrIn" rows="4" placeholder="Maslan: Please send the price list"></textarea>'+
+ '<div class="w13-btns"><button class="btn" onclick="w13Translate()">Tarjuma karo</button>'+
+ '<button class="btn w13-ghost" onclick="w13TrSwap()">Ulta karo ⇄</button></div>'+
+ '<label>Tarjuma</label><textarea id="w13TrOut" rows="4" placeholder="Tarjuma yahan aayega"></textarea>'+
+ '<div id="w13TrMsg" class="w13-note">Internet chahiye. Muft service ki roz ki had hai — had khatam ho to Google wala button kaam karega.</div>'+
+ '<div class="w13-btns"><button class="btn w13-ghost" onclick="w13TrGoogle()">Google Translate mein kholo</button>'+
+ '<button class="btn w13-ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById(\'w13TrOut\').value);toast(\'Copy ho gaya\')">Tarjuma copy karo</button></div>')}
+
+/* ---------- 9. News ---------- */
+const NEWS_FEEDS={bbc:{label:'BBC Urdu',feed:'https://feeds.bbci.co.uk/urdu/rss.xml',site:'https://www.bbc.com/urdu'},
+ dawn:{label:'Dawn (English)',feed:'https://www.dawn.com/feeds/home',site:'https://www.dawn.com'}};
+async function w13News(key){const src=NEWS_FEEDS[key];if(!src)return;
+ const host=$('w13NewsList');host.innerHTML='<div class="w13-note">'+src.label+' ki khabrein aa rahi hain…</div>';
+ const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+ const timer=ctrl?setTimeout(()=>ctrl.abort(),15000):null;
+ try{const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(src.feed),
+   ctrl?{signal:ctrl.signal}:undefined);
+  if(timer)clearTimeout(timer);if(!r.ok)throw new Error('http '+r.status);
+  const items=rssParse(await r.text(),15);
+  if(!items.length)throw new Error('khaali');
+  host.innerHTML='<div class="w13-news">'+items.map(it=>
+   '<a href="'+esc13(it.link)+'" target="_blank" rel="noopener">'+esc13(it.title)+
+   (it.date?'<small>'+esc13(it.date)+'</small>':'')+'</a>').join('')+'</div>'+
+   '<div class="w13-note">Khabar dabao to asal website par khulegi.</div>'}
+ catch(e){if(timer)clearTimeout(timer);
+  host.innerHTML='<div class="w13-err">Khabrein yahan nahi aayein — internet ya khabar wali service is waqt jawab nahi de rahi. '+
+  'Neeche wale button se seedha '+src.label+' ki website khol lo, wahan taaza khabrein milengi.</div>'}}
+function openNews(){openModal('Khabrein — BBC Urdu / Dawn',
+ '<div class="w13-btns"><button class="btn" onclick="w13News(\'bbc\')">BBC Urdu khabrein</button>'+
+ '<button class="btn w13-ghost" onclick="w13News(\'dawn\')">Dawn khabrein</button></div>'+
+ '<div id="w13NewsList"><div class="w13-note">Upar wala button dabao — taaza khabrein yahin aa jayengi. Internet chahiye.</div></div>'+
+ '<div class="w13-btns">'+
+ '<a class="btn w13-ghost w13-link" href="https://www.bbc.com/urdu" target="_blank" rel="noopener">BBC Urdu website</a>'+
+ '<a class="btn w13-ghost w13-link" href="https://www.dawn.com" target="_blank" rel="noopener">Dawn website</a></div>')}
+
+/* ---------- registration: maujooda TOOLS pattern ---------- */
+const NEW_TOOLS=[
+ ['Document maker (Letter / CV)',openDoc],
+ ['Spreadsheet (table hisaab)',openSheet],
+ ['Photo tools (size filter)',openPhoto],
+ ['File tools (JSON / lafz ginti)',openFile],
+ ['Calendar event (.ics)',openCal],
+ ['Contact card (.vcf)',openContact],
+ ['Maps (qareebi jagah / rasta)',openMaps],
+ ['Translate (Urdu / English)',openTranslate],
+ ['Khabrein (BBC Urdu / Dawn)',openNews]];
+/* inline onclick ke liye global handlers */
+['w13DocPreview','w13DocTemplate','w13DocDownload','w13DocPrint','w13CellFocus','w13CellBlur',
+ 'w13SheetAddRow','w13SheetAddCol','w13SheetClear','w13SheetSample','w13SheetCsv','w13SheetUpload',
+ 'w13PhotoLoad','w13PhotoRotate','w13PhotoDownload','w13FileLoad','w13FileJson','w13FileCase',
+ 'w13FileDownload','w13CalIcs','w13CalGoogle','w13Vcf','w13VcfSave','w13MapsGo','w13MapsDir',
+ 'w13MapsLocate','w13Translate','w13TrGoogle','w13TrSwap','w13News'].forEach(n=>{G[n]=eval(n)});
+G.SkyWork={wordStats,jsonPretty,jsonMinify,csvParse,csvStringify,evalFormula,cellDisplay,
+ idxToCol,colToIdx,docText,docHtml,DOC_TEMPLATES,icsBuild,gcalLink,vcfBuild,
+ mapsSearchLink,mapsDirLink,detectLang,translateApiUrl,googleTranslateLink,rssParse,
+ photoFilter,photoSize,NEW_TOOLS:NEW_TOOLS.map(t=>t[0])};
+if(typeof document!=='undefined'&&document.getElementById){
+ if(typeof TOOLS!=='undefined'&&Array.isArray(TOOLS)){
+  NEW_TOOLS.forEach(t=>{if(!TOOLS.some(x=>x[0]===t[0]))TOOLS.push(t)});
+  if(typeof renderTools==='function'){
+   const s=document.getElementById('toolSearch');renderTools(s?s.value||'':'')}}
+ else{ /* fallback: TOOLS na mile to apna card scr-tools mein */
+  const host=document.getElementById('scr-tools');
+  if(host&&!document.getElementById('w13OwnGrid')){
+   const h=document.createElement('h2');h.className='sec';h.textContent='Asal kaam ke tools';
+   const g=document.createElement('div');g.className='grid';g.id='w13OwnGrid';
+   NEW_TOOLS.forEach(t=>{const b=document.createElement('button');b.className='tile';
+    b.innerHTML='<span class="ini">'+esc13(t[0][0])+'</span>'+esc13(t[0]);
+    b.onclick=t[1];g.appendChild(b)});
+   host.appendChild(h);host.appendChild(g)}}}
+})();
+</script>
+
+<!-- Sky v13 PC Control layer — index.html mein </body> se pehle ye poora block lagao.
+     Saath mein repo root mein sky-pc.zip aur pc/ folder push karo, tab download links live honge.
+     Sach limit: browser se poora PC click NAHI hota. Asal PC control laptop par chalne
+     wala Python system (Jay PC Tez) karta hai; Sky sirf download, steps aur command
+     tayyar/copy/share karta hai. -->
+<style id="sky-v13-pc">
+/* ===== Sky v13 — PC Control (Jay PC Tez) ===== */
+.pccard{grid-column:1/-1;text-align:left}
+.pccard h3{margin:0 0 6px;font-size:17px}
+.pccard p{color:var(--mut,#9aa4bd);line-height:1.6;margin:6px 0;font-size:14.5px}
+.pcdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#f5a623;margin-right:7px;vertical-align:1px}
+.pclimit{background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.45);border-radius:14px;padding:11px 13px;color:var(--txt,#f2f4fa)!important;font-size:14px}
+.pcbtns{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}
+.pcbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line,rgba(255,255,255,.14));background:var(--card2,#1b2236);color:var(--txt,#f2f4fa);border-radius:999px;padding:10px 15px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit}
+.pcbtn:active{transform:scale(.97)}
+.pcbtn.main{background:linear-gradient(90deg,#5b8cff,#a78bfa);color:#fff;border:0}
+.pccard ol{margin:8px 0 8px 20px;padding:0;line-height:1.75;color:var(--txt,#f2f4fa);font-size:14.5px}
+.pccard code{background:rgba(127,127,180,.25);padding:1px 7px;border-radius:6px;font-size:13px;word-break:break-all}
+.pcgroup{margin:13px 0 5px;font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--mut,#9aa4bd)}
+.pcchips{display:flex;gap:7px;flex-wrap:wrap}
+.pcchip{border:1px solid var(--line,rgba(255,255,255,.14));background:var(--card2,#1b2236);color:var(--txt,#f2f4fa);border-radius:999px;padding:8px 12px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.pcchip:hover{border-color:#a78bfa}
+.pcbox{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pcbox input{flex:1;min-width:180px;width:auto;margin:0}
+.pcstatus{font-size:13px;color:var(--mut,#9aa4bd);min-height:19px;margin-top:7px;line-height:1.55}
+.pchist{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.pchome{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:var(--card,#141926);border:1px solid var(--line,rgba(255,255,255,.12));color:var(--txt,#f2f4fa);border-radius:18px;padding:13px 15px;margin:10px 0;cursor:pointer;font-family:inherit;font-size:14.5px}
+.pchome b{display:block;font-size:15px}
+.pchome small{color:var(--mut,#9aa4bd);line-height:1.45}
+.pchome .pcgo{margin-left:auto;font-weight:800;color:#a78bfa;flex:none}
+@media(max-width:640px){.pcbtn{padding:10px 13px}.pcbox input{min-width:140px}}
+</style>
+<script id="sky-v13-pc-js">
+/* ===== Sky v13 — PC Control card (Setting + home) =====
+   Sach: ye card browser se PC click NAHI karta. Asal kaam laptop par
+   Jay PC Tez (Python) karta hai. Yahan se download, steps, aur command
+   copy/share hota hai — command laptop par bolna ya GUI mein likhna hoga. */
+(function(){
+'use strict';
+var $id=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var ZIP_REL='https://github.com/khanbaba123326-maker/Sky/archive/refs/heads/main.zip';
+var ZIP_LIVE='https://github.com/khanbaba123326-maker/Sky/archive/refs/heads/main.zip';
+var REPO_PC='https://github.com/khanbaba123326-maker/Sky/tree/main/pc';
+var GROUPS=[
+ ['App kholna',['chrome kholo','whatsapp kholo','capcut kholo','notepad kholo','calculator kholo','settings kholo']],
+ ['Browser / search',['youtube kholo','gmail kholo','youtube par imou camera search karo','daraz par shoes search karo','new tab','refresh']],
+ ['Ek saath kai kaam',['chrome kholo phir gmail kholo','subah-ka-kaam macro chalao','dukaan-check macro chalao']],
+ ['Likhna, click, window',['likho Assalam o Alaikum','send par click karo','enter','copy','save','window band karo','desktop dikhao']],
+ ['Media aur system',['next gana','volume 50','screenshot','pc ka haal','time kya hai','10 minute baad yaad dilao chai','phir se karo','ruko']]
+];
+function say(msg){
+  var st=$id('pcStatus'); if(st) st.textContent=msg;
+  try{ if(typeof toast==='function') toast(msg); }catch(e){}
+}
+function hist(){
+  try{ return JSON.parse(localStorage.getItem('sky_pc_cmds')||'[]'); }catch(e){ return []; }
+}
+function saveHist(cmd){
+  var h=hist().filter(function(x){return x!==cmd});
+  h.unshift(cmd); h=h.slice(0,6);
+  try{ localStorage.setItem('sky_pc_cmds',JSON.stringify(h)); }catch(e){}
+  renderHist();
+}
+function renderHist(){
+  var box=$id('pcHist'); if(!box) return;
+  var h=hist();
+  box.innerHTML=h.length?('<span class="pcgroup" style="margin:0">Pichli commands:</span>'+h.map(function(c){
+    return '<button type="button" class="pcchip" data-pc-cmd="'+esc(c)+'">'+esc(c)+'</button>';
+  }).join('')):'';
+}
+function setCmd(cmd){
+  var inp=$id('pcCmd'); if(!inp) return;
+  inp.value=cmd; inp.focus();
+  say('Command tayyar hai. "Copy karo" dabao, phir laptop par Jay PC Tez mein bolo ya GUI mein paste karo.');
+}
+function copyText(text,okMsg){
+  function done(){ say(okMsg); }
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }
+    catch(e){ say('Copy nahi hua — command ko haath se select karke copy kar lo: '+text); }
+    ta.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,fallback);
+  }else fallback();
+}
+function currentCmd(){
+  var inp=$id('pcCmd');
+  var cmd=inp?inp.value.trim():'';
+  if(!cmd){ say('Pehle command likho, ya upar kisi command par tap karo.'); if(inp)inp.focus(); }
+  return cmd;
+}
+function build(){
+  if($id('pcCard')) return true;
+  var set=$id('scr-set'); if(!set) return false;
+  var grid=set.querySelector('.grid')||set;
+  var card=document.createElement('div');
+  card.className='card pccard'; card.id='pcCard';
+  var groupsHtml=GROUPS.map(function(g){
+    return '<div class="pcgroup">'+esc(g[0])+'</div><div class="pcchips">'+
+      g[1].map(function(c){return '<button type="button" class="pcchip" data-pc-cmd="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+
+      '</div>';
+  }).join('');
+  card.innerHTML=
+    '<h3><span class="pcdot"></span>PC Control — Jay PC Tez</h3>'+
+    '<p>Bolne se poora Windows PC chalao: app kholo, search karo, likho, click karo, '+
+    'window/media sambhalo, reminder lagao. Bilkul free, koi API key nahi, koi minute-limit nahi.</p>'+
+    '<p class="pclimit"><b>Sach wali limit, saaf saaf:</b> browser (Sky) se poora PC click '+
+    '<b>nahi</b> hota — browser ko ye ijazat hi nahi milti. Asal PC control ek chhota Python '+
+    'system <b>Jay PC Tez</b> karta hai jo tumhare <b>laptop par chalta hai</b>. Sky ka kaam hai: '+
+    'wo system download karwana, lagane ke steps batana, aur command tayyar karke copy/share karna. '+
+    'Command asal mein laptop par bolna ya wahan ke control panel mein likhna hoga.</p>'+
+    '<div class="pcbtns">'+
+      '<a class="pcbtn main" href="'+ZIP_REL+'" download>⬇ Sky poora system download karo (zip)</a>'+
+      '<a class="pcbtn" href="'+REPO_PC+'" target="_blank" rel="noopener">GitHub par pc/ folder</a>'+
+      '<a class="pcbtn" href="'+ZIP_LIVE+'" target="_blank" rel="noopener">Seedha zip link</a>'+
+    '</div>'+
+    '<p>Download wala zip Sky repo mein <code>pc/</code> folder ke saath push hote hi in links se milega. '+
+    'Zip ke andar <code>sky-pc/</code> folder hai — wahi poora system hai.</p>'+
+    '<div class="pcgroup">Windows laptop par lagane ke steps (sirf pehli dafa)</div>'+
+    '<ol>'+
+      '<li><b>Python lagao:</b> python.org se Python download karke install karo. Install ke waqt '+
+      '<b>“Add python.exe to PATH”</b> wala tick zaroor lagana.</li>'+
+      '<li><b>Zip kholo:</b> upar se zip download karke unzip karo, phir <code>pc</code> folder kholo, '+
+      '<code>sky-pc</code> folder kholo.</li>'+
+      '<li><b>Ek dafa install:</b> <code>install-windows.bat</code> par double-click karo. '+
+      'Ye zaroori cheezein aur ~40 MB ki free awaaz (voice) model download karega — internet chahiye, kuch minute lagenge.</li>'+
+      '<li><b>Chalao:</b> <code>run.bat</code> double-click karo, phir bolo: <b>“chrome kholo”</b>.</li>'+
+      '<li><b>Control panel chahiye to:</b> <code>gui.bat</code> chalao — bara mic button, tayyar commands aur history milegi. '+
+      'Wahan command likh kar bhi chala sakte ho.</li>'+
+      '<li><b>Rokna ho to:</b> bolo <b>“ruko”</b>, ya mouse screen ke sab se upar-left kone par le jao — sab ruk jayega.</li>'+
+    '</ol>'+
+    '<p>Khatarnak command (PC band, delete, paisay) par system pehle poochta hai: '+
+    '<b>“Pakka? Haan bolo to kar dun”</b> — bina haan ke kuch nahi hota.</p>'+
+    '<div class="pcgroup">Command list — tap karo, neeche box mein aa jayegi</div>'+
+    groupsHtml+
+    '<div class="pcgroup">Command bhejo</div>'+
+    '<div class="pcbox">'+
+      '<input id="pcCmd" type="text" placeholder="Command likho — misaal: chrome kholo phir gmail kholo" autocomplete="off">'+
+      '<button type="button" class="pcbtn" id="pcMic" title="Bol kar command likho">🎤 Bolo</button>'+
+      '<button type="button" class="pcbtn main" id="pcCopy">Copy karo</button>'+
+      '<button type="button" class="pcbtn" id="pcShare">Share karo</button>'+
+      '<button type="button" class="pcbtn" id="pcLaptop">Laptop command copy</button>'+
+    '</div>'+
+    '<div class="pcstatus" id="pcStatus">Copy karke laptop par Jay PC Tez ke control panel mein paste karo, ya wahi command bol do. '+
+    '“Laptop command copy” se <code>python main.py --text "..."</code> wali line milti hai.</div>'+
+    '<div class="pchist" id="pcHist"></div>';
+  grid.appendChild(card);
+
+  card.addEventListener('click',function(ev){
+    var chip=ev.target.closest?ev.target.closest('[data-pc-cmd]'):null;
+    if(chip){ setCmd(chip.getAttribute('data-pc-cmd')); return; }
+    if(ev.target.id==='pcCopy'){
+      var c1=currentCmd(); if(c1){ saveHist(c1); copyText(c1,'Command copy ho gaya: '+c1); }
+    }else if(ev.target.id==='pcShare'){
+      var c2=currentCmd(); if(!c2) return; saveHist(c2);
+      if(navigator.share){
+        navigator.share({title:'Jay PC Tez command',text:c2}).then(
+          function(){ say('Command share ho gaya: '+c2); },
+          function(){ /* user ne share band kar diya — koi baat nahi */ });
+      }else{
+        copyText(c2,'Share yahan nahi chalta, command copy kar diya hai: '+c2);
+      }
+    }else if(ev.target.id==='pcLaptop'){
+      var c3=currentCmd(); if(!c3) return; saveHist(c3);
+      var line='python main.py --text "'+c3.replace(/"/g,'')+'"';
+      copyText(line,'Laptop wali line copy ho gayi. sky-pc folder mein Command Prompt khol kar paste karo.');
+    }else if(ev.target.id==='pcMic'){
+      var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!SR){ say('Is browser mein bol kar likhna nahi chalta — command haath se likh lo.'); return; }
+      try{
+        var rec=new SR(); rec.lang='ur-PK'; rec.interimResults=false;
+        say('Sun raha hoon… command bolo.');
+        rec.onresult=function(e){
+          var t=e.results[0][0].transcript.trim();
+          if(t) setCmd(t);
+        };
+        rec.onerror=function(){ say('Awaaz saaf nahi aayi — phir bolo ya likh lo.'); };
+        rec.start();
+      }catch(e){ say('Mic nahi khula — command likh lo.'); }
+    }
+  });
+  var inp=$id('pcCmd');
+  if(inp) inp.addEventListener('keydown',function(ev){
+    if(ev.key==='Enter'){ ev.preventDefault(); var b=$id('pcCopy'); if(b)b.click(); }
+  });
+  renderHist();
+
+  /* home par chhota entry card */
+  var home=$id('scr-home');
+  if(home&&!$id('pcHome')){
+    var tile=document.createElement('button');
+    tile.type='button'; tile.className='pchome'; tile.id='pcHome';
+    tile.innerHTML='<span style="font-size:22px">🖥️</span><span><b>PC Control</b>'+
+      '<small>Bolne se Windows laptop chalao — Jay PC Tez download, steps aur commands</small></span>'+
+      '<span class="pcgo">Kholo ›</span>';
+    tile.addEventListener('click',function(){
+      try{ if(typeof show==='function') show('set'); }catch(e){}
+      setTimeout(function(){
+        var c=$id('pcCard');
+        if(c) c.scrollIntoView({behavior:'smooth',block:'start'});
+      },80);
+    });
+    var chatbox=home.querySelector('.chatbox');
+    if(chatbox) home.insertBefore(tile,chatbox); else home.appendChild(tile);
+  }
+  var badge=document.querySelector('.logo small');
+  if(badge) badge.textContent='v13';
+  return true;
+}
+window.skyPcCommand=function(cmd){
+  build();
+  try{ if(typeof show==='function') show('set'); }catch(e){}
+  setCmd(String(cmd||''));
+};
+if(!build()){
+  document.addEventListener('DOMContentLoaded',build);
+  var tries=0, iv=setInterval(function(){
+    if(build()||++tries>20) clearInterval(iv);
+  },300);
+}
+})();
+</script>
+
 </body></html>
