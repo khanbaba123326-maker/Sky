@@ -5,7 +5,14 @@ nahi deti, khud kaam karti hai: sawal ke jawab, likhai, site kholna, search,
 note, task, timer, reminder, hisaab, mausam, dollar rate, paisa ledger aur
 roz ke 18 tools.
 
-**Live:** https://khanbaba123326-maker.github.io/Sky/ (v19 INFINITY)
+**Live:** https://khanbaba123326-maker.github.io/Sky/ (v24 FULL UPGRADE)
+
+## v24 FULL UPGRADE
+Ctrl+K command palette, shortcuts, deep research (Wikipedia + DuckDuckGo sources),
+chart (CSV/PNG), presentation slides, website themes + rang badlo, invoice/munafa/
+qist/discount/tax, quiz + flashcards, mission steps, code Copy/Run, photo filter,
+drag-drop + paste, memory manager, custom instructions, prompt library, chat
+export/print/share, font/density/theme settings, voice speed, online status.
 
 ## PROJECT INFINITY Sky ke andar
 Neeche wale nav mein **∞ Infinity** button hai (ya chat mein bolo "INFINITY kholo").

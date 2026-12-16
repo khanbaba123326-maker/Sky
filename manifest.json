@@ -1,1 +1,25 @@
-{"name": "Sky — Bolo, Kaam Ho Jayega", "short_name": "Sky", "description": "Muft Roman Urdu AI agent. Bolo ya likho, Jay khud kaam karti hai: sawal, likhai, site, search, note, task, timer, hisaab, mausam aur roz ke tools.", "lang": "ur", "dir": "ltr", "start_url": ".", "scope": ".", "display": "standalone", "orientation": "portrait", "background_color": "#0b0f1e", "theme_color": "#0b0f1e", "categories": ["productivity", "utilities"], "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
+{
+ "name": "Sky — Bolo, Kaam Ho Jayega",
+ "short_name": "Sky",
+ "description": "Muft Roman Urdu AI agent v24 FULL UPGRADE: chat, deep research, chart, presentation, website, invoice, quiz, mission, note, task, hisaab — ek hi chat mein.",
+ "lang": "ur",
+ "dir": "ltr",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0b0f1e",
+ "theme_color": "#0b0f1e",
+ "categories": [
+  "productivity",
+  "utilities"
+ ],
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}

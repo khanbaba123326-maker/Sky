@@ -190,7 +190,7 @@ body.light #composer{box-shadow:0 8px 30px rgba(0,0,0,.08)}
   <div class="sideLabel">Chats</div>
   <div id="chatList"></div>
   <div class="sideFoot">
-   <button class="userRow" id="userBtn"><span class="avatar">N</span><span><b>Naimat</b><small>Sky Free · v23</small></span></button>
+   <button class="userRow" id="userBtn"><span class="avatar">N</span><span><b>Naimat</b><small>Sky Free · v24</small></span></button>
   </div>
  </aside>
  <div id="scrim"></div>
@@ -926,5 +926,885 @@ if("serviceWorker"in navigator&&location.protocol.startsWith("http"))
 document.addEventListener("keydown",e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();newChat()}
  if(e.key==="Escape"){$("menu").classList.remove("on");$("plusMenu").classList.remove("on")}});
+</script>
+<script>
+/* ================= Sky v24 FULL UPGRADE layer =================
+   Purana data (sky15_, chats23) bilkul mehfooz — ye layer sirf upar jodti hai. */
+(function(){
+"use strict";
+var V24="v24 · FULL UPGRADE";
+var $v=function(id){return document.getElementById(id)};
+function dl(name,content,type){var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));
+ a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+function words(t){return String(t||"").trim().split(/\s+/).filter(Boolean).length}
+function num(n){return Number(n).toLocaleString("en-PK",{maximumFractionDigits:2})}
+function rs(n){return "Rs "+num(Math.round(n))}
+
+/* ---------- settings (nayi keys, purani mehfooz) ---------- */
+var set24=Object.assign({font:"normal",density:"aram",theme:(store.get("light",false)?"light":"dark"),rate:1,continuous:false},
+ store.get("v24settings",{}));
+function saveSet24(){store.set("v24settings",set24)}
+function applySet24(){
+ document.body.style.fontSize=set24.font==="bara"?"18px":set24.font==="chhota"?"14.5px":"16px";
+ document.body.classList.toggle("v24-compact",set24.density==="compact");
+ if(set24.theme==="auto"){var dark=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
+  light=!dark;document.body.classList.toggle("light",light)}
+ else if(set24.theme==="light"){light=true;document.body.classList.add("light")}
+ else if(set24.theme==="dark"){light=false;document.body.classList.remove("light")}}
+
+/* ---------- CSS ---------- */
+var css=document.createElement("style");css.textContent=[
+".v24-compact .msg{padding:7px 0}.v24-compact .msg.jay .body{line-height:1.5}",
+"#v24badge{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;color:#7dd3fc;white-space:nowrap}",
+"#v24badge:hover{background:var(--hover)}",
+"#v24status{font-size:11.5px;color:var(--faint);display:flex;align-items:center;gap:5px;white-space:nowrap}",
+"#v24status i{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block}",
+"#v24status.off i{background:#f87171}",
+".v24meta{font-size:11.5px;color:var(--faint);margin-top:5px;display:flex;gap:10px;flex-wrap:wrap}",
+".actions button.on{color:#7dd3fc;background:var(--hover)}",
+".codeWrap{position:relative}.codeBar{display:flex;gap:6px;justify-content:flex-end;margin:0 0 6px}",
+".codeBar button,.v24btn{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;background:var(--panel)}",
+".codeBar button:hover,.v24btn:hover{background:var(--panel2)}",
+".v24btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}",
+".v24card{border:1px solid var(--line);border-radius:16px;padding:16px;margin:8px 0;background:var(--panel)}",
+".v24card h4{margin:0 0 8px;font-size:16px}",
+".slides{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x mandatory}",
+".slide{flex:0 0 min(320px,82%);scroll-snap-align:start;border-radius:16px;padding:22px;min-height:190px;color:#fff;background:linear-gradient(135deg,#1e3a8a,#7c3aed)}",
+".slide:nth-child(2n){background:linear-gradient(135deg,#065f46,#0ea5e9)}",
+".slide:nth-child(3n){background:linear-gradient(135deg,#9d174d,#f59e0b)}",
+".slide h4{font-size:20px;margin:0 0 10px}.slide p,.slide li{font-size:14px;line-height:1.55}",
+".slide ul{margin-left:18px}.slide .n{opacity:.75;font-size:12px;font-weight:700}",
+".quizOpt{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:7px 0;background:var(--bg);font-size:14.5px}",
+".quizOpt:hover{background:var(--hover)}.quizOpt.sahi{border-color:#22c55e;color:#22c55e}.quizOpt.ghalat{border-color:#f87171;color:#f87171}",
+".flash{border:1px solid var(--line);border-radius:16px;padding:26px 18px;text-align:center;cursor:pointer;background:var(--panel);min-height:120px;display:grid;place-items:center}",
+".flash b{font-size:20px}.flash small{color:var(--muted);display:block;margin-top:8px}",
+".missionStep{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}",
+".missionStep:last-child{border-bottom:0}",
+".missionStep .tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto;display:grid;place-items:center;font-size:14px;color:#fff}",
+".missionStep.done .tick{background:#22c55e;border-color:#22c55e}",
+".missionStep.done .st{text-decoration:line-through;color:var(--muted)}",
+"#v24palette .sheet{max-width:560px;padding:10px}",
+"#v24palInput{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 15px;font:inherit;font-size:15.5px;outline:none}",
+".palItem{display:flex;gap:11px;width:100%;text-align:left;padding:11px 12px;border-radius:11px;align-items:center;font-size:14.5px}",
+".palItem:hover,.palItem.sel{background:var(--hover)}.palItem small{color:var(--muted);margin-left:auto;font-size:12px;white-space:nowrap}",
+".catChips{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 12px}",
+".catChips button{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600}",
+".catChips button.on{background:var(--text);color:var(--bg)}",
+".promptItem{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin:8px 0;font-size:14px;line-height:1.45}",
+".promptItem:hover{background:var(--hover)}.promptItem b{display:block;margin-bottom:2px}",
+"#v24drop{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(10,10,20,.72);color:#fff;font-size:22px;font-weight:700;text-align:center;padding:24px}",
+"#v24drop.on{display:grid}",
+".setRow textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px 11px;font:inherit;font-size:13.5px;width:210px;min-height:64px;resize:vertical}",
+".memRow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}",
+".memRow span{flex:1}.memRow button{color:var(--muted);padding:4px 8px}",
+"canvas.v24chart{width:100%;max-width:640px;height:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}",
+".srcList{font-size:13px;color:var(--muted)}",
+"@media(max-width:640px){#v24badge{display:none}#v24status{display:none}}",
+"@media print{#side,#topbar,#composerWrap,#canvas,.actions,#v24badge{display:none!important}body{overflow:visible}#scroll{overflow:visible}#thread{max-width:100%}}"
+].join("\n");document.head.appendChild(css);
+
+/* ---------- topbar badge + online status ---------- */
+var badge=document.createElement("button");badge.id="v24badge";badge.textContent=V24;
+badge.title="Command palette (Ctrl+K)";badge.onclick=function(){openPalette()};
+$v("modelBtn").after(badge);
+var statusEl=document.createElement("span");statusEl.id="v24status";
+statusEl.innerHTML="<i></i><span>Online</span>";
+document.querySelector(".topRight").prepend(statusEl);
+function syncStatus(){var on=navigator.onLine;statusEl.classList.toggle("off",!on);
+ statusEl.querySelector("span").textContent=on?"Online":"Offline"}
+window.addEventListener("online",function(){syncStatus();toast("Internet aa gaya")});
+window.addEventListener("offline",function(){syncStatus();toast("Internet band — note/task/hisaab phir bhi chalein ge")});
+syncStatus();
+/* version labels */
+document.querySelectorAll(".userRow small").forEach(function(el){el.textContent="Sky Free · v24"});
+$v("footNote").textContent="Sky v24 FULL UPGRADE · ghalti ho sakti hai, zaroori baat check kar lena. Ctrl+K dabao, saare kaam ek jagah.";
+document.title="Sky v24 — Bolo, Kaam Ho Jayega";
+
+/* ---------- suggestion cards refresh (categories) ---------- */
+SUGG.length=0;
+[["💰 Paisa","Chart banao: Jan 12000, Feb 18000, Mar 15000, Apr 24000"],
+ ["🛒 Store","Invoice banao: Ahmed, jacket 2400 x2, delivery 200"],
+ ["🎓 Seekhna","Quiz banao: english words"],
+ ["🎬 Video","Meri dukaan ki video ke liye 30 second ki script likho, Roman Urdu mein"],
+ ["✍️ Likhai","Presentation banao: Online store kaise chalaye"],
+ ["🌐 Website","Kapron ki dukaan par website banao"],
+ ["🔎 Research","Research karo: Pakistan mein online store kaise shuru karein"],
+ ["🎯 Mission","Mission: aaj store ki sales barhani hai"]].forEach(function(s){SUGG.push(s)});
+
+/* ---------- custom instructions brain prompt mein ---------- */
+var origSys=sysPrompt;
+sysPrompt=function(){var s=origSys();var ci=store.get("customInstr","");
+ if(ci)s+=" User ki khaas hidayat: "+ci;return s};
+
+/* ---------- voice speed + lagatar sunna ---------- */
+var origSpeak=speak;
+speak=function(text){if(!voiceOn||!("speechSynthesis" in window))return;
+ var clean=String(text).replace(/https?:\/\/\S+/g,"").replace(/[*#`>|]/g,"")
+  .replace(/\bRs\.?\s*/g,"Rupees ").replace(/\s+/g," ").trim().slice(0,700);
+ if(!clean)return;speechSynthesis.cancel();
+ var parts=clean.match(/[^.!?۔]+[.!?۔]*/g)||[clean];
+ parts.forEach(function(p){var u=new SpeechSynthesisUtterance(p.trim());var v=pickVoice();
+  if(v){u.voice=v;u.lang=v.lang}else u.lang="ur-PK";
+  u.rate=set24.rate||1;u.pitch=1.05;speechSynthesis.speak(u)})};
+$v("micBtn").onclick=function(){
+ var again=function(){listen(function(t){
+   send(t,true).then(function(){
+     if(!set24.continuous)return;
+     var wait=setInterval(function(){if(!speechSynthesis.speaking){clearInterval(wait);
+       if(set24.continuous)again()}},600)})},
+   function(st,info){if(st==="interim"){$v("input").value=info;syncInput()}
+    if(st==="error")toast(info==="not-allowed"?"Mic ki ijazat do":"Aawaz nahi aayi, dobara bolo")})};
+ again()};
+
+/* ---------- har jawab: waqt, lafz, pasand, code Copy/Run ---------- */
+var t0=0;
+var origAddMsg=addMsg;
+addMsg=function(who,text,opts){var m=origAddMsg(who,text,opts);
+ if(who==="jay"){m.meta={words:words(text),ms:t0?Date.now()-t0:0,at:Date.now()};saveChats();
+  var els=document.querySelectorAll("#thread .msg.jay");var last=els[els.length-1];
+  if(last&&!last.querySelector(".v24meta"))last.appendChild(metaEl(m))}
+ return m};
+function metaEl(m){var d=document.createElement("div");d.className="v24meta";
+ var bits=[];if(m.meta&&m.meta.ms>300)bits.push("⏱ "+(m.meta.ms/1000).toFixed(1)+" second");
+ bits.push(words(m.text)+" lafz");bits.push("Sky v24");
+ d.textContent=bits.join(" · ");return d}
+var origMsgEl=msgEl;
+msgEl=function(m,i){var d=origMsgEl(m,i);
+ if(m.who!=="jay")return d;
+ var act=d.querySelector(".actions");
+ if(act){var fb=store.get("feedback",{});var key=(m.meta&&m.meta.at)||i;
+  var like=document.createElement("button");like.title="Pasand aaya";like.textContent="👍";
+  var dis=document.createElement("button");dis.title="Pasand nahi aaya";dis.textContent="👎";
+  var vari=document.createElement("button");vari.title="Dusre andaaz mein jawab";vari.textContent="🔀";
+  if(fb[key]==="like")like.classList.add("on");if(fb[key]==="dislike")dis.classList.add("on");
+  like.onclick=function(){fb[key]="like";store.set("feedback",fb);
+   like.classList.add("on");dis.classList.remove("on");toast("Shukriya, yaad rakh liya")};
+  dis.onclick=function(){fb[key]="dislike";store.set("feedback",fb);
+   dis.classList.add("on");like.classList.remove("on");toast("Samajh gayi, agli baar behtar")};
+  vari.onclick=function(){var c=cur();var prev=c&&c.msgs.slice(0,i).reverse().find(function(x){return x.who==="me"});
+   if(prev)askBrain("Isi sawal ka jawab dusre, asaan andaaz mein Roman Urdu mein do: "+prev.text)};
+  act.appendChild(like);act.appendChild(dis);act.appendChild(vari)}
+ d.appendChild(metaEl(m));
+ d.querySelectorAll("pre").forEach(function(pre){
+  var wrap=document.createElement("div");wrap.className="codeWrap";
+  pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);
+  var bar=document.createElement("div");bar.className="codeBar";
+  bar.innerHTML='<button data-v24="codecopy">📋 Copy</button><button data-v24="coderun">▶ Run</button>';
+  wrap.insertBefore(bar,pre);
+  var out=document.createElement("div");out.className="v24card";out.style.display="none";
+  out.innerHTML="<h4>▶ Output</h4><pre style='white-space:pre-wrap'></pre>";wrap.appendChild(out)});
+ d.querySelectorAll("canvas.v24chart").forEach(drawChart);
+ return d};
+function drawChart(cv){try{var data=JSON.parse(decodeURIComponent(cv.dataset.chart));
+ var ctx=cv.getContext("2d");var W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+ var max=Math.max.apply(null,data.map(function(d){return d[1]}).concat([1]));
+ var bw=Math.min(90,(W-60)/data.length-14);var base=H-46;
+ var cols=["#0ea5e9","#8b5cf6","#ec4899","#22c55e","#f59e0b","#ef4444","#14b8a6","#f97316"];
+ ctx.font="600 15px system-ui";ctx.textAlign="center";
+ data.forEach(function(d,i){var h=Math.max(4,(H-110)*d[1]/max);
+  var x=40+i*((W-60)/data.length)+((W-60)/data.length-bw)/2;
+  ctx.fillStyle=cols[i%cols.length];
+  ctx.beginPath();ctx.roundRect(x,base-h,bw,h,7);ctx.fill();
+  ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--text")||"#ececec";
+  ctx.fillText(num(d[1]),x+bw/2,base-h-9);
+  ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--muted")||"#b4b4b4";
+  ctx.fillText(String(d[0]).slice(0,12),x+bw/2,base+22)});
+ ctx.strokeStyle="rgba(140,140,140,.5)";ctx.beginPath();ctx.moveTo(28,base);ctx.lineTo(W-16,base);ctx.stroke();
+}catch(e){}}
+function runJS(code,outPre){outPre.textContent="Chal raha hai…";
+ var fr=document.createElement("iframe");fr.sandbox="allow-scripts";fr.style.display="none";
+ document.body.appendChild(fr);
+ var done=false;
+ function onMsg(e){if(e.source!==fr.contentWindow)return;done=true;
+  window.removeEventListener("message",onMsg);fr.remove();
+  outPre.textContent=e.data&&e.data.out?e.data.out:"(koi output nahi — console.log likho)"}
+ window.addEventListener("message",onMsg);
+ fr.srcdoc="<script>var L=[];console.log=function(){L.push([].map.call(arguments,function(a){try{return typeof a==='object'?JSON.stringify(a):String(a)}catch(e){return String(a)}}).join(' '))};"
+  +"try{var r=(function(){"+code.replace(/<\/script>/gi,"<\\/script>")+"\n})();"
+  +"if(r!==undefined)L.push('Natija: '+r)}catch(e){L.push('Ghalti: '+e.message)}"
+  +"parent.postMessage({out:L.join('\\n')},'*')<\/script>";
+ setTimeout(function(){if(!done){window.removeEventListener("message",onMsg);fr.remove();
+  outPre.textContent="Waqt zyada lag gaya — code roka gaya (infinite loop ho sakta hai)."}},4000)}
+
+/* ---------- delegated clicks (reload ke baad bhi chalein) ---------- */
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-v24]");if(!b)return;var act=b.dataset.v24;
+ if(act==="codecopy"){var pre=b.closest(".codeWrap").querySelector("pre");
+  navigator.clipboard.writeText(pre.innerText);toast("Code copy ho gaya")}
+ if(act==="coderun"){var wrap=b.closest(".codeWrap");
+  var out=wrap.querySelector(".v24card");out.style.display="block";
+  runJS(wrap.querySelector("pre").innerText,out.querySelector("pre"))}
+ if(act==="chartcsv"){var data=JSON.parse(decodeURIComponent(b.dataset.chart));
+  dl("sky-chart.csv","Naam,Value\n"+data.map(function(d){return '"'+String(d[0]).replace(/"/g,'""')+'",'+d[1]}).join("\n"),"text/csv");toast("CSV download ho gaya")}
+ if(act==="chartpng"){var cv=b.closest(".msg").querySelector("canvas.v24chart");
+  var a=document.createElement("a");a.href=cv.toDataURL("image/png");a.download="sky-chart.png";a.click();toast("Chart tasveer download ho gayi")}
+ if(act==="slidesdl"){dl("sky-presentation.html",slidesHtml(b.dataset.topic),"text/html");toast("Presentation download ho gayi")}
+ if(act==="invoicedl"){dl("sky-invoice.html",decodeURIComponent(b.dataset.html),"text/html");toast("Invoice download ho gaya")}
+ if(act==="quizopt"){quizAnswer(b)}
+ if(act==="flash"){var f=b.closest(".flash");var on=f.dataset.on==="1";
+  f.dataset.on=on?"0":"1";f.querySelector("b").textContent=on?f.dataset.front:f.dataset.back;
+  f.querySelector("small").textContent=on?"Jawab dekhne ke liye tap karo":"Sawal dekhne ke liye tap karo"}
+ if(act==="missiontick"){missionTick(b)}
+ if(act==="exportmd")exportChat("md");
+ if(act==="exporttxt")exportChat("txt");
+ if(act==="printchat")window.print();
+ if(act==="sharechat")shareChat();
+});
+function exportChat(kind){var c=cur();if(!c||!c.msgs.length){toast("Pehle chat mein kuch likho");return}
+ var lines=c.msgs.map(function(m){return (m.who==="me"?"**Naimat:** ":"**Jay:** ")+m.text});
+ var body=(kind==="md"?"# Sky chat — "+c.title+"\n\n":"Sky chat — "+c.title+"\n\n")+
+  lines.join("\n\n")+"\n\n— Sky v24 se export";
+ dl("sky-chat."+kind,body,"text/plain;charset=utf-8");toast("Chat download ho gayi")}
+function shareChat(){var c=cur();var text=c?c.msgs.map(function(m){
+  return (m.who==="me"?"Naimat: ":"Jay: ")+m.text}).join("\n\n").slice(0,3000):"Sky v24";
+ if(navigator.share){navigator.share({title:"Sky chat",text:text}).catch(function(){})}
+ else{navigator.clipboard.writeText(text);toast("Chat copy ho gayi — kahin bhi paste karo")}}
+
+/* ---------- chart ---------- */
+function parseChartData(t){var pairs=[];var re=/([A-Za-z\u0600-\u06FF][\w\u0600-\u06FF ]*?)\s*[:=]?\s*(-?\d[\d,]*(?:\.\d+)?)/g;var m;
+ while((m=re.exec(t))){var name=m[1].trim().replace(/^(chart|graph|banao|data|numbers?)\s+/i,"");
+  if(name&&!/^(chart|graph|banao)$/i.test(name))pairs.push([name,+m[2].replace(/,/g,"")])}
+ if(pairs.length<2){var nums=t.match(/-?\d[\d,]*(?:\.\d+)?/g);
+  if(nums&&nums.length>=2)pairs=nums.map(function(n,i){return["Item "+(i+1),+n.replace(/,/g,"")]})}
+ return pairs.slice(0,12)}
+function chartMsg(data,title){var total=data.reduce(function(s,d){return s+d[1]},0);
+ var max=data.reduce(function(a,d){return d[1]>a[1]?d:a},data[0]);
+ var enc=encodeURIComponent(JSON.stringify(data));
+ var html="<p><strong>📊 "+esc(title||"Chart")+"</strong> — kul "+num(total)+", sab se zyada <strong>"+
+  esc(max[0])+" ("+num(max[1])+")</strong></p>"+
+  '<canvas class="v24chart" width="720" height="380" data-chart="'+enc+'"></canvas>'+
+  "<table><tr><th>Naam</th><th>Value</th><th>Hissa</th></tr>"+
+  data.map(function(d){return "<tr><td>"+esc(d[0])+"</td><td>"+num(d[1])+"</td><td>"+
+   (total?Math.round(d[1]/total*100):0)+"%</td></tr>"}).join("")+"</table>"+
+  '<div class="v24btns"><button class="v24btn" data-v24="chartcsv" data-chart="'+enc+'">⬇ CSV</button>'+
+  '<button class="v24btn" data-v24="chartpng">⬇ Tasveer PNG</button></div>';
+ var m=addMsg("jay","Chart ban gaya: "+data.map(function(d){return d[0]+" "+d[1]}).join(", "),{html:html});
+ var cv=document.querySelectorAll("#thread canvas.v24chart");
+ if(cv.length)drawChart(cv[cv.length-1]);speak("Chart ban gaya hai.");return m}
+
+/* ---------- presentation ---------- */
+function slideData(topic){var T=topic||"Mera Topic";
+ var cap=T.replace(/\b\w/g,function(c){return c.toUpperCase()});
+ return [[cap,["Sky v24 presentation","Roman Urdu mein asaan samjhaya gaya"]],
+  ["Masla kya hai?",[cap+" mein sab se bari rukawat kya hai","Log kahan phanste hain","Waqt aur paisa kahan zaya hota hai"]],
+  ["Hal",[cap+" ka saaf aur amli tareeqa","Chhote steps, roz ki progress","Jo kaam kare, wahi barhao"]],
+  ["Faiday",["Waqt bachega","Paisa saaf hisaab mein rahega","Customer ka bharosa barhega"]],
+  ["Kaise shuru karein",["Pehla chhota step aaj lo","Natija dekho, phir agla step","Har haftay review karo"]],
+  ["Natija",[cap+" mushkil nahi — tartib chahiye","Aaj se shuru karo, kal ka intezaar nahi"]]]}
+function slidesHtml(topic){var slides=slideData(topic);
+ return "<!DOCTYPE html><html lang=\"ur\"><head><meta charset=\"UTF-8\">"+
+ "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>"+esc(topic)+"</title>"+
+ "<style>body{margin:0;font-family:system-ui;background:#0b0f1e;color:#fff}"+
+ ".s{display:none;min-height:100dvh;padding:8vh 8vw;box-sizing:border-box}"+
+ ".s.on{display:block}h1{font-size:clamp(30px,6vw,58px)}li{font-size:clamp(17px,2.6vw,24px);margin:14px 0;line-height:1.5}"+
+ ".bar{position:fixed;bottom:18px;left:0;right:0;text-align:center}button{background:#fff;color:#111;border:0;border-radius:99px;padding:12px 26px;font-weight:800;margin:0 6px;cursor:pointer}</style></head><body>"+
+ slides.map(function(s,i){return '<section class="s'+(i===0?" on":"")+'"><p>Slide '+(i+1)+"/"+slides.length+
+  "</p><h1>"+esc(s[0])+"</h1><ul>"+s[1].map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></section>"}).join("")+
+ '<div class="bar"><button onclick="go(-1)">← Peeche</button><button onclick="go(1)">Aage →</button></div>'+
+ "<script>var i=0,S=document.querySelectorAll('.s');function go(d){S[i].classList.remove('on');"+
+ "i=Math.max(0,Math.min(S.length-1,i+d));S[i].classList.add('on')}"+
+ "document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)})<\/script></body></html>"}
+function presentationMsg(topic){var slides=slideData(topic);
+ var html="<p><strong>🎞 Presentation ban gayi: "+esc(topic)+"</strong> — "+slides.length+
+  " slides. Side par scroll karke dekho, download karke kahin bhi chalao.</p>"+
+  '<div class="slides">'+slides.map(function(s,i){return '<div class="slide"><div class="n">SLIDE '+
+   (i+1)+"/"+slides.length+"</div><h4>"+esc(s[0])+"</h4><ul>"+
+   s[1].map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div>"}).join("")+"</div>"+
+  '<div class="v24btns"><button class="v24btn" data-v24="slidesdl" data-topic="'+esc(topic)+'">⬇ Presentation download (HTML)</button></div>';
+ addMsg("jay","Presentation ban gayi: "+topic+" ("+slides.length+" slides)",{html:html});
+ speak("Presentation ban gayi hai.")}
+
+/* ---------- business pack ---------- */
+function invoiceMsg(raw){
+ var body=raw.replace(/^.*?(invoice|bill)\s*(banao|bana do)?[: ]*/i,"");
+ var parts=body.split(/[,;]/).map(function(s){return s.trim()}).filter(Boolean);
+ var customer="Customer",items=[];
+ parts.forEach(function(p){var m=p.match(/^(.+?)\s+(\d[\d,]*)(?:\s*[x×]\s*(\d+))?$/);
+  if(m&&items.length+1<parts.length||m&&/\d/.test(p)&&items.length>=0&&m[1].length>1&&parts.indexOf(p)>0)
+   items.push({name:m[1],price:+m[2].replace(/,/g,""),qty:+(m[3]||1)});
+  else if(!/\d/.test(p)&&customer==="Customer")customer=p;
+  else if(m)items.push({name:m[1],price:+m[2].replace(/,/g,""),qty:+(m[3]||1)})});
+ if(!items.length){say("Invoice ke liye aise bolo: invoice banao: Ahmed, jacket 2400 x2, delivery 200");return}
+ var total=items.reduce(function(s,i){return s+i.price*i.qty},0);
+ var invNo="SKY-"+Date.now().toString().slice(-6);
+ var rows=items.map(function(i){return "<tr><td>"+esc(i.name)+"</td><td>"+rs(i.price)+
+  "</td><td>"+i.qty+"</td><td>"+rs(i.price*i.qty)+"</td></tr>"}).join("");
+ var doc="<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><title>Invoice "+invNo+"</title>"+
+  "<style>body{font-family:system-ui;max-width:720px;margin:30px auto;padding:20px;color:#111}"+
+  "table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:10px;text-align:left}"+
+  ".t{font-size:22px;font-weight:900;text-align:right;margin-top:16px}</style></head><body>"+
+  "<h1>Invoice</h1><p>Number: "+invNo+"<br>Customer: "+esc(customer)+"<br>Tareekh: "+
+  new Date().toLocaleDateString("en-PK")+"</p><table><tr><th>Cheez</th><th>Rate</th><th>Tadaad</th><th>Kul</th></tr>"+
+  rows+"</table><div class=\"t\">Kul: "+rs(total)+"</div><p>Sky v24 se banaya gaya</p></body></html>";
+ var html='<div class="v24card"><h4>🧾 Invoice '+invNo+" — "+esc(customer)+"</h4>"+
+  "<table><tr><th>Cheez</th><th>Rate</th><th>Tadaad</th><th>Kul</th></tr>"+rows+"</table>"+
+  "<p style='text-align:right;font-size:19px'><strong>Kul: "+rs(total)+"</strong></p>"+
+  '<div class="v24btns"><button class="v24btn" data-v24="invoicedl" data-html="'+
+  encodeURIComponent(doc)+'">⬇ Invoice download</button>'+
+  '<button class="v24btn" data-v24="printchat">🖨 Print / PDF</button></div></div>';
+ addMsg("jay","Invoice ban gaya: "+customer+", kul "+rs(total),{html:html});
+ speak("Invoice ban gaya, kul "+rs(total))}
+
+/* ---------- quiz / flashcard ---------- */
+var QUIZ_BANK={
+ "english words":[["'Book' ka matlab?",["Kitaab","Qalam","Darwaza","Paani"],0],
+  ["'Fast' ka matlab?",["Sust","Tez","Bara","Chhota"],1],
+  ["'Happy' ka matlab?",["Udaas","Gussa","Khush","Thaka"],2],
+  ["'Water' ka matlab?",["Aag","Hawa","Mitti","Paani"],3],
+  ["'Friend' ka matlab?",["Dushman","Dost","Ustaad","Bhai"],1]],
+ "hisaab":[["15 + 27 = ?",["32","42","52","40"],1],
+  ["9 x 8 = ?",["64","72","81","56"],1],
+  ["100 ka 25% = ?",["20","25","30","50"],1],
+  ["144 / 12 = ?",["11","12","14","16"],1],
+  ["7 ka square = ?",["14","42","49","77"],2]],
+ "computer":[["Computer ka dimagh kisay kehte hain?",["RAM","CPU","Monitor","Mouse"],1],
+  ["Internet par website ka pata kya kehlata hai?",["URL","USB","PDF","SMS"],0],
+  ["File save karne ki shortcut?",["Ctrl+C","Ctrl+V","Ctrl+S","Ctrl+X"],2],
+  ["1 GB mein kitne MB hote hain (takreeban)?",["100","500","1024","2048"],2]]};
+function quizMsg(topic){var key=Object.keys(QUIZ_BANK).find(function(k){
+   return topic.toLowerCase().indexOf(k.split(" ")[0])>-1})||"english words";
+ var qs=QUIZ_BANK[key];
+ var html='<div class="v24card" data-quiz="'+encodeURIComponent(JSON.stringify({topic:key,qs:qs,i:0,score:0}))+'">'+
+  "<h4>🎓 Quiz: "+esc(key)+"</h4>"+quizInner(qs,0,0)+"</div>";
+ addMsg("jay","Quiz shuru: "+key+" ("+qs.length+" sawal)",{html:html});
+ speak("Quiz shuru karte hain.")}
+function quizInner(qs,i,score){if(i>=qs.length)
+  return "<p><strong>🏆 Quiz khatam!</strong> Score: <strong>"+score+"/"+qs.length+"</strong>"+
+   (score===qs.length?" — wah, saaray sahi!":score>=qs.length/2?" — acha kiya!":" — koi baat nahi, dobara try karo.")+
+   "</p><p>Dobara khelnay ke liye bolo: quiz banao</p>";
+ var q=qs[i];
+ return "<p><strong>Sawal "+(i+1)+"/"+qs.length+"</strong> · Score "+score+"</p><p>"+esc(q[0])+"</p>"+
+  q[1].map(function(o,j){return '<button class="quizOpt" data-v24="quizopt" data-j="'+j+'">'+
+   String.fromCharCode(65+j)+". "+esc(o)+"</button>"}).join("")}
+function quizAnswer(b){var card=b.closest("[data-quiz]");if(!card)return;
+ var st=JSON.parse(decodeURIComponent(card.dataset.quiz));
+ var q=st.qs[st.i],j=+b.dataset.j,sahi=j===q[2];
+ card.querySelectorAll(".quizOpt").forEach(function(o,k){
+  o.disabled=true;if(k===q[2])o.classList.add("sahi");else if(k===j)o.classList.add("ghalat")});
+ if(sahi)st.score++;st.i++;
+ var note=document.createElement("p");note.innerHTML=sahi?"✅ <strong>Sahi jawab!</strong>":
+  "❌ Ghalat — sahi jawab: <strong>"+esc(q[1][q[2]])+"</strong>";
+ card.appendChild(note);
+ setTimeout(function(){card.dataset.quiz=encodeURIComponent(JSON.stringify(st));
+  card.innerHTML="<h4>🎓 Quiz: "+esc(st.topic)+"</h4>"+quizInner(st.qs,st.i,st.score)},1100)}
+function flashMsg(pairs){var html="<p><strong>🃏 Flashcards</strong> — card par tap karo, jawab palat kar aayega.</p>"+
+ pairs.map(function(p){return '<div class="flash" data-v24="flash" data-on="0" data-front="'+esc(p[0])+
+  '" data-back="'+esc(p[1])+'" style="margin:8px 0"><div><b>'+esc(p[0])+
+  "</b><small>Jawab dekhne ke liye tap karo</small></div></div>"}).join("");
+ addMsg("jay","Flashcards ban gaye ("+pairs.length+")",{html:html})}
+
+/* ---------- mission runner ---------- */
+function missionSteps(goal){var g=goal.toLowerCase();var base;
+ if(/sales|store|dukaan|order/.test(g))base=[
+  "Aaj ke products aur rate check karo — jo khatam hai, use pehle theek karo",
+  "Sab se achay product ki saaf photo aur wazeh rate lagao",
+  "Purane customers ko pyar se message karo (spam nahi)",
+  "Ek chhoti offer banao jo asal mein de sakte ho",
+  "Shaam ko hisaab likho: kitne order, kitna munafa"];
+ else if(/seekh|learn|parhai|course/.test(g))base=[
+  "Aaj ka ek chhota topic chuno — bara bojh nahi",
+  "25 minute bina mobile ke parho/practice karo",
+  "Jo seekha, apne lafzon mein note banao",
+  "Ek chhoti misaal khud bana kar check karo",
+  "Kal ka topic abhi likh do taake rasta saaf rahe"];
+ else if(/video|youtube|tiktok/.test(g))base=[
+  "Video ka ek saaf topic aur pehle 3 second ka hook likho",
+  "Roshni aur aawaz check karke shoot karo",
+  "Faltu hisse kaato, caption Roman Urdu mein likho",
+  "Upload karke title mein asal faida likho",
+  "Comments ka jawab pyar se do, spam nahi"];
+ else base=["Goal ko ek saaf jumle mein likho: "+goal,
+  "Sab se pehla chhota step aaj hi karo",
+  "Zaroori cheezein ek jagah jama karo",
+  "Kaam karke natija check karo",
+  "Jo hua, note mein likho — agla step tay karo"];
+ return base}
+function missionHtml(mis){return '<div class="v24card" data-mission="'+mis.id+'">'+
+ "<h4>🎯 Mission: "+esc(mis.goal)+"</h4>"+
+ mis.steps.map(function(s,i){return '<div class="missionStep'+(s.done?" done":"")+'">'+
+  '<button class="tick" data-v24="missiontick" data-i="'+i+'">'+(s.done?"✓":"")+"</button>"+
+  '<span class="st">'+esc(s.text)+"</span></div>"}).join("")+
+ "<p style='margin-top:10px;color:var(--muted);font-size:13px'>"+
+ mis.steps.filter(function(s){return s.done}).length+"/"+mis.steps.length+
+ " ho gaye · har step par gol nishan dabao</p></div>"}
+function missionMsg(goal){var missions=store.get("missions",[]);
+ var mis={id:"m"+Date.now(),goal:goal,at:Date.now(),
+  steps:missionSteps(goal).map(function(s){return{text:s,done:false}})};
+ missions.unshift(mis);store.set("missions",missions.slice(0,20));
+ tasks.push({text:"Mission: "+goal,done:false});store.set("tasks",tasks);
+ notes.unshift("Mission shuru: "+goal+" ("+new Date().toLocaleString("en-PK")+")");
+ store.set("notes",notes);
+ addMsg("jay","Mission shuru: "+goal,{html:"<p><strong>Mission shuru kar diya</strong> — task aur note bhi save ho gaya. Ek ek step karke tick lagate jao.</p>"+missionHtml(mis)});
+ speak("Mission shuru kar diya hai.")}
+function missionTick(b){var card=b.closest("[data-mission]");if(!card)return;
+ var missions=store.get("missions",[]);
+ var mis=missions.find(function(x){return x.id===card.dataset.mission});if(!mis)return;
+ var i=+b.dataset.i;mis.steps[i].done=!mis.steps[i].done;store.set("missions",missions);
+ card.outerHTML=missionHtml(mis);
+ if(mis.steps.every(function(s){return s.done})){
+  notes.unshift("Mission mukammal: "+mis.goal);store.set("notes",notes);
+  say("🏆 Mission mukammal ho gaya: "+mis.goal+" — note mein bhi likh diya.")}}
+
+/* ---------- website builder v2 (themes + sections + follow-up edit) ---------- */
+var THEMES={neela:["#1e3a8a","#0ea5e9"],hara:["#064e3b","#22c55e"],gulabi:["#9d174d","#ec4899"],
+ kala:["#111827","#6b7280"],sunehra:["#78350f","#f59e0b"],jamni:["#4c1d95","#8b5cf6"],
+ laal:["#7f1d1d","#ef4444"],default:["#1e1b4b","#6d28d9"]};
+function buildSiteV2(topic,opts){opts=opts||{};
+ var T=(topic||"My Website").replace(/\b\w/g,function(c){return c.toUpperCase()});
+ var th=THEMES[opts.theme]||THEMES.default;
+ var dark=opts.dark;var bg=dark?"#0b0f1e":"#f8fafc",card=dark?"#151b31":"#ffffff",
+  ink=dark?"#eef2ff":"#0f172a",mut=dark?"#a5b4fc":"#475569",line=dark?"#263056":"#e2e8f0";
+ var isShop=/dukaan|store|shop|kapr|cloth|jacket|shoes|product/i.test(topic);
+ var isFood=/restaurant|khana|food|cafe|hotel/i.test(topic);
+ var cards=isShop?[["Nayi Collection","Taaza design, saaf photo aur wazeh rate — jo dikhe wahi mile."],
+   ["Cash on Delivery","Pehle cheez dekho, phir paisa do. Poore Pakistan mein delivery."],
+   ["Asaan Tabdeeli","Size ya rang pasand na aaye to asaan tabdeeli, koi jhanjhat nahi."],
+   ["WhatsApp Order","Ek message par order — jawab jaldi, baat saaf."]]
+  :isFood?[["Taaza Khana","Roz taaza, garam aur saaf khana — ghar jaisa zaiqa."],
+   ["Menu","Har roz ke khaas khane wazeh rate ke saath."],
+   ["Home Delivery","Garam khana darwaze tak, waqt par."],
+   ["Family Mahol","Saaf jagah, pyar bhari service."]]
+  :[["About "+T,"Sab zaroori baatein saaf aur asaan lafzon mein."],
+   ["Kyun Khaas Hai","Asal faiday, kis ke liye hai, aur kya farq hai."],
+   ["Kaise Kaam Karta Hai","Step by step, shuru se aakhir tak."],
+   ["Shuru Karein","Aaj ke pehle asaan steps, bina uljhan ke."]];
+ var prices=isShop||isFood?[["Basic","Rs 1,499","Roz ke istemal ke liye behtareen"],
+   ["Popular","Rs 2,499","Sab se zyada pasand kiya gaya"],["Premium","Rs 3,999","Sab se achi quality"]]:null;
+ var faqs=[["Order kaise karun?","WhatsApp par message karo, hum foran jawab dein ge."],
+  ["Delivery kitne din mein?","Aam tor par 2 se 4 din, shehar par hai."],
+  ["Paisa kaise dun?","Cash on Delivery — cheez milne par paisa do."]];
+ function e2(x){return esc(x)}
+ return "<!DOCTYPE html>\n<html lang=\"ur\"><head><meta charset=\"UTF-8\">"+
+ "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"+
+ "<title>"+e2(T)+"</title><meta name=\"description\" content=\""+e2(T)+" — professional website, Sky v24 se bani.\">"+
+ "<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:"+bg+";color:"+ink+"}"+
+ "header{position:sticky;top:0;background:"+card+"e8;backdrop-filter:blur(10px);border-bottom:1px solid "+line+";padding:14px 22px;display:flex;justify-content:space-between;align-items:center;z-index:5}"+
+ ".logo{font-weight:900;font-size:20px}.logo span{color:"+th[1]+"}nav a{color:"+mut+";text-decoration:none;margin-left:18px;font-weight:600}"+
+ ".hero{padding:78px 22px 62px;text-align:center;color:#fff;background:linear-gradient(135deg,"+th[0]+","+th[1]+")}"+
+ ".hero h1{font-size:clamp(34px,6vw,64px);margin:0 0 14px;line-height:1.05;animation:up .7s ease both}"+
+ ".hero p{font-size:clamp(16px,2.4vw,21px);max-width:760px;margin:0 auto 26px;opacity:.95;animation:up .7s .15s ease both}"+
+ "@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1}}"+
+ ".btn{display:inline-block;background:#fff;color:"+th[0]+";font-weight:800;padding:13px 26px;border-radius:99px;text-decoration:none}"+
+ "main{max-width:1080px;margin:0 auto;padding:46px 20px}h2{font-size:clamp(24px,3.4vw,34px);text-align:center;margin:8px 0 26px}"+
+ ".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}"+
+ ".card{background:"+card+";border:1px solid "+line+";border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(15,23,42,.07);transition:transform .25s}"+
+ ".card:hover{transform:translateY(-5px)}.card h3{margin:0 0 8px}.card p{margin:0;color:"+mut+";line-height:1.65}"+
+ ".price{font-size:30px;font-weight:900;color:"+th[1]+"}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:38px 0;text-align:center}"+
+ ".stats b{font-size:30px;display:block;color:"+th[1]+"}.stats span{color:"+mut+"}"+
+ "details{background:"+card+";border:1px solid "+line+";border-radius:14px;padding:16px 20px;margin:10px 0}summary{font-weight:700;cursor:pointer}"+
+ ".band{margin-top:40px;border-radius:22px;padding:34px;text-align:center;color:#fff;background:linear-gradient(135deg,"+th[0]+","+th[1]+")}"+
+ "footer{padding:28px 22px;text-align:center;color:"+mut+";border-top:1px solid "+line+";background:"+card+"}"+
+ "@media(max-width:640px){nav{display:none}.hero{padding:54px 18px 46px}}</style></head><body>"+
+ "<header><div class=\"logo\">"+e2(T)+"<span>.</span></div><nav><a href=\"#about\">About</a>"+
+ (prices?"<a href=\"#prices\">Rate</a>":"")+"<a href=\"#faq\">Sawal Jawab</a><a href=\"#contact\">Rabta</a></nav></header>"+
+ "<div class=\"hero\"><h1>"+e2(T)+"</h1><p>"+e2(cards[0][1])+"</p><a class=\"btn\" href=\"#about\">Shuru Karein</a></div>"+
+ "<main id=\"about\"><h2>Khaas Baatein</h2><div class=\"grid\">"+
+ cards.map(function(c){return '<article class="card"><h3>'+e2(c[0])+"</h3><p>"+e2(c[1])+"</p></article>"}).join("")+"</div>"+
+ "<div class=\"stats\"><div><b>100%</b><span>Asal kaam</span></div><div><b>24/7</b><span>WhatsApp rabta</span></div>"+
+ "<div><b>COD</b><span>Pehle cheez, phir paisa</span></div><div><b>2-4 din</b><span>Delivery</span></div></div>"+
+ (prices?"<h2 id=\"prices\">Rate List</h2><div class=\"grid\">"+prices.map(function(p){
+   return '<article class="card"><h3>'+e2(p[0])+'</h3><div class="price">'+e2(p[1])+"</div><p>"+e2(p[2])+"</p></article>"}).join("")+"</div>":"")+
+ "<h2 id=\"faq\">Aam Sawal</h2>"+faqs.map(function(f){return "<details><summary>"+e2(f[0])+"</summary><p>"+e2(f[1])+"</p></details>"}).join("")+
+ "<section class=\"band\" id=\"contact\"><h2 style=\"color:#fff\">Abhi Rabta Karein</h2>"+
+ "<p>WhatsApp par message karein — jawab jaldi milega.</p><a class=\"btn\" href=\"#about\">WhatsApp Order</a></section></main>"+
+ "<footer>"+e2(T)+" — Sky v24 se bani website</footer></body></html>"}
+function websiteMsg(topic,opts,note){var html=buildSiteV2(topic,opts);
+ canvasData={title:(topic||"Website")+" — website",html:html};
+ store.set("lastSite",{topic:topic,opts:opts||{}});
+ var projects=store.get("projects",[]);
+ projects.unshift({type:"website",topic:topic,when:Date.now()});
+ store.set("projects",projects.slice(0,20));
+ addMsg("jay",(note||"Website ban gayi")+" — preview yahin chal rahi hai.",{html:
+  "<p><strong>"+esc(note||"Website ban gayi")+"</strong> — preview yahin hai. Rang badalna ho to bolo: <em>rang neela karo</em> ya <em>dark karo</em>. Canvas mein code bhi badal sakte ho.</p>"+
+  '<iframe class="site" sandbox="allow-scripts"></iframe>'+
+  '<button class="openBtn" data-canvas="website">Canvas mein kholo</button>',siteHtml:html});
+ speak(note||"Website ban gayi, preview yahin hai.")}
+
+/* ---------- deep research: Wikipedia + DuckDuckGo + dimagh ---------- */
+async function deepResearch(q){q=q.replace(/^(deep research|research karo|tehqeeq karo|research)[: ]*/i,"").trim()||q;
+ var tEl=typingEl();var th=$v("thinkTxt");if(th)th.textContent="Research ho rahi hai — sources dhoond rahi hoon…";
+ var sources=[],facts=[];
+ async function grab(url,fn){try{var r=await fetch(url);if(!r.ok)return;fn(await r.json())}catch(e){}}
+ await Promise.all([
+  grab("https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=3&srsearch="+encodeURIComponent(q),
+   function(d){(d.query.search||[]).forEach(function(s){
+    sources.push({title:"Wikipedia: "+s.title,url:"https://en.wikipedia.org/wiki/"+encodeURIComponent(s.title.replace(/ /g,"_"))});
+    var sn=s.snippet.replace(/<[^>]+>/g,"");if(sn)facts.push(s.title+": "+sn)})}),
+  grab("https://api.duckduckgo.com/?q="+encodeURIComponent(q)+"&format=json&no_html=1",
+   function(d){if(d.AbstractText){facts.push(d.AbstractText);
+     sources.push({title:d.Heading||"DuckDuckGo",url:d.AbstractURL||"https://duckduckgo.com/?q="+encodeURIComponent(q)})}
+    (d.RelatedTopics||[]).slice(0,3).forEach(function(t){
+     if(t.Text&&t.FirstURL)sources.push({title:t.Text.slice(0,70),url:t.FirstURL})})}),
+  grab("https://ur.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=2&srsearch="+encodeURIComponent(q),
+   function(d){(d.query.search||[]).forEach(function(s){
+    sources.push({title:"Urdu Wikipedia: "+s.title,url:"https://ur.wikipedia.org/wiki/"+encodeURIComponent(s.title.replace(/ /g,"_"))})})})
+ ]);
+ var report=null;
+ try{report=await brainKilo("Is par gehri research report Roman Urdu mein do — khulasa, asal baatein, amli steps, natija. "+
+   "Neeche asal sources se mili maloomat hai, isi par bharosa karo, jhooti baat na jodo:\n\nSawal: "+q+
+   "\n\nSources ki maloomat:\n"+(facts.join("\n")||"(sources se khaas maloomat nahi mili — aam maloomat se jawab do aur saaf batao)"),
+   null,function(){})}catch(e){}
+ tEl.remove();
+ if(!report)report=facts.length?"**Research khulasa:**\n\n"+facts.join("\n\n"):
+  "Sources se abhi maloomat nahi mili aur dimagh bhi jawab nahi de raha — internet check karke dobara bolo.";
+ var srcHtml=sources.length?'<div class="v24card srcList"><h4>🔗 Sources ('+sources.length+")</h4>"+
+  sources.map(function(s,i){return "<p>"+(i+1)+'. <a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title)+"</a></p>"}).join("")+"</div>":"";
+ addMsg("jay",report,{html:mdLite(report)+srcHtml});
+ lastAnswer=report;speak(report.slice(0,300))}
+
+/* ---------- photo tools ---------- */
+function photoTool(photo,kind){var img=new Image();
+ img.onload=function(){var cv=document.createElement("canvas");
+  var w=img.width,h=img.height;
+  if(kind==="chhota"){w=Math.round(w/2);h=Math.round(h/2)}
+  if(kind==="ghumao"){cv.width=h;cv.height=w}else{cv.width=w;cv.height=h}
+  var ctx=cv.getContext("2d");
+  if(kind==="kalasafed")ctx.filter="grayscale(1) contrast(1.08)";
+  if(kind==="garam")ctx.filter="sepia(.55) saturate(1.35) contrast(1.05)";
+  if(kind==="tez")ctx.filter="saturate(1.6) contrast(1.15) brightness(1.05)";
+  if(kind==="naram")ctx.filter="brightness(1.12) contrast(.92) saturate(1.1)";
+  if(kind==="ghumao"){ctx.translate(h/2,w/2);ctx.rotate(Math.PI/2);ctx.drawImage(img,-w/2,-h/2)}
+  else ctx.drawImage(img,0,0,w,h);
+  var url=cv.toDataURL("image/jpeg",.9);
+  addMsg("jay","Photo tayyar hai ("+kind+")",{html:"<p><strong>🖼 Photo tayyar</strong> — "+esc(kind)+
+   '</p><img class="gen" src="'+url+'"><br><a class="openBtn" href="'+url+'" download="sky-photo.jpg">⬇ Download karo</a>'});
+  speak("Photo tayyar hai.")};
+ img.src=photo}
+
+/* ---------- v24 command router ---------- */
+var origAnswer=answer;
+answer=async function(text,photo,fromVoice){t0=Date.now();
+ try{return await route24(String(text||""),photo,fromVoice)}
+ finally{/* waqt meta addMsg mein lagta hai */}};
+async function route24(text,photo,fromVoice){
+ var t=SkyCore.roman(text);var raw=text.trim();
+ /* photo tools */
+ if(photo&&/photo|tasveer/.test(t)&&/kala|filter|chhota|ghumao|garam|tez|naram|edit/.test(t)){
+  var kind=/kala|safed|black/.test(t)?"kalasafed":/chhota|resize|small/.test(t)?"chhota":
+   /ghumao|rotate|ulta/.test(t)?"ghumao":/garam|sepia/.test(t)?"garam":
+   /naram|soft|roshan/.test(t)?"naram":"tez";
+  photoTool(photo,kind);return}
+ if(!photo&&/photo (kala|filter|chhota|ghumao)|filter lagao/.test(t)){
+  say("Pehle + button se photo lagao, phir bolo: photo kala safed karo / filter lagao / chhota karo / ghumao.");return}
+ var m;
+ /* research */
+ if(/^(deep research|research karo|tehqeeq karo)\b/.test(t)){await deepResearch(raw);return}
+ /* chart */
+ if(/^(chart|graph) (banao|bana do|dikhao)/.test(t)||/\bchart banao\b/.test(t)){
+  var data=parseChartData(raw.replace(/^.*?(chart|graph)\s*(banao|bana do)?[: ]*/i,""));
+  if(data.length>=2){chartMsg(data,"Chart");return}
+  say("Chart ke liye numbers aise do: chart banao: Jan 12000, Feb 18000, Mar 15000");return}
+ /* presentation */
+ m=t.match(/presentation (banao|bana do)[: ]*(.+)/)||t.match(/slides? (banao|bana do)[: ]*(.+)/);
+ if(m){presentationMsg(m[2].trim());return}
+ /* invoice */
+ if(/\b(invoice|bill) (banao|bana do)\b/.test(t)){invoiceMsg(raw);return}
+ /* munafa / margin */
+ m=t.match(/(?:munafa|margin|profit)[^0-9]*(\d[\d,]*)\D+(\d[\d,]*)/);
+ if(m){var kh=+m[1].replace(/,/g,""),be=+m[2].replace(/,/g,"");
+  var mun=be-kh;say("Khareed "+rs(kh)+" → Bech "+rs(be)+"\n\n- **Munafa: "+rs(mun)+"**"+
+   "\n- Margin (bech par): **"+(be?(mun/be*100).toFixed(1):0)+"%**"+
+   "\n- Markup (khareed par): **"+(kh?(mun/kh*100).toFixed(1):0)+"%**");return}
+ /* qist / EMI */
+ m=t.match(/(?:qist|emi|installment)[^0-9]*(\d[\d,]*)\D+(\d+)\s*(?:mahine|month|mahina)?(?:\D+(\d+(?:\.\d+)?)\s*%)?/);
+ if(m){var P=+m[1].replace(/,/g,""),n=+m[2],rate=+(m[3]||0);
+  var r=rate/1200;var emi=r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;
+  say("Qist ka hisaab:\n\n- Kul raqam: **"+rs(P)+"**\n- Mahine: **"+n+"**"+
+   (rate?"\n- Sood: **"+rate+"% saalana**":" (bina sood)")+
+   "\n- **Har mahina qist: "+rs(emi)+"**\n- Kul adaigi: "+rs(emi*n)+
+   (rate?"\n- Kul sood: "+rs(emi*n-P):""));return}
+ /* discount */
+ m=t.match(/(\d[\d,]*)\s*(?:par|pe)?\s*(\d+(?:\.\d+)?)\s*%\s*(?:off|discount)/)||
+   t.match(/discount[^0-9]*(\d+(?:\.\d+)?)\s*%[^0-9]*(\d[\d,]*)/);
+ if(m){var a,b;if(/discount/.test(t)&&t.indexOf("discount")<t.search(/\d/)){b=+m[1];a=+m[2].replace(/,/g,"")}
+  else{a=+m[1].replace(/,/g,"");b=+m[2]}
+  say(rs(a)+" par "+b+"% discount = **"+rs(a*b/100)+" kam**\nDena hoga: **"+rs(a-a*b/100)+"**");return}
+ /* tax / GST */
+ m=t.match(/(?:gst|tax|vat)[^0-9]*(\d[\d,]*)(?:\D+(\d+(?:\.\d+)?)\s*%)?/);
+ if(m){var base=+m[1].replace(/,/g,""),tp=+(m[2]||18);
+  say(rs(base)+" par "+tp+"% tax = **"+rs(base*tp/100)+"**\nTax ke saath kul: **"+rs(base+base*tp/100)+"**");return}
+ /* mission */
+ m=t.match(/^mission[: ]+(.+)/)||t.match(/mission (chalao|shuru karo|banao)[: ]*(.+)/);
+ if(m){missionMsg((m[2]||m[1]).trim());return}
+ /* quiz / flashcard */
+ m=t.match(/quiz (banao|shuru karo|khelo)[: ]*(.*)/);
+ if(m){quizMsg(m[2]||"english words");return}
+ m=raw.match(/flashcards?\s*(banao)?[: ]*(.+)/i);
+ if(m){var pairs=m[2].split(/[,;]/).map(function(p){var kv=p.split(/=|:/);
+   return kv.length>1?[kv[0].trim(),kv.slice(1).join(":").trim()]:null}).filter(Boolean);
+  if(pairs.length){flashMsg(pairs);return}
+  flashMsg([["Book","Kitaab"],["Friend","Dost"],["Fast","Tez"],["Happy","Khush"],["Water","Paani"]]);return}
+ /* code chalao */
+ m=raw.match(/code chalao[: ]*([\s\S]+)/i);
+ if(m){var code=m[1].replace(/```\w*/g,"").trim();
+  addMsg("jay","Code chalaya: "+code.slice(0,80),{html:"<p><strong>▶ Code chal raha hai</strong></p>"+
+   "<pre><code>"+esc(code)+"</code></pre>"+
+   '<div class="v24card"><h4>Output</h4><pre style="white-space:pre-wrap" id="v24runout">…</pre></div>'});
+  runJS(code,document.getElementById("v24runout"));return}
+ /* website v2 + follow-up edit */
+ var cmd0=SkyCore.parseCommand(raw);
+ if(cmd0.type==="website"&&!photo){
+  var themeM=t.match(/\b(neela|hara|gulabi|kala|sunehra|jamni|laal)\b/);
+  websiteMsg(cmd0.topic||"My Website",{theme:themeM?themeM[1]:"default",dark:/dark|kala theme/.test(t)});
+  return}
+ var lastSite=store.get("lastSite",null);
+ if(lastSite&&/rang (neela|hara|gulabi|kala|sunehra|jamni|laal) karo|dark karo|light karo|theme badlo/.test(t)){
+  var opts=Object.assign({},lastSite.opts);
+  var tm=t.match(/(neela|hara|gulabi|kala|sunehra|jamni|laal)/);
+  if(tm&&/rang|theme/.test(t))opts.theme=tm[1];
+  if(/dark karo/.test(t))opts.dark=true;if(/light karo/.test(t))opts.dark=false;
+  websiteMsg(lastSite.topic,opts,"Website badal di");return}
+ /* export / print / share */
+ if(/chat export|export karo|chat download/.test(t)){exportChat("md");return}
+ if(/^print karo|pdf banao/.test(t)){say("Print khol rahi hoon — wahan se PDF bhi save ho jayega.");setTimeout(function(){window.print()},600);return}
+ if(/chat share|share karo/.test(t)){shareChat();return}
+ if(/shortcuts|keyboard|ctrl/.test(t)&&/batao|help|kya|list/.test(t)){openHelp();say("Shortcuts ki list khol di.");return}
+ if(/prompt library|prompts? dikhao/.test(t)){openPrompts();return}
+ /* chhote tools */
+ if(/sikka|sikka uchhalo|coin/.test(t)){say("🪙 Sikka uchhala: **"+(Math.random()<.5?"Chand (Heads)":"Sitara (Tails)")+"**");return}
+ m=t.match(/random number(?:\s+(\d+)\s*(?:se|to|-)\s*(\d+))?/);
+ if(m){var lo=+(m[1]||1),hi=+(m[2]||100);
+  say("🎲 Random number ("+lo+"–"+hi+"): **"+(lo+Math.floor(Math.random()*(hi-lo+1)))+"**");return}
+ m=raw.match(/lafz gino[: ]*([\s\S]+)/i);
+ if(m){say("Lafz: **"+words(m[1])+"** · Harf: **"+m[1].length+"** · Parhne ka waqt: takreeban **"+
+   Math.max(1,Math.round(words(m[1])/180*60))+" second**");return}
+ m=t.match(/(\d+(?:\.\d+)?)\s*(km|mile|kg|gram|meter|feet|inch|celsius|fahrenheit)\s*(?:ko|to|mein|main)?\s*(mile|km|pound|gram|kg|feet|meter|cm|fahrenheit|celsius)?/);
+ if(m&&/badlo|convert|kitna|mein/.test(t)){var v=+m[1],u=m[2],res=null,ru="";
+  if(u==="km"){res=v*0.621371;ru="mile"}else if(u==="mile"){res=v*1.60934;ru="km"}
+  else if(u==="kg"){res=v*2.20462;ru="pound"}else if(u==="gram"){res=v/1000;ru="kg"}
+  else if(u==="meter"){res=v*3.28084;ru="feet"}else if(u==="feet"){res=v*0.3048;ru="meter"}
+  else if(u==="inch"){res=v*2.54;ru="cm"}
+  else if(u==="celsius"){res=v*9/5+32;ru="°F"}else if(u==="fahrenheit"){res=(v-32)*5/9;ru="°C"}
+  if(res!==null){say(v+" "+u+" = **"+num(Math.round(res*100)/100)+" "+ru+"**");return}}
+ m=t.match(/umar[^0-9]*(\d{4})-(\d{1,2})-(\d{1,2})/);
+ if(m){var dob=new Date(+m[1],+m[2]-1,+m[3]),now=new Date();
+  var age=now.getFullYear()-dob.getFullYear();
+  if(now<new Date(now.getFullYear(),dob.getMonth(),dob.getDate()))age--;
+  say("Umar: **"+age+" saal** ("+Math.floor((now-dob)/864e5).toLocaleString()+" din)");return}
+ m=raw.match(/qr (banao|code)[: ]*(.+)/i);
+ if(m){var qurl="https://api.qrserver.com/v1/create-qr-code/?size=360x360&data="+encodeURIComponent(m[2].trim());
+  addMsg("jay","QR code ban gaya: "+m[2].trim(),{html:"<p><strong>🔳 QR code</strong> — scan karke khulega.</p>"+
+   '<img class="gen" src="'+qurl+'" style="max-width:280px;background:#fff;padding:10px"><br>'+
+   '<a class="openBtn" href="'+qurl+'" download="sky-qr.png">⬇ Download</a>'});return}
+ if(/v24|full upgrade|naya kya|kya naya/.test(t)){
+  say("**Sky v24 FULL UPGRADE** mein naya:\n- **Ctrl+K** command palette, shortcuts (Ctrl+Shift+O nayi chat)\n"+
+   "- **Deep Research** — Wikipedia + DuckDuckGo sources ke saath\n- **Chart** banao numbers se, CSV/PNG download\n"+
+   "- **Presentation** slides chat mein + download\n- **Invoice, munafa, qist, discount, tax** hisaab\n"+
+   "- **Quiz + Flashcards** seekhne ke liye\n- **Mission** steps tick ke saath\n"+
+   "- Code par **Copy + Run** button\n- Website ke rang badlo: *rang neela karo*\n"+
+   "- Photo filter, drag-drop, Ctrl+V paste\n- Chat export/print/share, prompt library\n"+
+   "- Har jawab par waqt + lafz, 👍👎 feedback");return}
+ return origAnswer(text,photo,fromVoice)}
+
+/* ---------- command palette + help + prompt library ---------- */
+function modal(id,inner){var d=document.createElement("div");d.className="modal";d.id=id;
+ d.innerHTML='<div class="sheet">'+inner+"</div>";document.body.appendChild(d);
+ d.addEventListener("click",function(e){if(e.target===d)d.classList.remove("on")});return d}
+var PALETTE=[
+ ["🆕 Nayi chat","Ctrl+Shift+O",function(){newChat()}],
+ ["🔎 Deep Research","research karo: …",function(){fillInput("Research karo: ")}],
+ ["📊 Chart banao","numbers se",function(){fillInput("Chart banao: Jan 12000, Feb 18000, Mar 15000")}],
+ ["🎞 Presentation","slides",function(){fillInput("Presentation banao: ")}],
+ ["🌐 Website banao","live preview",function(){fillInput("Kapron ki dukaan par website banao")}],
+ ["🧾 Invoice","bill",function(){fillInput("Invoice banao: Ahmed, jacket 2400 x2, delivery 200")}],
+ ["🎯 Mission","steps tick",function(){fillInput("Mission: ")}],
+ ["🎓 Quiz","seekho",function(){send("Quiz banao: english words")}],
+ ["🃏 Flashcards","yaad karo",function(){send("Flashcard banao")}],
+ ["📚 Prompt Library","categories",function(){openPrompts()}],
+ ["⬇ Chat export (.md)","download",function(){exportChat("md")}],
+ ["🖨 Print / PDF","chat",function(){window.print()}],
+ ["🔗 Chat share","copy/share",function(){shareChat()}],
+ ["🖼 Tasveer banao","image",function(){fillInput("Tasveer banao: ")}],
+ ["▶ Code chalao","JS run",function(){fillInput("Code chalao: console.log(2+3)")}],
+ ["⚙️ Settings","memory, font, aawaz",function(){$v("userBtn").click()}],
+ ["⌨️ Shortcuts","help",function(){openHelp()}],
+ ["🌦 Mausam","live",function(){send("Mausam kaisa hai")}],
+ ["💵 Dollar rate","live",function(){send("Dollar rate kya hai")}],
+ ["📋 Task list","kaam",function(){send("Task list")}],
+ ["🗒 Note batao","notes",function(){send("Note batao")}],
+ ["💰 Balance","paisa",function(){send("Balance batao")}]];
+function fillInput(s){$v("input").value=s;syncInput();$v("input").focus()}
+var palModal=modal("v24palette",'<input id="v24palInput" placeholder="Kaam dhoondo… (masalan chart, invoice, quiz)"><div id="v24palList" style="margin-top:8px;max-height:52dvh;overflow:auto"></div>');
+function renderPalette(q){var list=PALETTE.filter(function(p){
+  return !q||p[0].toLowerCase().indexOf(q.toLowerCase())>-1});
+ $v("v24palList").innerHTML=list.length?list.map(function(p){
+  return '<button class="palItem" data-pal="'+PALETTE.indexOf(p)+'">'+esc(p[0])+"<small>"+esc(p[1])+"</small></button>"}).join("")
+  :'<p style="padding:14px;color:var(--muted)">Kuch nahi mila — chat mein seedha likh do, main samajh jaungi.</p>';
+ $v("v24palList").querySelectorAll("[data-pal]").forEach(function(b){
+  b.onclick=function(){palModal.classList.remove("on");PALETTE[+b.dataset.pal][2]()}})}
+function openPalette(){palModal.classList.add("on");renderPalette("");
+ var inp=$v("v24palInput");inp.value="";setTimeout(function(){inp.focus()},60)}
+$v("v24palInput").addEventListener("input",function(e){renderPalette(e.target.value)});
+$v("v24palInput").addEventListener("keydown",function(e){
+ if(e.key==="Enter"){var first=$v("v24palList").querySelector("[data-pal]");
+  if(first)first.click()}});
+var helpModal=modal("v24help","<h2>⌨️ Shortcuts</h2>"+
+ [["Ctrl + K","Command palette — saare kaam ek jagah"],["Ctrl + Shift + O","Nayi chat"],
+  ["Ctrl + /","Ye shortcuts list"],["Ctrl + E","Chat export download"],
+  ["Esc","Jawab roko / band karo"],["Enter","Bhejo"],["Shift + Enter","Nayi line"],
+  ["Ctrl + V","Photo paste karo"],["Drag & drop","Photo/file kahin bhi phenko"]]
+ .map(function(s){return '<div class="setRow"><div><b>'+s[0]+"</b></div><small>"+s[1]+"</small></div>"}).join("")+
+ '<div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btnDark" onclick="document.getElementById(\'v24help\').classList.remove(\'on\')">Samajh gaya</button></div>');
+function openHelp(){helpModal.classList.add("on")}
+var PROMPTS={
+ "💰 Paisa":[["Budget plan","Meri mahina aamdani 30000 hai, kharcha plan banao jahan bachat bhi ho"],
+  ["Qist hisaab","Qist: 120000, 12 mahine, 10%"],
+  ["Munafa check","Munafa: khareed 1000 bech 1500"],
+  ["Chart","Chart banao: Jan 12000, Feb 18000, Mar 15000, Apr 24000"]],
+ "🛒 Store":[["Sales barhao","Mere online store ki sales barhane ke 5 asal tareeqay batao"],
+  ["Product description","Jacket ke liye Roman Urdu mein bechne wali description likho, rate Rs 2400"],
+  ["Invoice","Invoice banao: Ahmed, jacket 2400 x2, delivery 200"],
+  ["Customer jawab","Customer keh raha hai rate zyada hai — pyar bhara jawab likho"]],
+ "🎓 Seekhna":[["Quiz","Quiz banao: english words"],["Flashcard","Flashcard banao"],
+  ["Asaan samjhao","Shopify store chalana bilkul asaan lafzon mein step by step sikhao"],
+  ["Mission","Mission: english seekhni hai"]],
+ "🎬 Video":[["Script","Meri dukaan ki video ke liye 30 second ki script likho, Roman Urdu mein"],
+  ["Hook ideas","TikTok video ke pehle 3 second ke 5 hook batao, kapron ki dukaan ke liye"],
+  ["Caption","Video caption aur hashtags likho, Roman Urdu mein"]],
+ "✍️ Likhai":[["Presentation","Presentation banao: Online store kaise chalaye"],
+  ["Darkhwast","Chhutti ki darkhwast likho, 2 din ke liye"],
+  ["WhatsApp message","Customer ko order confirm karne ka pyar bhara WhatsApp message likho"],
+  ["Kahani","Ek chhoti si mazaydar kahani sunao Roman Urdu mein"]]};
+var promptModal=modal("v24prompts",'<h2>📚 Prompt Library</h2><div class="catChips" id="v24cats"></div><div id="v24promptList"></div>');
+function openPrompts(){promptModal.classList.add("on");
+ var cats=Object.keys(PROMPTS);
+ $v("v24cats").innerHTML=cats.map(function(c,i){
+  return '<button data-cat="'+esc(c)+'" class="'+(i===0?"on":"")+'">'+esc(c)+"</button>"}).join("");
+ function show(cat){$v("v24cats").querySelectorAll("button").forEach(function(b){
+   b.classList.toggle("on",b.dataset.cat===cat)});
+  $v("v24promptList").innerHTML=PROMPTS[cat].map(function(p){
+   return '<button class="promptItem" data-q="'+esc(p[1])+'"><b>'+esc(p[0])+"</b>"+esc(p[1])+"</button>"}).join("");
+  $v("v24promptList").querySelectorAll("[data-q]").forEach(function(b){
+   b.onclick=function(){promptModal.classList.remove("on");send(b.dataset.q)}})}
+ $v("v24cats").querySelectorAll("button").forEach(function(b){
+  b.onclick=function(){show(b.dataset.cat)}});
+ show(cats[0])}
+/* sidebar extra nav */
+var navExtra=document.createElement("div");
+navExtra.innerHTML='<button class="navItem" id="v24palBtn">⌘<span>Command palette</span></button>'+
+ '<button class="navItem" id="v24promptBtn">📚<span>Prompt Library</span></button>'+
+ '<button class="navItem" id="v24exportBtn">⬇<span>Chat export</span></button>';
+$v("libraryBtn").after(navExtra);
+$v("v24palBtn").onclick=function(){closeSideMobile();openPalette()};
+$v("v24promptBtn").onclick=function(){closeSideMobile();openPrompts()};
+$v("v24exportBtn").onclick=function(){exportChat("md")};
+
+/* ---------- settings v24: memory, custom instructions, font, theme, aawaz ---------- */
+(function(){var sheet=document.querySelector("#settingsModal .sheet");
+ var box=document.createElement("div");box.id="v24settings";
+ box.innerHTML=
+ '<div class="setRow"><div><b>Meri hidayat (Custom instructions)</b><small>Har jawab mein ye baat yaad rahegi — masalan: chhota jawab do, misaal zaroor do</small></div>'+
+ '<textarea id="v24custom" placeholder="Apni hidayat likho…"></textarea></div>'+
+ '<div class="setRow"><div><b>Theme</b><small>Auto = mobile/PC ke rang ke saath</small></div>'+
+ '<select id="v24theme"><option value="auto">Auto (system)</option><option value="dark">Dark</option><option value="light">Light</option></select></div>'+
+ '<div class="setRow"><div><b>Font size</b><small>Likhai chhoti ya bari</small></div>'+
+ '<select id="v24font"><option value="chhota">Chhota</option><option value="normal">Normal</option><option value="bara">Bara</option></select></div>'+
+ '<div class="setRow"><div><b>Chat ki jagah</b><small>Aramdayak ya compact</small></div>'+
+ '<select id="v24density"><option value="aram">Aramdayak</option><option value="compact">Compact</option></select></div>'+
+ '<div class="setRow"><div><b>Bolne ki speed</b><small>Jay kitni tez bole</small></div>'+
+ '<select id="v24rate"><option value="0.85">Aahista</option><option value="1">Normal</option><option value="1.15">Tez</option><option value="1.3">Bohat tez</option></select></div>'+
+ '<div class="setRow"><div><b>Lagatar sunna</b><small>Jawab ke baad mic khud phir khul jaye</small></div>'+
+ '<button class="switch" id="v24cont"></button></div>'+
+ '<div class="setRow"><div><b>Chat export</b><small>Is chat ko file mein download karo</small></div>'+
+ '<span><button class="pillBtn" id="v24expMd">.md</button> <button class="pillBtn" id="v24expTxt">.txt</button> '+
+ '<button class="pillBtn" id="v24expPrint">Print/PDF</button></span></div>'+
+ '<div style="padding:12px 0"><b style="font-size:14.5px">🧠 Yaad rakhi baatein (Memory)</b>'+
+ '<div id="v24memList"></div>'+
+ '<div style="display:flex;gap:8px;margin-top:10px"><input id="v24memInput" placeholder="Nayi baat yaad rakho…" '+
+ 'style="flex:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px 11px;font:inherit;font-size:13.5px">'+
+ '<button class="pillBtn" id="v24memAdd">Yaad rakho</button></div></div>'+
+ '<div class="setRow"><div><b>Sky v24 FULL UPGRADE</b><small>Ctrl+K palette · research · chart · presentation · invoice · quiz · mission</small></div>'+
+ '<button class="pillBtn" id="v24helpBtn">Shortcuts</button></div>';
+ var btnRow=sheet.querySelector("div[style]");sheet.insertBefore(box,btnRow);
+ function renderMem(){$v("v24memList").innerHTML=memory.length?memory.map(function(m,i){
+   return '<div class="memRow"><span>'+esc(m)+'</span><button data-mem="'+i+'" title="Bhool jao">✕</button></div>'}).join("")
+   :'<p style="color:var(--muted);font-size:13px;padding:8px 0">Abhi kuch yaad nahi. Chat mein bolo: yaad rakho …</p>';
+  $v("v24memList").querySelectorAll("[data-mem]").forEach(function(b){
+   b.onclick=function(){memory.splice(+b.dataset.mem,1);store.set("memory",memory);renderMem()}})}
+ $v("v24memAdd").onclick=function(){var v=$v("v24memInput").value.trim();if(!v)return;
+  memory.push(v);store.set("memory",memory);$v("v24memInput").value="";renderMem();toast("Yaad rakh liya")};
+ $v("v24expMd").onclick=function(){exportChat("md")};
+ $v("v24expTxt").onclick=function(){exportChat("txt")};
+ $v("v24expPrint").onclick=function(){window.print()};
+ $v("v24helpBtn").onclick=function(){$v("settingsModal").classList.remove("on");openHelp()};
+ $v("v24cont").onclick=function(){set24.continuous=!set24.continuous;saveSet24();
+  $v("v24cont").classList.toggle("on",set24.continuous)};
+ ["v24theme","v24font","v24density","v24rate"].forEach(function(id){
+  $v(id).addEventListener("change",function(){
+   set24.theme=$v("v24theme").value;set24.font=$v("v24font").value;
+   set24.density=$v("v24density").value;set24.rate=+$v("v24rate").value;
+   saveSet24();applySet24();toast("Setting lag gayi")})});
+ $v("userBtn").addEventListener("click",function(){
+  $v("v24custom").value=store.get("customInstr","");
+  $v("v24theme").value=set24.theme;$v("v24font").value=set24.font;
+  $v("v24density").value=set24.density;$v("v24rate").value=String(set24.rate);
+  $v("v24cont").classList.toggle("on",!!set24.continuous);renderMem()});
+ $v("settingsSave").addEventListener("click",function(){
+  store.set("customInstr",$v("v24custom").value.trim())});
+})();
+
+/* ---------- drag & drop + paste photo ---------- */
+var drop=document.createElement("div");drop.id="v24drop";
+drop.innerHTML="<div>📎<br>Photo ya file yahan chhoro<br><small style='font-size:15px;font-weight:500'>Main parh kar jawab dungi</small></div>";
+document.body.appendChild(drop);
+function handleFile(f){if(!f)return;pendingName=f.name;
+ if(f.type.indexOf("image/")===0){var img=new Image();var url=URL.createObjectURL(f);
+  img.onload=function(){var scale=Math.min(1,1024/Math.max(img.width,img.height));
+   var cv=document.createElement("canvas");
+   cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
+   cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+   pending={photo:cv.toDataURL("image/jpeg",.85)};showAttach(f.name,pending.photo);
+   URL.revokeObjectURL(url)};img.src=url}
+ else{var r=new FileReader();r.onload=function(){pending={text:String(r.result)};
+   showAttach(f.name,null)};r.readAsText(f)}}
+var dragN=0;
+document.addEventListener("dragenter",function(e){e.preventDefault();dragN++;drop.classList.add("on")});
+document.addEventListener("dragleave",function(e){dragN--;if(dragN<=0){dragN=0;drop.classList.remove("on")}});
+document.addEventListener("dragover",function(e){e.preventDefault()});
+document.addEventListener("drop",function(e){e.preventDefault();dragN=0;drop.classList.remove("on");
+ var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+ if(f){handleFile(f);toast("File lag gayi — ab sawal likho")}});
+document.addEventListener("paste",function(e){
+ var items=e.clipboardData&&e.clipboardData.items;if(!items)return;
+ for(var i=0;i<items.length;i++){if(items[i].type.indexOf("image/")===0){
+  var f=items[i].getAsFile();if(f){handleFile(f);toast("Photo paste ho gayi");e.preventDefault()}break}}});
+
+/* ---------- keyboard shortcuts ---------- */
+document.addEventListener("keydown",function(e){
+ var k=e.key.toLowerCase();
+ if((e.ctrlKey||e.metaKey)&&k==="k"){e.preventDefault();e.stopPropagation();openPalette()}
+ else if((e.ctrlKey||e.metaKey)&&e.shiftKey&&k==="o"){e.preventDefault();newChat();toast("Nayi chat")}
+ else if((e.ctrlKey||e.metaKey)&&k==="/"){e.preventDefault();openHelp()}
+ else if((e.ctrlKey||e.metaKey)&&k==="e"){e.preventDefault();exportChat("md")}
+ else if(e.key==="Escape"){
+  if(palModal.classList.contains("on"))palModal.classList.remove("on");
+  else if(helpModal.classList.contains("on"))helpModal.classList.remove("on");
+  else if(promptModal.classList.contains("on"))promptModal.classList.remove("on");
+  else if($v("settingsModal").classList.contains("on"))$v("settingsModal").classList.remove("on");
+  else if($v("canvas").classList.contains("on"))$v("canvas").classList.remove("on");
+  else if(aiBusy){aiStopped=true;aiAbort&&aiAbort.abort()}}},true);
+
+/* ---------- chat rename (double click) ---------- */
+document.addEventListener("dblclick",function(e){
+ var t=e.target.closest(".chatRow .t");if(!t)return;
+ var rows=[].slice.call(document.querySelectorAll(".chatRow"));
+ var idx=rows.indexOf(t.closest(".chatRow"));
+ var list=chats.slice().sort(function(a,b){return b.at-a.at});
+ var c=list[idx];if(!c)return;
+ var name=prompt("Chat ka naya naam:",c.title);
+ if(name&&name.trim()){c.title=name.trim().slice(0,60);saveChats();renderChatList()}});
+
+/* ---------- install prompt banner ---------- */
+window.addEventListener("beforeinstallprompt",function(){
+ setTimeout(function(){toast("Sky ko app bana sakte ho — Settings mein Install dabao")},2500)});
+
+/* ---------- boot v24 ---------- */
+applySet24();renderChatList();renderThread();syncInput();
+window.__skyV24={version:V24,chart:chartMsg,presentation:presentationMsg,
+ research:deepResearch,palette:openPalette,route:route24};
+})();
+
 </script>
 </body></html>
