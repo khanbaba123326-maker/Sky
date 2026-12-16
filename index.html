@@ -2579,4 +2579,209 @@ window.__skyV26={version:V26,az:azMsg,image:function(p){makeImage(parseImage("im
 })();
 
 </script>
+<style>
+/* ================= Sky v27 — ORIGINAL ChatGPT jaisa saaf interface =================
+   Sirf dikhawa badla hai: badge/chips/version/footer clutter khatam.
+   Saare tools, data aur dimagh pehle jaisay hi hain, ek hi chat mein. */
+:root{--bg:#212121;--side:#171717;--panel:#2f2f2f;--panel2:#424242;--text:#ececec;--muted:#b4b4b4;--faint:#9b9b9b;--line:rgba(255,255,255,.1);--user:#303030;--hover:rgba(255,255,255,.07);--composer:#303030}
+body.light{--bg:#fff;--side:#f9f9f9;--panel:#f4f4f4;--panel2:#ececec;--text:#0d0d0d;--muted:#5d5d5d;--faint:#8a8a8a;--line:rgba(0,0,0,.09);--user:#f4f4f4;--hover:rgba(0,0,0,.05);--composer:#fff}
+body{font-family:ui-sans-system,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+/* clutter bilkul khatam */
+#v24badge,#v24status,#themeBtn,.v24meta,#v26follow,.chatRow .mini,#v24palBtn,#v24promptBtn,#v24exportBtn,#v26az,#v26archive{display:none!important}
+/* sidebar — original jaisa */
+#side{width:260px;flex-basis:260px;padding:10px 8px}
+#side.closed{margin-left:-260px}
+.sideTop{padding:4px 6px 14px}
+.logo{font-size:0;gap:0}
+.logoMark{width:26px;height:26px;background:var(--text);color:var(--bg);font-size:13px}
+.navItem{padding:8px 10px;font-size:14px;border-radius:10px;gap:10px}
+.navItem svg{width:20px;height:20px;color:var(--text)}
+.navItem .v27ico{width:20px;height:20px;display:grid;place-items:center;color:var(--text)}
+.navItem .v27ico svg{width:19px;height:19px}
+.sideLabel{font-size:13px;font-weight:400;color:var(--faint);padding:18px 10px 6px}
+.chatRow{border-radius:10px;padding:1px 4px 1px 10px}
+.chatRow .t{font-size:14px;padding:7px 0}
+.sideFoot{border-top:0;padding-top:6px}
+.userRow{padding:8px 10px}
+.avatar{background:var(--panel2);color:var(--text);width:32px;height:32px}
+body.light .avatar{background:#e8e8e8}
+/* topbar — original jaisa: sirf model naam + chevron, right par chhotay icon */
+#topbar{height:56px;padding:0 16px}
+#modelBtn{font-size:18px;font-weight:600;padding:8px 10px;gap:5px}
+#modelBtn span{font-weight:400;color:var(--faint)}
+#modelBtn svg{width:15px;height:15px}
+#openSide{display:none}
+#side.closed~#scrim+#main #openSide{display:grid}
+.topRight{gap:2px}
+#tempBtn,#shareBtn{border:0;border-radius:10px;width:38px;height:38px;padding:0;display:grid;place-items:center;color:var(--muted)}
+#tempBtn:hover,#shareBtn:hover{background:var(--hover);color:var(--text)}
+#tempBtn svg,#shareBtn svg{width:20px;height:20px}
+#tempBtn.on{color:var(--text);background:var(--hover)}
+/* khaali screen — original: beech mein heading, neeche composer, phir pills */
+#thread{max-width:768px;padding:8px 24px 24px}
+#empty{padding:0}
+#empty h1{font-size:30px;font-weight:400;letter-spacing:-.01em;margin:0}
+#empty p{display:none}
+.sugg{display:none}
+body.v27empty #main{justify-content:flex-start}
+body.v27empty #scroll{flex:0 0 auto;overflow:visible}
+body.v27empty #thread{padding-top:26vh}
+body.v27empty #composerWrap{padding-top:26px}
+body.v27empty #footNote{display:none}
+#v27pills{display:none;max-width:768px;margin:16px auto 0;padding:0 4px;gap:8px;flex-wrap:wrap;justify-content:center}
+body.v27empty #v27pills{display:flex}
+#v27pills button{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted);background:transparent}
+#v27pills button:hover{background:var(--hover);color:var(--text)}
+#v27pills svg{width:16px;height:16px}
+/* composer — original gol pill */
+#composerWrap{padding:4px 24px 14px}
+#composer{border-radius:28px;padding:10px 12px 8px;border-color:rgba(0,0,0,.08);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+body:not(.light) #composer{border-color:rgba(255,255,255,.06);box-shadow:none}
+#input{font-size:16px;padding:6px 8px 4px}
+#input::placeholder{color:var(--faint)}
+.compRow{margin-top:2px}
+.toolPill{display:none}
+.toolPill.on{display:flex}
+#voiceBtn{width:36px;height:36px;border-radius:50%;background:var(--text);color:var(--bg)}
+#voiceBtn svg{width:18px;height:18px}
+#voiceBtn:hover{background:var(--text);color:var(--bg);opacity:.85}
+body.v27has #voiceBtn{display:none}
+#sendBtn{display:none}
+body.v27has #sendBtn{display:grid}
+#footNote{font-size:12px;margin-top:10px;color:var(--faint)}
+/* messages — original jaisay */
+.msg{padding:12px 0}
+.bubble{border-radius:24px;padding:10px 18px;max-width:70%;line-height:1.6}
+.msg.jay .body{line-height:1.7;font-size:16px}
+.actions{margin-top:4px;gap:0;opacity:1}
+.bubble{width:fit-content;margin-left:auto}
+.actions button{width:30px;height:30px;border-radius:8px;font-size:14px}
+.actions svg{width:17px;height:17px}
+/* menu / plus menu — original jaisay safed gol card */
+#menu,#plusMenu{border-radius:16px;padding:6px;box-shadow:0 10px 38px rgba(0,0,0,.16);background:var(--bg);border-color:var(--line)}
+body:not(.light) #menu,body:not(.light) #plusMenu{background:#2f2f2f}
+.menuItem{border-radius:10px;padding:9px 12px}
+.menuItem b{font-weight:500}
+@media(max-width:820px){
+ #side{width:272px;flex-basis:272px}
+ #side.closed{margin-left:-282px;box-shadow:none}
+ #openSide{display:grid}
+ #topbar{padding:0 10px}
+ #modelBtn{font-size:17px}
+ #thread{padding:8px 16px 20px}
+ body.v27empty #thread{padding-top:20vh}
+ #empty h1{font-size:26px}
+ #composerWrap{padding:4px 12px 10px}
+ #v27pills{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 2px 6px;scrollbar-width:none}
+ #v27pills::-webkit-scrollbar{display:none}
+ #v27pills button{white-space:nowrap;flex:0 0 auto}
+ .bubble{max-width:85%}
+}
+</style>
+<script>
+/* Sky v27 ORIGINAL — sirf interface original ChatGPT jaisa; engine/tools/data wohi */
+(function(){
+"use strict";
+var $v=function(id){return document.getElementById(id)};
+/* pehli dafa original jaisa halka (light) rang; user Settings se badal sakta hai */
+try{
+ if(!localStorage.getItem("sky15_v27theme")){
+  localStorage.setItem("sky15_v27theme",JSON.stringify("light"));
+  light=true;document.body.classList.add("light");store.set("light",true);
+  var s24=store.get("v24settings",{});s24.theme="light";store.set("v24settings",s24);
+  if(typeof set24!=="undefined")set24.theme="light";
+ }
+}catch(e){}
+document.title="Sky";
+/* sidebar labels original jaisay (English), jawab Roman Urdu mein hi aayega */
+function setNav(id,html){var el=$v(id);if(el)el.innerHTML=html}
+setNav("newChatBtn",ICON.edit+"<span>New chat</span>");
+setNav("searchBtn",ICON.search+"<span>Search chats</span>");
+setNav("libraryBtn",ICON.library+"<span>Library</span>");
+var searchInput=$v("searchInput");if(searchInput)searchInput.placeholder="Search chats";
+/* Helpers -> GPTs, Apps -> Apps, Projects naya (original sidebar tartib) */
+var gridIco='<span class="v27ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>';
+var folderIco='<span class="v27ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>';
+var appIco='<span class="v27ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></span>';
+var helpers=$v("v26helpers");
+if(helpers)helpers.innerHTML=gridIco+"<span>GPTs</span>";
+var apps=$v("v26apps");
+if(apps)apps.innerHTML=appIco+"<span>Apps</span>";
+if(apps&&!$v("v27projects")){
+ var proj=document.createElement("button");proj.className="navItem";proj.id="v27projects";
+ proj.innerHTML=folderIco+"<span>Projects</span>";
+ proj.onclick=function(){closeSideMobile();send("mere project")};
+ apps.before(proj);
+}
+/* profile: naam + Free, version nahi */
+document.querySelectorAll(".userRow small").forEach(function(el){el.textContent="Free"});
+/* topbar right: Temporary + Share sirf icon (original jaisa) */
+var temp=$v("tempBtn");
+if(temp){temp.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3.5 3"><circle cx="12" cy="12" r="8.5"/></svg>';
+ temp.title="Temporary chat";temp.classList.remove("pillBtn")}
+var share=$v("shareBtn");
+if(share){share.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>';
+ share.title="Share";share.classList.remove("pillBtn")}
+/* model naam original andaaz mein */
+var NAMES={tez:["Instant","Sky Instant","Great for everyday questions"],
+ bara:["Thinking","Sky Thinking","Thinks longer for harder questions"],
+ reasoning:["Reasoning","Sky Reasoning","Step by step, checked answers"],
+ research:["Research","Sky Research","Deep research with sources"],
+ code:["Code","Sky Code","Websites, apps and code"],
+ business:["Business","Sky Business","Store, money and plans"],
+ dost:["Dost","Jay Dost","Warm, friendly conversation"],
+ work:["Work","Sky Work","Agent — finishes whole tasks"],
+ codex:["Codex","Sky Codex","Builds and tests software"],
+ study:["Study","Sky Study","Learn step by step"]};
+Object.keys(NAMES).forEach(function(k){if(MODES[k]){MODES[k].label=NAMES[k][0];MODES[k].name=NAMES[k][1];MODES[k].desc=NAMES[k][2]}});
+syncModel();
+/* composer original jaisa */
+var input=$v("input");input.placeholder="Ask anything";
+var web=$v("webPill");if(web)web.innerHTML=ICON.globe+" Search";
+var think=$v("thinkPill");if(think)think.innerHTML=ICON.bulb+" Think";
+var foot=$v("footNote");if(foot)foot.textContent="Sky can make mistakes. Check important info.";
+/* khaali screen ki suggestion pills (original jaisi, composer ke neeche) */
+var PILLS=[
+ ["Create image","Image generate kar do: ",ICON.image,"#16a34a",true],
+ ["Write or edit","Mere liye likho: ",ICON.pencil,"#7c3aed",true],
+ ["Look something up","Research karo: ",ICON.globe,"#0284c7",true],
+ ["Code","Code banao: ",ICON.canvas,"#ea580c",true],
+ ["Make a plan","Aaj ka plan banao",ICON.bulb,"#ca8a04",false],
+ ["More","ChatGPT A to Z batao",ICON.plus,"#5d5d5d",false]];
+var pills=document.createElement("div");pills.id="v27pills";
+PILLS.forEach(function(p){
+ var b=document.createElement("button");
+ b.innerHTML='<span style="color:'+p[3]+';display:grid">'+p[2]+'</span><span>'+p[0]+'</span>';
+ b.onclick=function(){
+  if(p[4]){input.value=p[1];syncInput();input.focus()}
+  else send(p[1]);
+ };
+ pills.appendChild(b);
+});
+$v("composerWrap").appendChild(pills);
+/* haalat sync: khaali chat = beech wala layout; likha ho = send arrow, warna voice circle */
+function sync27(){
+ var empty=!!$v("empty");
+ document.body.classList.toggle("v27empty",empty);
+ var h1=document.querySelector("#empty h1");
+ if(h1&&h1.textContent!=="What can I help with?")h1.textContent="What can I help with?";
+ var has=!!input.value.trim()||!!pending||aiBusy;
+ document.body.classList.toggle("v27has",has);
+ var cl=$v("chatList");if(cl&&cl.children.length===1&&cl.textContent.trim()==="Koi chat nahi")cl.innerHTML="";
+ document.querySelectorAll('.actions button').forEach(function(b){
+  if(b.title==="Pasand aaya"&&!b.dataset.v27){b.dataset.v27=1;b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 22V11M3 13v8a1 1 0 0 0 1 1h3V11H4a1 1 0 0 0-1 2Z"/><path d="M7 11l4-7c1.5 0 2.5 1 2.5 2.5L13 10h6a2 2 0 0 1 2 2.4l-1.2 7A2 2 0 0 1 17.8 21H7"/></svg>'}
+  if(b.title==="Pasand nahi aaya"&&!b.dataset.v27){b.dataset.v27=1;b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 2v11M21 11V3a1 1 0 0 0-1-1h-3v11h3a1 1 0 0 0 1-2Z"/><path d="M17 13l-4 7c-1.5 0-2.5-1-2.5-2.5L11 14H5a2 2 0 0 1-2-2.4l1.2-7A2 2 0 0 1 6.2 3H17"/></svg>'}
+  if(b.title==="Dusre andaaz mein jawab")b.style.display="none";
+ });
+ var t=$v("tempBtn");
+ if(t&&typeof tempOn!=="undefined")t.classList.toggle("on",!!tempOn);
+}
+input.addEventListener("input",sync27);
+new MutationObserver(sync27).observe($v("thread"),{childList:true,subtree:false});
+setInterval(sync27,700);
+sync27();
+window.__skyV27={version:"v27 ORIGINAL",sync:sync27};
+})();
+</script>
+
 </body></html>
