@@ -242,13 +242,21 @@ nav{display:none!important}
 .screen:not(#scr-ghar).on>*{max-width:880px;margin-left:auto;margin-right:auto}
 .backchat{position:sticky;top:0;z-index:5;display:block;width:100%;max-width:880px;margin:0 auto 6px;border:0;border-radius:14px;padding:13px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+
+/* ---------- v22 EK SCREEN: ek chat, ek input, sab wahin ---------- */
+nav{display:none!important}
+.screen:not(#scr-ghar){display:none!important}
+#scr-ghar{display:block!important}
+.webprev{width:100%;height:420px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:10px}
+.websteps{font-size:13px;line-height:1.7;opacity:.92;margin-top:6px}
+@media(max-width:480px){.webprev{height:360px}}
 </style>
 </head>
 <body>
 <div class="glow"></div>
 <div class="wrap">
 <header>
-  <div class="logo">Sky</div><span class="ver">v21 · EK CHAT</span>
+  <div class="logo">Sky</div><span class="ver">v22 · EK SCREEN</span>
   <div class="sp"></div>
   <button class="icobtn" id="themeBtn" title="Rang badlo">◐</button>
   <button class="icobtn" id="voiceBtn" title="Aawaz on/off">🔊</button>
@@ -431,13 +439,6 @@ nav{display:none!important}
   <button class="cbtn send" id="sendBtn" title="Bhejo" aria-label="Bhejo">➤</button>
 </div>
 
-<nav id="nav">
-  <button data-s="ghar" class="on">⌂ Ghar</button>
-  <button data-s="kaam">✓ Kaam</button>
-  <button data-s="paisa">Rs Paisa</button>
-  <button data-s="tools">▦ Tools</button>
-  <button data-s="setting">⚙ Setting</button>
-</nav>
 
 <div class="modal" id="modal"><div class="sheet">
   <button class="icobtn x" onclick="closeModal()">✕</button>
@@ -532,7 +533,11 @@ function parseCommand(raw){
  if(/password banao|mazboot password/.test(t))return{type:"password"};
  if(/mazak|joke|hansao/.test(t))return{type:"joke"};
  if(/plan banao|aaj ka plan|din ka plan/.test(t))return{type:"plan"};
- m=t.match(/(?:tasveer|image|photo|poster) banao[: ]*(.+)/);
+ m=t.match(/(.+?)\s+(?:par|ke liye)\s+(?:website|landing page) banao/)||
+      t.match(/(?:create|build|make|develop|design)(?:\s+a|\s+an|\s+the)?(?:\s+professional|\s+complete|\s+modern|\s+beautiful)?\s+(?:website|web site|landing page|webpage|site)(?:\s+(?:about|on|for)\s+(.+))?/)||
+      t.match(/(?:website|web site|landing page) banao[: ]*(?:(.+?)\s+(?:par|ke liye|about))?/);
+  if(m)return{type:"website",topic:(m[1]||"").replace(/[.!?]+$/,"").trim()};
+  m=t.match(/(?:tasveer|image|photo|poster) banao[: ]*(.+)/);
  if(m)return{type:"image",q:m[1].trim()};
  if(/research karo|tehqeeq karo|deep research/.test(t))return{type:"research",q:raw};
  if(/document banao|file banao|download karo/.test(t))return{type:"doc"};
@@ -554,7 +559,45 @@ function splitSteps(raw){
  var parts=String(raw).split(/\s+phir\s+|\s+uske baad\s+|\s*;\s*/i).map(function(s){return s.trim()}).filter(Boolean);
  return parts.length>1?parts:[raw]}
 function fmtRs(n){return "Rs "+Number(n).toLocaleString("en-PK")}
-return{norm:norm,roman:roman,calc:calc,parseCommand:parseCommand,splitSteps:splitSteps,SITES:SITES,searchUrl:searchUrl,fmtRs:fmtRs};
+
+function buildWebsite(topicRaw){
+ var topic=String(topicRaw||"").trim().replace(/\s+/g," ");
+ var isAI=/artificial intelligence|\bai\b|machine learning/i.test(topic);
+ var title=isAI?"Artificial Intelligence":(topic?topic.replace(/\b\w/g,function(c){return c.toUpperCase()}):"My Website");
+ var esc2=function(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};
+ var T=esc2(title);
+ var hero=isAI?"Machines that learn, reason and create — explained simply, built responsibly.":
+   "A professional home for "+T+" — clear, fast and made for real people.";
+ var cards=isAI?[
+  ["What is AI?","Artificial intelligence is software that learns patterns from data, understands language and images, and helps people decide and create faster."],
+  ["How it works","Data trains a model. The model finds patterns, predicts outcomes, and improves when its answers are checked against reality."],
+  ["Where it helps","Healthcare, education, business, farming, transport and research — anywhere careful, fast analysis saves time and lives."],
+  ["Use it responsibly","Check important answers, protect private data, and keep a human in charge of big decisions. Good AI assists; it does not replace judgement."]]
+ :[["About "+T,"Everything important about "+T+", explained in clear and simple words."],
+   ["Why it matters","The real benefits, who it helps, and what makes it different."],
+   ["How it works","A simple step-by-step look at the process, from start to finish."],
+   ["Get started","Practical first steps anyone can take today, without confusion."]];
+ var cardHtml=cards.map(function(c){return '<article class="card"><h3>'+esc2(c[0])+'</h3><p>'+esc2(c[1])+'</p></article>'}).join("");
+ return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="UTF-8">'
+ +'<meta name="viewport" content="width=device-width,initial-scale=1">'
+ +'<title>'+T+' — Official Website</title>'
+ +'<meta name="description" content="'+esc2(hero)+'">'
+ +'<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;background:#f8fafc}'
+ +'header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0;padding:14px 22px;display:flex;justify-content:space-between;align-items:center}'
+ +'.logo{font-weight:900;font-size:20px}.logo span{color:#6d28d9}nav a{color:#334155;text-decoration:none;margin-left:18px;font-weight:600}'
+ +'.hero{padding:72px 22px 56px;text-align:center;background:linear-gradient(135deg,#1e1b4b,#6d28d9 55%,#0ea5e9);color:#fff}'
+ +'.hero h1{font-size:clamp(34px,6vw,64px);margin:0 0 14px;line-height:1.05}.hero p{font-size:clamp(16px,2.4vw,21px);max-width:760px;margin:0 auto 26px;opacity:.94}'
+ +'.btn{display:inline-block;background:#fff;color:#4c1d95;font-weight:800;padding:13px 24px;border-radius:99px;text-decoration:none}'
+ +'main{max-width:1080px;margin:0 auto;padding:44px 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}'
+ +'.card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(15,23,42,.06)}.card h3{margin:0 0 8px}.card p{margin:0;color:#475569;line-height:1.65}'
+ +'section.band{margin-top:36px;background:#eef2ff;border-radius:22px;padding:30px}footer{padding:28px 22px;text-align:center;color:#64748b;border-top:1px solid #e2e8f0;background:#fff}'
+ +'@media(max-width:640px){nav{display:none}.hero{padding:52px 18px 44px}}</style></head><body>'
+ +'<header><div class="logo">'+T+'<span>.</span></div><nav><a href="#about">About</a><a href="#learn">Learn</a><a href="#start">Get Started</a></nav></header>'
+ +'<div class="hero"><h1>'+T+'</h1><p>'+esc2(hero)+'</p><a class="btn" href="#learn">Start Learning</a></div>'
+ +'<main id="about"><div class="grid" id="learn">'+cardHtml+'</div>'
+ +'<section class="band" id="start"><h2>Ready to begin?</h2><p>Start small, check results, and improve step by step. This website was created inside Sky from one command.</p></section></main>'
+ +'<footer>'+T+' — created with Sky, one command, one workspace.</footer></body></html>'}
+return{norm:norm,roman:roman,calc:calc,parseCommand:parseCommand,splitSteps:splitSteps,SITES:SITES,searchUrl:searchUrl,fmtRs:fmtRs,buildWebsite:buildWebsite};
 })();
 if(typeof module!=="undefined")module.exports=SkyCore;
 
@@ -573,23 +616,30 @@ function setStatus(m,mode){$("statusTxt").textContent=m;
  $("avatar").className="hero"+(mode?" "+mode:"");
  $("wave").style.display=mode?"flex":"none"}
 /* ---------- screens ---------- */
-document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.s));
-document.querySelectorAll(".screen:not(#scr-ghar)").forEach(x=>{
- const b=document.createElement("button");b.className="backchat";b.textContent="← Wapas Chat par";
- b.onclick=()=>show("ghar");x.prepend(b)});
-function show(s){document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));
- document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("on",x.id==="scr-"+s));
- $("composer").style.display=s==="ghar"?"flex":"none";window.scrollTo({top:0,behavior:"smooth"})}
+function show(s){/* v22: ek hi screen — kahin nahi jana, sab isi chat mein */
+ document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("on",x.id==="scr-ghar"));
+ $("composer").style.display="flex"}
 /* ---------- chat ui ---------- */
 function addMsg(who,text,opts={}){const d=document.createElement("div");d.className="msg "+who;
  if(opts.img){const im=document.createElement("img");im.className="att";im.src=opts.img;d.appendChild(im)}
  const sp=document.createElement("span");sp.textContent=text;d.appendChild(sp);
+ if(opts.previewHtml){const fr=document.createElement("iframe");fr.className="webprev";fr.title="Website preview";
+  fr.setAttribute("sandbox","allow-same-origin");fr.srcdoc=opts.previewHtml;d.appendChild(fr)}
  if(who==="jay"&&text){const a=document.createElement("div");a.className="acts";
   const cp=document.createElement("button");cp.textContent="Copy";cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(sp.textContent);toast("Copy ho gaya")};
   const sn=document.createElement("button");sn.textContent="Sunao";sn.onclick=()=>speak(sp.textContent);
   a.append(cp,sn);
   if(opts.openUrl){const ob=document.createElement("button");ob.textContent=opts.openLabel||"Kholo";
    ob.onclick=()=>window.open(opts.openUrl,"_blank");a.appendChild(ob)}
+   if(opts.previewHtml){const dl=document.createElement("button");dl.textContent="Website download karo";
+    dl.onclick=()=>{const a2=document.createElement("a");
+     a2.href=URL.createObjectURL(new Blob([opts.previewHtml],{type:"text/html;charset=utf-8"}));
+     a2.download=(opts.fileName||"sky-website")+".html";a2.click();toast("Website file download ho gayi")};
+    const op=document.createElement("button");op.textContent="Poori website kholo";
+    op.onclick=()=>window.open(URL.createObjectURL(new Blob([opts.previewHtml],{type:"text/html;charset=utf-8"})),"_blank");
+    const cc=document.createElement("button");cc.textContent="Code copy karo";
+    cc.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(opts.previewHtml);toast("Website code copy ho gaya")};
+    a.append(dl,op,cc)}
   d.appendChild(a)}
  $("chat").appendChild(d);d.scrollIntoView({behavior:"smooth",block:"end"});
  if(!opts.noSave){chatLog.push({who,text});chatLog=chatLog.slice(-60);store.set("chat",chatLog)}
@@ -677,7 +727,7 @@ $("photoIn").onchange=e=>{const f=e.target.files[0];if(!f)return;
   img.onerror=()=>{pendingPhoto=r.result;toast("Photo lag gayi")};
   img.src=r.result};r.readAsDataURL(f)};
 const CHIPS=["Aaj ka plan banao","Paisa kamana hai, kya karun?","YouTube kholo",
- "Daraz par jacket search karo","Tools kholo","500 + 250 kitna hua"];
+ "Create a professional website about artificial intelligence","Daraz par jacket search karo","500 + 250 kitna hua"];
 $("chips").innerHTML=CHIPS.map(c=>`<button class="chip">${esc(c)}</button>`).join("");
 document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>send(b.textContent));
 /* ---------- data render ---------- */
@@ -1011,6 +1061,16 @@ async function runCommand(cmd,raw,fromVoice){
    const name=SkyCore.SITES[cmd.site][0];
    if(fromVoice)say(name+" par '"+cmd.q+"' search karne ke liye button dabao:",{openUrl:url,openLabel:"Search kholo"});
    else{window.open(url,"_blank");say(name+" par '"+cmd.q+"' search kar diya.");}break}
+  case "website":{const topic=cmd.topic||"";
+   const html=SkyCore.buildWebsite(topic);
+   const name=(topic||"my-website").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"my-website";
+   const projs=store.get("projects",[]);projs.unshift({type:"website",topic:topic||"My Website",file:name+".html",when:new Date().toISOString()});
+   store.set("projects",projs.slice(0,20));
+   const wsp=addMsg("jay","Website tayyar hai — yahin, isi chat mein:\n✓ Hukum samjha\n✓ Website banayi ("+html.length.toLocaleString()+" characters ka asal code)\n✓ Neeche live preview chala diya\n\nNeeche website chal rahi hai. \"Website download karo\" se asal file milegi, \"Poori website kholo\" se bari screen par khulegi. Badalna ho to yahin bolo, misal: is website ka rang neela kar do.",
+    {previewHtml:html,fileName:name});
+   setTimeout(()=>{const fr=wsp.parentNode.querySelector("iframe.webprev");
+    if(fr)fr.scrollIntoView({block:"center",behavior:"auto"})},400);
+   speak("Website tayyar hai, neeche chal rahi hai");break}
   case "image":{const t=typing();
    const url="https://image.pollinations.ai/prompt/"+encodeURIComponent(cmd.q)+"?width=1024&height=1024&nologo=true";
    const im=new Image();im.onload=()=>{t.remove();
@@ -1031,17 +1091,22 @@ async function send(text,fromVoice=false){
  text=String(text||"").trim();if(!text&&!pendingPhoto)return;
  show("ghar");
  addMsg("me",text||"Photo bheji hai",{img:pendingPhoto});
- if(!pendingPhoto&&/infinity/i.test(text)&&/(kholo|khol|dikhao|show|open)/i.test(text)){
-  $("inp").value="";autoGrow();show("infinity");
-  toast("PROJECT INFINITY khul gaya — mission likho, agents kaam shuru karenge");return}
- if(!pendingPhoto&&/^(tools?|kaam|paisa|setting|settings)\s+(kholo|khol do|dikhao|open karo)$/i.test(text)){
-  const map={tool:"tools",tools:"tools",kaam:"kaam",paisa:"paisa",setting:"setting",settings:"setting"};
-  const scr=map[text.toLowerCase().split(/\s+/)[0]];$("inp").value="";autoGrow();show(scr);
-  toast("Khul gaya — wapas chat ke liye upar wala button dabao");return}
- if(!pendingPhoto&&/godmode/i.test(text)&&/(kholo|khol|dikhao|show|open)/i.test(text)){
-  $("inp").value="";autoGrow();show("godmode");
-  toast("GODMODE khul gaya — agent tap karo ya mode chuno");return}
- $("inp").value="";autoGrow();
+ if(!pendingPhoto&&/^(tools?|kaam|paisa|setting|settings|godmode|infinity)(\s+(kholo|khol do|dikhao|open karo))?$/i.test(text)){
+  $("inp").value="";autoGrow();
+  const w=text.toLowerCase().split(/\s+/)[0];
+  const bal=money.reduce((x,m)=>x+m.amt*m.dir,0);
+  const open=tasks.filter(t=>!t.done);
+  const info={
+   tool:"Sab tools yahin chat se chalte hain — alag page nahi. Bolo:\n• Website banao artificial intelligence par\n• Tasveer banao …\n• Research karo …\n• 25 minute timer lagao\n• Note banao … / Task add karo …\n• 500 + 250 kitna hua\n• Mausam kaisa hai / Dollar rate kya hai",
+   tools:"Sab tools yahin chat se chalte hain — alag page nahi. Bolo:\n• Website banao artificial intelligence par\n• Tasveer banao …\n• Research karo …\n• 25 minute timer lagao\n• Note banao … / Task add karo …\n• 500 + 250 kitna hua\n• Mausam kaisa hai / Dollar rate kya hai",
+   kaam:open.length?"Tumhare baaki kaam:\n• "+open.map(t=>t.text).join("\n• ")+"\nNaya kaam: bolo Task add karo …":"Koi baaki kaam nahi. Bolo: Task add karo …",
+   paisa:"Tumhara balance: "+SkyCore.fmtRs(bal)+"\nAamdani likhna: Aamdani 15000 · Kharcha likhna: Kharcha 500",
+   setting:"Setting bhi yahin hai:\n• Upar ◐ se rang badlo, 🔊 se aawaz on/off\n• Bolo: chat saaf karo / backup banao\n• Free Gemini key lazmi nahi — dimagh bina key chalta hai",
+   settings:"Setting bhi yahin hai:\n• Upar ◐ se rang badlo, 🔊 se aawaz on/off\n• Bolo: chat saaf karo / backup banao\n• Free Gemini key lazmi nahi — dimagh bina key chalta hai",
+   godmode:"GODMODE yahin hai — ek hi dimagh, ek hi chat. Bolo: research karo …, website banao …, ya koi mushkil sawal poochho, main khud sahi tareeqa chunungi.",
+   infinity:"INFINITY yahin hai — ek mission bolo, main steps bana kar khud kaam karungi aur natija isi chat mein dungi. Misal: mere store ke liye 7 din ka plan banao."};
+  addMsg("jay",info[w]||info.tools);return}
+  $("inp").value="";autoGrow();
  const steps=SkyCore.splitSteps(text);
  if(steps.length>1&&!pendingPhoto){
   for(const step of steps){const cmd=SkyCore.parseCommand(step);
