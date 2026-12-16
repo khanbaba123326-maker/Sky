@@ -1,131 +1,546 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sky — Big All-in-One Fast PC System</title>
-<meta name="description" content="Sky is a free all-in-one PC system: dashboard, tasks, notes, calculator, timer, passwords, converters, money tracker, calendar, drawing board and PC speed tools.">
+<html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky — Har Kaam, Ek Jagah</title>
+<meta name="description" content="Sky: voice command, sites, paisa, business, notes, tasks, image, audio — har kaam ek jagah, free.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#082f49;color:#e0f2fe}
-body.light{background:#f0f9ff;color:#0c4a6e}header{padding:22px 28px;background:linear-gradient(120deg,#0284c7,#2563eb,#7c3aed);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-h1{margin:0;font-size:44px}header p{margin:4px 0 0;opacity:.94}button{background:#0284c7;color:#fff;border:0;padding:10px 15px;border-radius:10px;cursor:pointer;font-weight:600}
-button:hover{filter:brightness(1.15)}button.secondary{background:#334155}button.danger{background:#dc2626}button.green{background:#16a34a}
-input,select,textarea{padding:10px;border-radius:9px;border:1px solid #64748b;background:#fff;color:#111;width:100%}
-.layout{display:flex;min-height:80vh}nav{width:220px;padding:18px;background:rgba(56,189,248,.14)}
-nav button{display:block;width:100%;text-align:left;margin:7px 0;background:transparent;color:inherit;border:1px solid rgba(125,211,252,.45)}
-nav button.active{background:#0284c7;color:#fff}main{flex:1;padding:24px;max-width:1180px}section{display:none}section.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:rgba(56,189,248,.13);border:1px solid rgba(125,211,252,.35);border-radius:16px;padding:18px;margin:14px 0}
-.big{font-size:42px;font-weight:800}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}li{margin:9px 0}.done{text-decoration:line-through;opacity:.6}small{opacity:.85}
-.calc{font-size:26px;text-align:right}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.keys button{padding:16px;font-size:18px}
-table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #64748b;text-align:left}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal div{padding:12px;text-align:center;border-radius:8px;background:rgba(56,189,248,.16)}.cal .today{background:#0284c7;color:#fff;font-weight:800}
-canvas{background:#fff;border-radius:12px;width:100%;height:340px;touch-action:none}code{background:rgba(15,23,42,.55);color:#bae6fd;padding:3px 7px;border-radius:6px}
-footer{padding:20px;text-align:center;opacity:.8}a{color:#38bdf8}@media(max-width:760px){.layout{flex-direction:column}nav{width:100%;display:flex;flex-wrap:wrap}nav button{width:auto}}
-</style>
-</head>
-<body>
-<header><div><h1>☁️ Sky</h1><p>Big free all-in-one fast system for your PC — everything in one place.</p></div>
-<div class="row"><button class="secondary" onclick="toggleTheme()">🌙 / ☀️ Theme</button><button class="green" onclick="exportData()">⬇ Export backup</button></div></header>
-<div class="layout"><nav id="nav"></nav><main>
-<section id="dashboard"><h2>🏠 Dashboard</h2><div class="grid">
-<div class="card"><div class="big" id="clock">--:--</div><p id="dateLine"></p><p id="greeting"></p></div>
-<div class="card"><h3>✅ Tasks</h3><div class="big" id="statTasks">0</div><p>open tasks</p></div>
-<div class="card"><h3>📝 Notes</h3><div class="big" id="statNotes">0</div><p>saved notes</p></div>
-<div class="card"><h3>💰 Balance</h3><div class="big" id="statMoney">0</div><p>income minus expenses</p></div></div>
-<div class="card"><h3>🔎 Quick search</h3><div class="row"><input id="webSearch" placeholder="Search the web…" onkeydown="if(event.key==='Enter')webGo()"><button onclick="webGo()">Search</button></div>
-<p><a href="https://github.com" target="_blank">GitHub</a> · <a href="https://www.google.com" target="_blank">Google</a> · <a href="https://www.youtube.com" target="_blank">YouTube</a> · <a href="https://mail.google.com" target="_blank">Gmail</a> · <a href="https://en.wikipedia.org" target="_blank">Wikipedia</a></p></div>
-<div class="card"><h3>⭐ What Sky can do</h3><p>PC speed checklist, tasks, notes, calculator, focus timer, stopwatch, strong passwords, unit conversion, text tools, money tracking, BMI, age tools, calendar, drawing board and backup — free, private, saved only on your own PC.</p></div></section>
-<section id="speed"><h2>⚡ PC Tez — Make Your PC Fast</h2><div class="card"><h3>Your PC (from this browser)</h3><p id="pcInfo"></p></div>
-<div class="card"><h3>✅ Speed checklist — tick each step</h3><div id="speedList"></div><p class="big" id="speedScore"></p></div>
-<div class="card"><h3>🪟 Useful Windows shortcuts &amp; commands</h3><ul>
-<li><code>Ctrl + Shift + Esc</code> — Task Manager: see what is slowing the PC</li>
-<li><code>Win + I</code> — Settings · <code>Win + E</code> — File Explorer · <code>Win + L</code> — Lock PC</li>
-<li><code>Win + R</code> then type <code>temp</code> — clear temporary files</li>
-<li><code>Win + R</code> then type <code>msconfig</code> — startup and services</li>
-<li>Settings → Apps → Startup — turn off apps you do not need at start</li>
-<li>Settings → System → Storage → Storage Sense — automatic clean-up</li>
-<li>Keep at least 15–20% of the C: drive free; an SSD and more RAM help most</li></ul></div></section>
-<section id="tasks"><h2>✅ Task Manager</h2><div class="card"><div class="row"><input id="taskText" placeholder="New task…" onkeydown="if(event.key==='Enter')addTask()"><select id="taskPri"><option>Normal</option><option>High</option><option>Low</option></select><input type="date" id="taskDate"><button onclick="addTask()">Add task</button></div><ul id="taskList"></ul></div></section>
-<section id="notes"><h2>📝 Notes</h2><div class="card"><div class="row"><input id="noteTitle" placeholder="Note title"><button onclick="addNote()">Save note</button></div><textarea id="noteText" rows="7" placeholder="Write your note here…"></textarea><div id="noteList"></div></div></section>
-<section id="calculator"><h2>🧮 Calculator</h2><div class="card"><input id="calc" class="calc" placeholder="0" onkeydown="if(event.key==='Enter')calcGo()"><div class="keys" id="keys"></div></div>
-<div class="card"><h3>Percentage</h3><div class="row"><input id="pctA" type="number" placeholder="Percent %"><input id="pctB" type="number" placeholder="of number"><button onclick="pctGo()">Calculate</button></div><p id="pctOut"></p></div></section>
-<section id="timer"><h2>⏱️ Focus Timer &amp; Stopwatch</h2><div class="grid">
-<div class="card"><h3>🍅 Pomodoro / countdown</h3><div class="big" id="timerOut">25:00</div><div class="row"><input id="timerMin" type="number" value="25" min="1"><button onclick="timerStart()">Start</button><button class="secondary" onclick="timerStop()">Stop</button></div></div>
-<div class="card"><h3>⏱️ Stopwatch</h3><div class="big" id="swOut">00:00.0</div><div class="row"><button onclick="swStart()">Start</button><button class="secondary" onclick="swStop()">Pause</button><button class="danger" onclick="swReset()">Reset</button></div></div></div></section>
-<section id="password"><h2>🔐 Password Generator</h2><div class="card"><div class="row"><input id="pwLen" type="number" value="16" min="6" max="64"><button onclick="makePw()">Generate strong password</button></div>
-<input id="pwOut" readonly placeholder="Your password will appear here" style="margin-top:12px;font-size:20px"><p><button class="green" onclick="copyPw()">Copy password</button></p><small>Generated on your PC only. Nothing is sent anywhere.</small></div></section>
-<section id="converter"><h2>🔄 Unit Converter</h2><div class="card"><div class="row"><input id="convVal" type="number" value="1"><select id="convType"><option value="km-mi">Kilometres → Miles</option><option value="mi-km">Miles → Kilometres</option><option value="kg-lb">Kilograms → Pounds</option><option value="lb-kg">Pounds → Kilograms</option><option value="c-f">°C → °F</option><option value="f-c">°F → °C</option><option value="m-ft">Metres → Feet</option><option value="ft-m">Feet → Metres</option><option value="gb-mb">GB → MB</option><option value="mb-gb">MB → GB</option></select><button onclick="convert()">Convert</button></div><div class="big" id="convOut"></div></div></section>
-<section id="texttools"><h2>✍️ Text Tools</h2><div class="card"><textarea id="txt" rows="8" placeholder="Paste or type text…" oninput="textStats()"></textarea><p id="txtStats">0 words · 0 characters</p>
-<div class="row"><button onclick="txtChange('upper')">UPPERCASE</button><button onclick="txtChange('lower')">lowercase</button><button onclick="txtChange('title')">Title Case</button><button onclick="txtChange('reverse')">Reverse</button><button class="green" onclick="downloadText()">Download .txt</button></div></div></section>
-<section id="money"><h2>💰 Money Tracker</h2><div class="card"><div class="row"><input id="moneyName" placeholder="Description"><input id="moneyAmt" type="number" placeholder="Amount"><select id="moneyKind"><option value="income">Income</option><option value="expense">Expense</option></select><button onclick="addMoney()">Add</button></div>
-<p class="big" id="moneyTotal">0</p><table><thead><tr><th>Description</th><th>Type</th><th>Amount</th><th></th></tr></thead><tbody id="moneyList"></tbody></table></div></section>
-<section id="health"><h2>❤️ Health &amp; Date Tools</h2><div class="grid">
-<div class="card"><h3>BMI calculator</h3><input id="bmiKg" type="number" placeholder="Weight (kg)"><input id="bmiCm" type="number" placeholder="Height (cm)" style="margin:8px 0"><button onclick="bmiGo()">Calculate BMI</button><p id="bmiOut"></p></div>
-<div class="card"><h3>Age / days calculator</h3><input type="date" id="birth"><button onclick="ageGo()" style="margin-top:8px">Calculate</button><p id="ageOut"></p></div></div></section>
-<section id="calendar"><h2>📅 Calendar</h2><div class="card"><h3 id="calTitle"></h3><div class="cal" id="calGrid"></div></div></section>
-<section id="draw"><h2>🎨 Drawing Board</h2><div class="card"><div class="row"><input type="color" id="penColour" value="#0284c7"><input type="range" id="penSize" min="1" max="24" value="4"><button class="danger" onclick="clearDraw()">Clear</button><button class="green" onclick="saveDraw()">Download drawing</button></div><canvas id="board" width="1000" height="420" style="margin-top:12px"></canvas></div></section>
-<section id="settings"><h2>⚙️ Settings &amp; Backup</h2><div class="card"><p>All Sky data stays in this browser on your PC (localStorage). Export a backup before clearing browser data.</p>
-<div class="row"><button class="green" onclick="exportData()">Export backup (JSON)</button><label>Import backup <input type="file" accept=".json" onchange="importData(event)"></label><button class="danger" onclick="clearAll()">Delete all my data</button></div></div></section>
-</main></div>
-<footer>Sky — free for everyone · MIT licence · Works offline after download · Made for PC</footer>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#070b16;color:#e8eefc}
+a{color:#7cc4ff}header{position:sticky;top:0;z-index:9;background:rgba(7,11,22,.92);backdrop-filter:blur(8px);padding:14px 18px;border-bottom:1px solid #1d2a4a;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{font-size:30px;font-weight:900;letter-spacing:1px}.logo span{color:#38bdf8}.tag{color:#9db4d8;font-size:13px}
+#toolSearch{flex:1;min-width:180px;padding:11px 14px;border-radius:12px;border:1px solid #2a3c66;background:#0d1528;color:#fff;font-size:15px}
+main{max-width:1180px;margin:auto;padding:18px}
+.hero{background:linear-gradient(135deg,#0c2a52,#123a6e 55%,#0e7490);border-radius:20px;padding:26px;margin-bottom:18px}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,5vw,44px)}.hero p{color:#cfe6ff;margin:4px 0 16px}
+.cmdrow{display:flex;gap:8px;flex-wrap:wrap}#cmd{flex:1;min-width:220px;padding:15px;border-radius:14px;border:2px solid #38bdf8;font-size:17px;background:#fff;color:#111}
+button{background:#0284c7;color:#fff;border:0;border-radius:11px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:14px}button:hover{background:#0369a1}
+button.alt{background:#1e293b;border:1px solid #334155}button.good{background:#059669}button.danger{background:#dc2626}
+#cmdOut{margin-top:12px;background:rgba(0,0,0,.35);padding:12px 14px;border-radius:12px;min-height:44px;white-space:pre-wrap}
+.examples{font-size:13px;color:#bae6fd;margin-top:10px;line-height:1.9}.examples b{background:rgba(255,255,255,.14);padding:2px 8px;border-radius:20px;cursor:pointer;font-weight:600}
+h2{margin:30px 0 12px;font-size:24px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:#0d1528;border:1px solid #1d2a4a;border-radius:16px;padding:16px}.card h3{margin:0 0 10px;font-size:17px}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #2a3c66;background:#0a1120;color:#fff;margin:4px 0 8px;font-size:14px}
+.row{display:flex;gap:8px}.row>*{flex:1}.out{background:#0a1120;border:1px solid #1d2a4a;border-radius:10px;padding:10px;min-height:38px;white-space:pre-wrap;word-break:break-word;margin-top:8px}
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.site{background:#0d1528;border:1px solid #1d2a4a;border-radius:14px;padding:16px 8px;text-align:center;text-decoration:none;color:#e8eefc;font-weight:700}.site:hover{border-color:#38bdf8;transform:translateY(-2px)}.site div{font-size:28px;margin-bottom:6px}
+ul.list{list-style:none;padding:0;margin:8px 0}ul.list li{display:flex;gap:8px;align-items:center;background:#0a1120;border:1px solid #1d2a4a;border-radius:10px;padding:8px 10px;margin:6px 0}
+ul.list li span{flex:1;word-break:break-word}.done span{text-decoration:line-through;color:#64748b}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #1d2a4a;padding:7px;text-align:left}
+.big{font-size:38px;font-weight:900;text-align:center}.muted{color:#9db4d8;font-size:13px}
+canvas.board{width:100%;height:260px;background:#fff;border-radius:12px;touch-action:none}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.calc button{padding:15px;font-size:17px;background:#1e293b}.calc button.eq{background:#059669}
+.kbd{background:#1e293b;padding:2px 7px;border-radius:6px;font-family:monospace}
+footer{color:#64748b;text-align:center;padding:30px;font-size:13px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="logo">S<span>KY</span></div><div class="tag">Har kaam · Ek jagah · Free</div>
+<input id="toolSearch" placeholder="🔎 Tool dhundo… (maslan: invoice, password, qr, paisa)">
+<button class="alt" onclick="toggleTheme()">🌗 Theme</button></header>
+<main>
+<section class="hero">
+<h1>Bol do, Sky kar dega ⚡</h1>
+<p>Roman Urdu ya English mein likho ya bolo — site kholna, search, note, task, hisaab, timer, sab yahin se.</p>
+<div class="cmdrow"><input id="cmd" placeholder='Maslan: "youtube kholo" · "daraz par shoes search karo" · "note banao kal payment hai"'>
+<button onclick="runCmd()">▶ Chalao</button><button class="good" id="micBtn" onclick="voiceCmd()">🎤 Bolo</button></div>
+<div id="cmdOut">Sky tayyar hai. Upar command likho ya 🎤 dabaa kar bolo.</div>
+<div class="examples" id="examples"></div>
+</section>
+
+<h2>🚀 Har Site — Ek Click</h2><div class="sites" id="sites"></div>
+
+<h2>🖥️ PC Ka Haal</h2><div class="grid">
+<div class="card" data-name="pc battery network device info speed"><h3>🖥️ Device Info</h3><div class="out" id="pcInfo">Loading…</div>
+<button onclick="pcInfo()">🔄 Refresh</button> <button class="alt" onclick="speedTest()">⚡ Internet Speed Test</button><div class="out" id="speedOut"></div></div>
+<div class="card" data-name="weather mausam"><h3>🌦️ Mausam (apni jagah ka)</h3><button onclick="weather()">Mausam dekho</button><div class="out" id="wxOut">Button dabao, location allow karo.</div></div>
+<div class="card" data-name="world clock time zone"><h3>🌍 Duniya ka Time</h3><div class="out" id="worldClock"></div></div>
+</div>
+
+<h2>✅ Roz Ka Kaam</h2><div class="grid">
+<div class="card" data-name="task todo kaam list"><h3>✅ Tasks</h3><div class="row"><input id="taskIn" placeholder="Naya kaam likho"><button onclick="addItem('tasks','taskIn')">Add</button></div><ul class="list" id="tasksList"></ul></div>
+<div class="card" data-name="notes note likho"><h3>📝 Notes</h3><textarea id="noteIn" rows="3" placeholder="Note likho…"></textarea><button onclick="addItem('notes','noteIn')">Save Note</button><ul class="list" id="notesList"></ul></div>
+<div class="card" data-name="reminder yaad alarm"><h3>⏰ Reminder</h3><input id="remText" placeholder="Kya yaad dilana hai?"><div class="row"><input id="remMin" type="number" value="10" min="1"><button onclick="setReminder()">minute baad yaad dilao</button></div><div class="out" id="remOut"></div></div>
+<div class="card" data-name="habit aadat streak"><h3>🔥 Aadat / Habit</h3><div class="row"><input id="habitIn" placeholder="Maslan: exercise"><button onclick="addHabit()">Add</button></div><ul class="list" id="habitsList"></ul></div>
+<div class="card" data-name="kanban board kaam"><h3>📌 Kanban Board</h3><div class="row"><input id="kbIn" placeholder="Card likho"><button onclick="addKb()">Add</button></div><div id="kbBoard"></div></div>
+<div class="card" data-name="calendar mahina"><h3>📅 Calendar</h3><div class="out" id="calOut"></div></div>
+</div>
+
+<h2>⏱️ Time Tools</h2><div class="grid">
+<div class="card" data-name="pomodoro focus timer countdown"><h3>🍅 Focus Timer</h3><div class="big" id="pomo">25:00</div>
+<div class="row"><button onclick="pomoStart(25)">25 min</button><button onclick="pomoStart(5)">5 min</button><button class="alt" onclick="pomoStop()">Ruko</button></div></div>
+<div class="card" data-name="stopwatch"><h3>⏱️ Stopwatch</h3><div class="big" id="sw">00:00.0</div>
+<div class="row"><button onclick="swStart()">Start</button><button class="alt" onclick="swStop()">Stop</button><button class="alt" onclick="swReset()">Reset</button></div></div>
+<div class="card" data-name="alarm clock ghari"><h3>🕐 Bari Ghari</h3><div class="big" id="bigClock">--:--:--</div><div class="out" id="dateOut" style="text-align:center"></div></div>
+</div>
+
+<h2>💰 Paisa — Poora Hisaab</h2><div class="grid">
+<div class="card" data-name="money paisa kharcha income tracker"><h3>💰 Aamdani / Kharcha</h3>
+<input id="mDesc" placeholder="Kis cheez ka?"><div class="row"><input id="mAmt" type="number" placeholder="Raqam Rs">
+<select id="mType"><option value="in">Aamdani +</option><option value="out">Kharcha −</option></select></div>
+<button onclick="addMoney()">Add karo</button><div class="out" id="mBal"></div><div id="mTable"></div></div>
+<div class="card" data-name="calculator hisaab"><h3>🧮 Calculator</h3><input id="calcDisp" readonly style="font-size:22px;text-align:right" value="0">
+<div class="calc" id="calcBtns"></div></div>
+<div class="card" data-name="percentage percent discount sale"><h3>％ Percentage / Discount</h3>
+<div class="row"><input id="pcA" type="number" placeholder="Qeemat"><input id="pcB" type="number" placeholder="%"></div>
+<button onclick="pct()">Hisaab karo</button><div class="out" id="pcOut"></div></div>
+<div class="card" data-name="profit margin munafa business"><h3>📈 Munafa (Profit Margin)</h3>
+<div class="row"><input id="pfCost" type="number" placeholder="Lagat Rs"><input id="pfSell" type="number" placeholder="Bechna Rs"></div>
+<button onclick="profit()">Munafa dekho</button><div class="out" id="pfOut"></div></div>
+<div class="card" data-name="loan emi qist interest sood"><h3>🏦 Qist / Loan (EMI)</h3>
+<input id="lnAmt" type="number" placeholder="Loan raqam"><div class="row"><input id="lnRate" type="number" placeholder="Sood % saal"><input id="lnYears" type="number" placeholder="Saal"></div>
+<button onclick="emi()">Qist nikalo</button><div class="out" id="lnOut"></div></div>
+<div class="card" data-name="currency dollar pound euro convert rate"><h3>💱 Currency Converter (live rate)</h3>
+<div class="row"><input id="curAmt" type="number" value="100"><select id="curFrom"><option>USD</option><option>GBP</option><option>EUR</option><option>PKR</option><option>AED</option><option>SAR</option></select>
+<select id="curTo"><option>PKR</option><option>USD</option><option>GBP</option><option>EUR</option><option>AED</option><option>SAR</option></select></div>
+<button onclick="currency()">Convert karo</button><div class="out" id="curOut"></div></div>
+<div class="card" data-name="tax gst vat"><h3>🧾 Tax / GST</h3><div class="row"><input id="taxAmt" type="number" placeholder="Raqam"><input id="taxPct" type="number" value="18" placeholder="Tax %"></div>
+<button onclick="taxCalc()">Tax lagao</button><div class="out" id="taxOut"></div></div>
+<div class="card" data-name="budget salary bachat"><h3>🎯 Budget Planner</h3><input id="budIn" type="number" placeholder="Mahina aamdani Rs">
+<button onclick="budget()">Budget banao (50/30/20)</button><div class="out" id="budOut"></div></div>
+</div>
+
+<h2>🧾 Business — Dukaan / Store</h2><div class="grid">
+<div class="card" data-name="invoice bill rasid print"><h3>🧾 Invoice / Bill Banao</h3>
+<input id="invShop" placeholder="Dukaan ka naam"><input id="invCust" placeholder="Customer ka naam">
+<textarea id="invItems" rows="4" placeholder="Har line: cheez, qeemat, tadaad&#10;Maslan: Jacket, 2400, 2"></textarea>
+<button onclick="invoice()">Bill banao + Print</button><div class="out" id="invOut"></div></div>
+<div class="card" data-name="customer crm grahak list"><h3>👥 Customer List</h3>
+<div class="row"><input id="custName" placeholder="Naam"><input id="custPhone" placeholder="WhatsApp number"></div>
+<button onclick="addCust()">Customer add karo</button><ul class="list" id="custList"></ul></div>
+<div class="card" data-name="inventory stock samaan godam"><h3>📦 Stock / Inventory</h3>
+<div class="row"><input id="stkName" placeholder="Cheez"><input id="stkQty" type="number" placeholder="Tadaad"></div>
+<button onclick="addStock()">Stock add karo</button><ul class="list" id="stkList"></ul></div>
+<div class="card" data-name="order tracker parcel"><h3>🚚 Order Tracker</h3>
+<div class="row"><input id="ordName" placeholder="Order / customer"><select id="ordStatus"><option>Pending</option><option>Bhej diya</option><option>Pohocha</option><option>Wapas</option></select></div>
+<button onclick="addOrder()">Order add karo</button><ul class="list" id="ordList"></ul></div>
+<div class="card" data-name="whatsapp message link number"><h3>💬 WhatsApp Message Link</h3>
+<input id="waNum" placeholder="Number (923001234567)"><input id="waMsg" placeholder="Message likho">
+<button class="good" onclick="waLink()">WhatsApp kholo</button><div class="out" id="waOut"></div></div>
+<div class="card" data-name="qr code generator"><h3>🔳 QR Code Banao</h3><input id="qrText" placeholder="Link ya text likho">
+<button onclick="makeQR()">QR banao</button><div class="out" id="qrOut" style="text-align:center"></div></div>
+</div>
+
+<h2>✍️ Likhna / Text Tools</h2><div class="grid">
+<div class="card" data-name="text word count case upper lower"><h3>✍️ Text Tools</h3>
+<textarea id="txtIn" rows="5" placeholder="Text yahan likho ya paste karo…"></textarea><div class="muted" id="txtCount">0 words</div>
+<div class="row"><button class="alt" onclick="txtOp('upper')">BARA</button><button class="alt" onclick="txtOp('lower')">chhota</button><button class="alt" onclick="txtOp('title')">Har Lafz Bara</button></div>
+<div class="row" style="margin-top:7px"><button class="alt" onclick="txtOp('dedupe')">Duplicate line hatao</button><button class="alt" onclick="txtOp('sort')">Sort karo</button><button class="alt" onclick="copyTxt()">📋 Copy</button></div></div>
+<div class="card" data-name="translate urdu english tarjuma bolna tts"><h3>🗣️ Bol kar Sunao / Tarjuma</h3>
+<textarea id="ttsIn" rows="3" placeholder="Jo sunna hai likho…"></textarea>
+<div class="row"><button onclick="speak(document.getElementById('ttsIn').value)">🔊 Sunao</button>
+<button class="alt" onclick="window.open('https://translate.google.com/?sl=auto&tl=ur&text='+encodeURIComponent(document.getElementById('ttsIn').value))">🌐 Urdu tarjuma</button></div>
+<button class="good" style="margin-top:7px" onclick="dictate()">🎤 Bolo, main likhta hoon</button><div class="out" id="dictOut"></div></div>
+<div class="card" data-name="password strong generator"><h3>🔐 Mazboot Password</h3>
+<div class="row"><input id="pwLen" type="number" value="16" min="6" max="64"><button onclick="genPw()">Password banao</button></div>
+<div class="out" id="pwOut"></div><button class="alt" onclick="navigator.clipboard.writeText(document.getElementById('pwOut').textContent)">📋 Copy</button></div>
+<div class="card" data-name="json base64 url encode decode hash uuid"><h3>🧑‍💻 Developer Tools</h3>
+<textarea id="devIn" rows="3" placeholder="Text / JSON yahan…"></textarea>
+<div class="row"><button class="alt" onclick="devOp('json')">JSON saaf</button><button class="alt" onclick="devOp('b64e')">Base64 banao</button><button class="alt" onclick="devOp('b64d')">Base64 kholo</button></div>
+<div class="row" style="margin-top:7px"><button class="alt" onclick="devOp('url')">URL encode</button><button class="alt" onclick="devOp('hash')">SHA-256</button><button class="alt" onclick="devOp('uuid')">UUID</button></div>
+<div class="out" id="devOut"></div></div>
+<div class="card" data-name="file editor download text csv"><h3>📄 File Editor</h3>
+<input id="fileName" value="sky-note.txt"><textarea id="fileIn" rows="5" placeholder="File mein jo likhna hai…"></textarea>
+<button onclick="downloadFile()">⬇️ File download karo</button>
+<input type="file" onchange="readFile(this)" style="margin-top:8px"></div>
+<div class="card" data-name="random number dice coin toss faisla"><h3>🎲 Random / Faisla</h3>
+<div class="row"><input id="rndMin" type="number" value="1"><input id="rndMax" type="number" value="100"></div>
+<div class="row"><button onclick="randNum()">Number nikalo</button><button class="alt" onclick="coin()">🪙 Sikka uchhalo</button><button class="alt" onclick="dice()">🎲 Dice</button></div>
+<div class="out big" id="rndOut" style="font-size:30px"></div></div>
+</div>
+
+<h2>🎨 Photo / Design</h2><div class="grid">
+<div class="card" data-name="image photo resize compress convert jpg png"><h3>🖼️ Photo Chhota / Convert Karo</h3>
+<input type="file" id="imgFile" accept="image/*"><div class="row"><input id="imgW" type="number" value="1080" placeholder="Width px">
+<select id="imgFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div>
+<button onclick="imgConvert()">Convert + Download</button><div class="out" id="imgOut"></div></div>
+<div class="card" data-name="drawing board paint draw"><h3>🎨 Drawing Board</h3>
+<canvas class="board" id="board" width="640" height="260"></canvas>
+<div class="row" style="margin-top:8px"><input type="color" id="penColor" value="#111111" style="height:44px">
+<button class="alt" onclick="clearBoard()">Saaf karo</button><button onclick="saveBoard()">⬇️ Save</button></div></div>
+<div class="card" data-name="color palette gradient rang"><h3>🌈 Rang / Gradient</h3>
+<div class="row"><input type="color" id="col1" value="#0284c7" style="height:48px"><input type="color" id="col2" value="#0e7490" style="height:48px"></div>
+<button onclick="gradient()">Gradient banao</button><div class="out" id="gradOut" style="height:70px"></div></div>
+<div class="card" data-name="emoji copy"><h3>😀 Emoji Copy Karo</h3><div id="emojiBox" style="font-size:28px;line-height:1.8"></div><div class="muted">Emoji par click = copy ho jayega</div></div>
+</div>
+
+<h2>🎙️ Aawaz / Video</h2><div class="grid">
+<div class="card" data-name="record voice audio mic recording"><h3>🎙️ Aawaz Record Karo</h3>
+<div class="row"><button class="danger" onclick="recStart()">● Record</button><button class="alt" onclick="recStop()">■ Stop</button></div>
+<div class="out" id="recOut"></div></div>
+<div class="card" data-name="camera photo webcam"><h3>📷 Camera Photo</h3>
+<video id="cam" autoplay playsinline style="width:100%;border-radius:12px;background:#000"></video>
+<div class="row" style="margin-top:8px"><button onclick="camStart()">Camera kholo</button><button onclick="camShot()">📸 Photo lo</button></div>
+<div class="out" id="camOut"></div></div>
+<div class="card" data-name="music radio gana"><h3>🎵 Music / Radio</h3>
+<div class="row"><button onclick="window.open('https://music.youtube.com')">YouTube Music</button><button class="alt" onclick="window.open('https://open.spotify.com')">Spotify</button></div>
+<div class="row" style="margin-top:7px"><button class="alt" onclick="window.open('https://www.youtube.com/results?search_query=urdu+naat')">Naat suno</button><button class="alt" onclick="window.open('https://www.youtube.com/results?search_query=pakistani+news+live')">Live News</button></div></div>
+</div>
+
+<h2>❤️ Sehat / Parhai</h2><div class="grid">
+<div class="card" data-name="bmi weight wazan sehat"><h3>❤️ BMI (wazan check)</h3>
+<div class="row"><input id="bmiW" type="number" placeholder="Wazan kg"><input id="bmiH" type="number" placeholder="Qad cm"></div>
+<button onclick="bmi()">BMI nikalo</button><div class="out" id="bmiOut"></div></div>
+<div class="card" data-name="age umar date difference"><h3>🎂 Umar / Din Gino</h3>
+<input id="dob" type="date"><button onclick="ageCalc()">Umar nikalo</button><div class="out" id="ageOut"></div></div>
+<div class="card" data-name="unit converter kg meter inch feet"><h3>🔄 Unit Converter</h3>
+<input id="uVal" type="number" value="1"><select id="uType">
+<option value="kg-lb">kg → pound</option><option value="lb-kg">pound → kg</option>
+<option value="m-ft">meter → feet</option><option value="ft-m">feet → meter</option>
+<option value="km-mi">km → mile</option><option value="mi-km">mile → km</option>
+<option value="c-f">°C → °F</option><option value="f-c">°F → °C</option>
+<option value="l-gal">liter → gallon</option><option value="in-cm">inch → cm</option></select>
+<button onclick="unitConv()">Convert karo</button><div class="out" id="uOut"></div></div>
+<div class="card" data-name="typing test speed likhai"><h3>⌨️ Typing Test</h3><div class="out" id="typeText"></div>
+<input id="typeIn" placeholder="Upar wala jumla yahan likho…"><button onclick="typeStart()">Naya jumla</button><div class="out" id="typeOut"></div></div>
+<div class="card" data-name="flashcard yaad parhai"><h3>🃏 Flashcards</h3>
+<div class="row"><input id="fcQ" placeholder="Sawal"><input id="fcA" placeholder="Jawab"></div>
+<button onclick="addCard()">Card add karo</button><div class="out" id="fcOut" style="text-align:center;font-size:19px;cursor:pointer" onclick="flipCard()">Card yahan aayega — click par jawab</div>
+<button class="alt" onclick="nextCard()">Agla card →</button></div>
+<div class="card" data-name="namaz prayer quran islam"><h3>🕌 Namaz / Quran</h3>
+<div class="row"><button onclick="window.open('https://www.google.com/search?q=namaz+time+quetta')">Namaz time</button>
+<button class="alt" onclick="window.open('https://quran.com/ur')">Quran Urdu</button></div></div>
+</div>
+
+<h2>⚙️ Settings / Backup</h2><div class="grid">
+<div class="card" data-name="backup export import data save"><h3>💾 Backup</h3>
+<p class="muted">Sky ka saara data sirf tumhare PC ke browser mein hai. Backup file bana kar mehfooz rakho.</p>
+<div class="row"><button onclick="exportBackup()">⬇️ Backup download</button>
+<label style="flex:1"><input type="file" accept=".json" onchange="importBackup(this)"></label></div>
+<button class="danger" onclick="if(confirm('Saara Sky data delete kar dun?')){localStorage.clear();location.reload()}">🗑️ Saara data saaf karo</button></div>
+<div class="card" data-name="pc tez speed fast windows shortcuts"><h3>⚡ PC Tez Karo</h3>
+<p><span class="kbd">Ctrl+Shift+Esc</span> Task Manager — jo PC slow kare band karo<br>
+<span class="kbd">Win+I</span> Settings · <span class="kbd">Win+E</span> Files · <span class="kbd">Win+L</span> Lock<br>
+<span class="kbd">Win+R</span> phir <span class="kbd">temp</span> — kachra saaf<br>
+Settings → Apps → Startup — faltu apps band<br>
+C: drive mein 15–20% jagah khaali rakho; SSD + zyada RAM sab se zyada tez karti hai.</p></div>
+<div class="card" data-name="help madad commands list"><h3>❓ Sky se kya bol sakte ho?</h3>
+<p class="muted" style="line-height:2">“youtube kholo” · “whatsapp kholo” · “gmail kholo”<br>
+“daraz par jacket search karo” · “google par mausam search karo”<br>
+“note banao …” · “task add karo …” · “25 minute timer lagao”<br>
+“500 + 250 kitna” · “abhi time kya hai” · “invoice kholo”</p></div>
+</div>
+</main>
+<footer>Sky — har kaam ek jagah · Free · Data sirf tumhare PC par</footer>
+
 <script>
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('sky_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('sky_'+k,JSON.stringify(v))}};
-const pages=[['dashboard','🏠 Dashboard'],['speed','⚡ PC Tez / Speed'],['tasks','✅ Tasks'],['notes','📝 Notes'],['calculator','🧮 Calculator'],['timer','⏱️ Timer'],['password','🔐 Passwords'],['converter','🔄 Converter'],['texttools','✍️ Text Tools'],['money','💰 Money'],['health','❤️ Health & Dates'],['calendar','📅 Calendar'],['draw','🎨 Drawing'],['settings','⚙️ Settings']];
-$('nav').innerHTML=pages.map(p=>'<button data-p="'+p[0]+'" onclick="show(\''+p[0]+'\')">'+p[1]+'</button>').join('');
-function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.p===id));refresh()}
-function toggleTheme(){document.body.classList.toggle('light');store.set('light',document.body.classList.contains('light'))}
-if(store.get('light',false))document.body.classList.add('light');
-function tick(){const n=new Date();$('clock').textContent=n.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('dateLine').textContent=n.toLocaleDateString([],{weekday:'long',day:'numeric',month:'long',year:'numeric'});const h=n.getHours();$('greeting').textContent=h<12?'Good morning ☀️':h<18?'Good afternoon 🌤️':'Good evening 🌙'}
-setInterval(tick,1000);tick();
-function webGo(){const q=$('webSearch').value.trim();if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank')}
-const speedSteps=['Restart the PC','Close heavy apps in Task Manager (Ctrl + Shift + Esc)','Turn off unneeded startup apps','Delete temporary files and empty the Recycle Bin','Uninstall apps you never use','Run Windows Update and update drivers','Run a full antivirus scan','Free up disk space (keep 15–20% of C: free)','Turn on Storage Sense','Check the browser: close extra tabs and extensions','Use an SSD for Windows if possible','Add more RAM if the PC still feels slow'];
-let speedDone=store.get('speed',[]);
-function renderSpeed(){$('speedList').innerHTML=speedSteps.map((s,i)=>'<label style="display:block;margin:10px 0"><input type="checkbox" style="width:auto" '+(speedDone.includes(i)?'checked':'')+' onchange="toggleSpeed('+i+',this.checked)"> '+s+'</label>').join('');$('speedScore').textContent=speedDone.length+' / '+speedSteps.length+' done'+(speedDone.length===speedSteps.length?' 🎉 PC tez!':'')}
-function toggleSpeed(i,on){speedDone=on?[...new Set([...speedDone,i])]:speedDone.filter(x=>x!==i);store.set('speed',speedDone);renderSpeed()}
-$('pcInfo').innerHTML='Platform: <b>'+esc(navigator.platform||'unknown')+'</b> · CPU threads: <b>'+(navigator.hardwareConcurrency||'?')+'</b> · Device memory: <b>'+(navigator.deviceMemory?navigator.deviceMemory+' GB':'not reported')+'</b> · Online: <b>'+(navigator.onLine?'yes':'no')+'</b> · Screen: <b>'+screen.width+'×'+screen.height+'</b>';
-let tasks=store.get('tasks',[]),notes=store.get('notes',[]),money=store.get('money',[]);
-function refresh(){$('statTasks').textContent=tasks.filter(t=>!t.done).length;$('statNotes').textContent=notes.length;const bal=money.reduce((s,m)=>s+(m.kind==='income'?m.amt:-m.amt),0);$('statMoney').textContent=bal.toLocaleString();$('moneyTotal').textContent='Balance: '+bal.toLocaleString()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function addTask(){const t=$('taskText').value.trim();if(!t)return;tasks.push({t,pri:$('taskPri').value,date:$('taskDate').value,done:false});$('taskText').value='';saveTasks()}
-function saveTasks(){store.set('tasks',tasks);$('taskList').innerHTML=tasks.map((t,i)=>'<li><input type="checkbox" style="width:auto" '+(t.done?'checked':'')+' onchange="tasks['+i+'].done=this.checked;saveTasks()"> <span class="'+(t.done?'done':'')+'">'+esc(t.t)+'</span> <small>['+t.pri+(t.date?' · '+t.date:'')+']</small> <button class="danger" onclick="tasks.splice('+i+',1);saveTasks()">Delete</button></li>').join('')||'<li>No tasks yet. Add your first task above.</li>';refresh()}
-function addNote(){const title=$('noteTitle').value.trim()||'Untitled note',text=$('noteText').value.trim();if(!text)return;notes.unshift({title,text,when:new Date().toLocaleString()});$('noteTitle').value='';$('noteText').value='';saveNotes()}
-function saveNotes(){store.set('notes',notes);$('noteList').innerHTML=notes.map((n,i)=>'<div class="card"><h3>'+esc(n.title)+'</h3><small>'+n.when+'</small><p>'+esc(n.text).replace(/\n/g,'<br>')+'</p><button class="danger" onclick="notes.splice('+i+',1);saveNotes()">Delete note</button></div>').join('');refresh()}
-$('keys').innerHTML=['7','8','9','/','4','5','6','*','1','2','3','-','0','.','C','+','=','(',')','%'].map(k=>'<button onclick="calcKey(\''+k+'\')">'+k+'</button>').join('');
-function calcKey(k){if(k==='C')$('calc').value='';else if(k==='=')calcGo();else $('calc').value+=k}
-function calcGo(){const v=$('calc').value;if(!/^[0-9+\-*/().% ]+$/.test(v)){$('calc').value='Error';return}try{$('calc').value=Function('return ('+v.replace(/%/g,'/100')+')')()}catch(e){$('calc').value='Error'}}
-function pctGo(){$('pctOut').textContent=$('pctA').value+'% of '+$('pctB').value+' = '+(Number($('pctA').value)*Number($('pctB').value)/100)}
-let timerInt=null,timerLeft=1500;function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function timerStart(){timerStop();timerLeft=Math.max(1,Number($('timerMin').value)||25)*60;$('timerOut').textContent=fmt(timerLeft);timerInt=setInterval(()=>{timerLeft--;$('timerOut').textContent=fmt(Math.max(0,timerLeft));if(timerLeft<=0){timerStop();alert('⏰ Time is up! Take a break.');try{new AudioContext().createOscillator().start()}catch(e){}}},1000)}
-function timerStop(){if(timerInt)clearInterval(timerInt);timerInt=null}
-let swInt=null,swStartAt=0,swElapsed=0;
-function swShow(){const t=swElapsed+(swInt?Date.now()-swStartAt:0);$('swOut').textContent=fmt(Math.floor(t/1000))+'.'+Math.floor(t%1000/100)}
-function swStart(){if(swInt)return;swStartAt=Date.now();swInt=setInterval(swShow,100)}
-function swStop(){if(!swInt)return;swElapsed+=Date.now()-swStartAt;clearInterval(swInt);swInt=null;swShow()}
-function swReset(){swStop();swElapsed=0;swShow()}
-function makePw(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*_-+=';const len=Math.min(64,Math.max(6,Number($('pwLen').value)||16));const a=new Uint32Array(len);crypto.getRandomValues(a);$('pwOut').value=[...a].map(n=>chars[n%chars.length]).join('')}
-function copyPw(){if($('pwOut').value)navigator.clipboard.writeText($('pwOut').value).then(()=>alert('Password copied'))}
-function convert(){const v=Number($('convVal').value),t=$('convType').value;const f={'km-mi':v*0.621371,'mi-km':v*1.60934,'kg-lb':v*2.20462,'lb-kg':v/2.20462,'c-f':v*9/5+32,'f-c':(v-32)*5/9,'m-ft':v*3.28084,'ft-m':v/3.28084,'gb-mb':v*1024,'mb-gb':v/1024};$('convOut').textContent=Number(f[t].toFixed(4)).toLocaleString()}
-function textStats(){const v=$('txt').value;$('txtStats').textContent=(v.trim()?v.trim().split(/\s+/).length:0)+' words · '+v.length+' characters · '+v.split('\n').length+' lines'}
-function txtChange(m){let v=$('txt').value;if(m==='upper')v=v.toUpperCase();if(m==='lower')v=v.toLowerCase();if(m==='title')v=v.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());if(m==='reverse')v=[...v].reverse().join('');$('txt').value=v;textStats()}
-function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
-function downloadText(){download('sky-note.txt',$('txt').value,'text/plain')}
-function addMoney(){const name=$('moneyName').value.trim(),amt=Number($('moneyAmt').value);if(!name||!amt)return;money.unshift({name,amt,kind:$('moneyKind').value});$('moneyName').value='';$('moneyAmt').value='';saveMoney()}
-function saveMoney(){store.set('money',money);$('moneyList').innerHTML=money.map((m,i)=>'<tr><td>'+esc(m.name)+'</td><td>'+m.kind+'</td><td>'+(m.kind==='income'?'+':'−')+m.amt.toLocaleString()+'</td><td><button class="danger" onclick="money.splice('+i+',1);saveMoney()">Delete</button></td></tr>').join('');refresh()}
-function bmiGo(){const kg=Number($('bmiKg').value),m=Number($('bmiCm').value)/100;if(!kg||!m)return;const bmi=kg/(m*m);$('bmiOut').textContent='BMI: '+bmi.toFixed(1)+' — '+(bmi<18.5?'underweight':bmi<25?'healthy range':bmi<30?'overweight':'obese range')}
-function ageGo(){if(!$('birth').value)return;const b=new Date($('birth').value),n=new Date();let age=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))age--;$('ageOut').textContent='Age: '+age+' years · '+Math.floor((n-b)/86400000).toLocaleString()+' days lived'}
-function drawCalendar(){const n=new Date(),y=n.getFullYear(),m=n.getMonth();$('calTitle').textContent=n.toLocaleDateString([],{month:'long',year:'numeric'});const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>'<div><b>'+d+'</b></div>').join('');for(let i=0;i<first;i++)h+='<div></div>';for(let d=1;d<=days;d++)h+='<div class="'+(d===n.getDate()?'today':'')+'">'+d+'</div>';$('calGrid').innerHTML=h}
-const board=$('board'),ctx=board.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,board.width,board.height);let drawing=false;
-function pos(e){const r=board.getBoundingClientRect();return{x:(e.clientX-r.left)*board.width/r.width,y:(e.clientY-r.top)*board.height/r.height}}
-board.addEventListener('pointerdown',e=>{drawing=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
-board.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.strokeStyle=$('penColour').value;ctx.lineWidth=$('penSize').value;ctx.lineCap='round';ctx.lineTo(p.x,p.y);ctx.stroke()});
-['pointerup','pointerleave'].forEach(ev=>board.addEventListener(ev,()=>drawing=false));
-function clearDraw(){ctx.fillStyle='#fff';ctx.fillRect(0,0,board.width,board.height)}
-function saveDraw(){const a=document.createElement('a');a.href=board.toDataURL('image/png');a.download='sky-drawing.png';a.click()}
-function exportData(){download('sky-backup.json',JSON.stringify({tasks,notes,money,speedDone},null,2),'application/json')}
-function importData(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);tasks=d.tasks||[];notes=d.notes||[];money=d.money||[];speedDone=d.speedDone||[];saveTasks();saveNotes();saveMoney();renderSpeed();alert('Backup imported')}).catch(()=>alert('That file is not a valid Sky backup'))}
-function clearAll(){if(!confirm('Delete ALL Sky data on this PC?'))return;tasks=[];notes=[];money=[];speedDone=[];store.set('speed',speedDone);saveTasks();saveNotes();saveMoney();renderSpeed()}
-saveTasks();saveNotes();saveMoney();renderSpeed();drawCalendar();show('dashboard');
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ur-PK';speechSynthesis.speak(u)}catch(e){}}
+function toggleTheme(){document.body.style.filter=document.body.style.filter?'':'invert(1) hue-rotate(180deg)'}
+$('toolSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>c.style.display=(c.dataset.name||'').includes(q)||c.textContent.toLowerCase().includes(q)?'':'none')});
+
+/* ---------- Sites ---------- */
+const SITES=[['💬','WhatsApp','https://web.whatsapp.com'],['▶️','YouTube','https://youtube.com'],['📧','Gmail','https://mail.google.com'],
+['📁','Drive','https://drive.google.com'],['📄','Docs','https://docs.google.com'],['📊','Sheets','https://sheets.google.com'],
+['🤖','ChatGPT','https://chatgpt.com'],['✨','Gemini','https://gemini.google.com'],['🧠','Claude','https://claude.ai'],
+['🐙','GitHub','https://github.com'],['🛒','Daraz','https://daraz.pk'],['📦','Amazon','https://amazon.com'],
+['🏷️','eBay','https://ebay.com'],['🛍️','Shopify','https://admin.shopify.com'],['📘','Facebook','https://facebook.com'],
+['📸','Instagram','https://instagram.com'],['🎵','TikTok','https://tiktok.com'],['🐦','X / Twitter','https://x.com'],
+['💼','LinkedIn','https://linkedin.com'],['🗺️','Maps','https://maps.google.com'],['🌐','Translate','https://translate.google.com'],
+['🔎','Google','https://google.com'],['📰','News','https://news.google.com'],['🎬','Netflix','https://netflix.com'],
+['🎧','Spotify','https://open.spotify.com'],['📌','Pinterest','https://pinterest.com'],['💬','Telegram','https://web.telegram.org'],
+['🎨','Canva','https://canva.com'],['🛵','Foodpanda','https://foodpanda.pk'],['🚗','InDrive','https://indrive.com'],
+['🏦','Easypaisa','https://easypaisa.com.pk'],['📱','JazzCash','https://jazzcash.com.pk'],['✈️','Flights','https://google.com/travel/flights'],
+['🏨','Hotels','https://booking.com'],['☁️','Weather','https://google.com/search?q=weather'],['⚽','Cricket','https://espncricinfo.com'],
+['📚','Wikipedia','https://ur.wikipedia.org'],['🕌','Quran','https://quran.com/ur'],['🎓','Coursera','https://coursera.org'],
+['💻','Fiverr','https://fiverr.com'],['🧑‍💼','Upwork','https://upwork.com'],['🏪','OLX','https://olx.com.pk']];
+$('sites').innerHTML=SITES.map(s=>`<a class="site" href="${s[2]}" target="_blank" rel="noopener"><div>${s[0]}</div>${s[1]}</a>`).join('');
+
+/* ---------- Command center ---------- */
+const EXAMPLES=['youtube kholo','whatsapp kholo','daraz par jacket search karo','note banao kal payment hai','task add karo video upload','25 minute timer lagao','500 + 250','abhi time kya hai','invoice kholo','password banao'];
+$('examples').innerHTML=EXAMPLES.map(e=>`<b onclick="document.getElementById('cmd').value='${e}';runCmd()">${e}</b>`).join(' ');
+function cmdSay(t){$('cmdOut').textContent=t;speak(t)}
+function findSite(q){return SITES.find(s=>q.includes(s[1].toLowerCase().split(' ')[0]))}
+function runCmd(){
+ const raw=$('cmd').value.trim();if(!raw)return;const q=raw.toLowerCase();
+ let m;
+ if(m=q.match(/(.+?)\s+(?:par|per|pe)\s+(.+?)\s+search/)){const site=findSite(m[1]);
+   const base=site?site[2]:'https://google.com';
+   const search={youtube:'https://youtube.com/results?search_query=',daraz:'https://daraz.pk/catalog/?q=',amazon:'https://amazon.com/s?k=',google:'https://google.com/search?q=',ebay:'https://ebay.com/sch/i.html?_nkw='};
+   const key=Object.keys(search).find(k=>m[1].includes(k));
+   window.open((key?search[key]:'https://google.com/search?q=')+encodeURIComponent(m[2]));cmdSay(m[2]+' search kar diya hai');return}
+ if(m=q.match(/search karo\s+(.+)/)||q.match(/^search\s+(.+)/)){window.open('https://google.com/search?q='+encodeURIComponent(m[1]));cmdSay('Search kar diya');return}
+ if(m=raw.match(/note banao\s+(.+)/i)){pushItem('notes',m[1]);renderLists();cmdSay('Note save ho gaya: '+m[1]);return}
+ if(m=raw.match(/(?:task|kaam) add karo\s+(.+)/i)){pushItem('tasks',m[1]);renderLists();cmdSay('Task add ho gaya: '+m[1]);return}
+ if(m=q.match(/(\d+)\s*minute.*timer/)){pomoStart(+m[1]);cmdSay(m[1]+' minute ka timer lag gaya');return}
+ if(q.includes('time')||q.includes('waqt')){cmdSay('Abhi time hai '+new Date().toLocaleTimeString());return}
+ if(q.includes('invoice')||q.includes('bill')){document.querySelector('[data-name*="invoice"]').scrollIntoView({behavior:'smooth'});cmdSay('Invoice wala hissa khol diya');return}
+ if(q.includes('password')){genPw();document.querySelector('[data-name*="password"]').scrollIntoView({behavior:'smooth'});cmdSay('Mazboot password bana diya');return}
+ if(/^[\d\s+\-*/().%]+$/.test(q)&&/\d/.test(q)){try{cmdSay(raw+' = '+Function('return('+q.replace(/%/g,'/100')+')')())}catch(e){cmdSay('Hisaab samajh nahi aaya')}return}
+ const site=findSite(q);
+ if(site&&(q.includes('kholo')||q.includes('open')||q.includes('chalao'))){window.open(site[2]);cmdSay(site[1]+' khol diya');return}
+ window.open('https://google.com/search?q='+encodeURIComponent(raw));cmdSay('Google par search kar diya: '+raw);
+}
+$('cmd').addEventListener('keydown',e=>{if(e.key==='Enter')runCmd()});
+function voiceCmd(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){cmdSay('Is browser mein aawaz wala system nahi hai. Chrome use karo.');return}
+ const r=new SR();r.lang='ur-PK';r.interimResults=true;$('micBtn').textContent='🔴 Sun raha hoon…';
+ r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join('');$('cmd').value=t;
+   if(e.results[e.results.length-1].isFinal){$('micBtn').textContent='🎤 Bolo';runCmd()}};
+ r.onerror=()=>{$('micBtn').textContent='🎤 Bolo';cmdSay('Aawaz nahi aayi, mic allow karo aur phir bolo')};
+ r.onend=()=>{$('micBtn').textContent='🎤 Bolo'};r.start();
+}
+function dictate(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$('dictOut').textContent='Chrome browser chahiye aawaz ke liye.';return}
+ const r=new SR();r.lang='ur-PK';r.continuous=true;r.interimResults=true;let final='';
+ r.onresult=e=>{let interim='';for(const res of e.results){if(res.isFinal)final+=res[0].transcript+' ';else interim+=res[0].transcript}
+   $('dictOut').textContent=final+interim;$('ttsIn').value=final+interim};
+ r.onerror=()=>$('dictOut').textContent='Mic allow karo phir try karo';r.start();
+ setTimeout(()=>{try{r.stop()}catch(e){}},60000);$('dictOut').textContent='🎤 Bolo… (60 second)';
+}
 </script>
-</body>
-</html>
+<script>
+/* ---------- Lists (tasks/notes/customers/stock/orders) ---------- */
+function pushItem(k,text){const a=store.get(k,[]);a.unshift({t:text,done:false});store.set(k,a)}
+function addItem(k,id){const v=$(id).value.trim();if(!v)return;pushItem(k,v);$(id).value='';renderLists()}
+function renderList(k,elId,extra){
+ const a=store.get(k,[]);$(elId).innerHTML=a.map((x,i)=>
+ `<li class="${x.done?'done':''}"><input type="checkbox" style="width:auto" ${x.done?'checked':''} onchange="toggleItem('${k}',${i})">
+ <span>${esc(x.t)}${extra?extra(x):''}</span><button class="danger" onclick="delItem('${k}',${i})">✕</button></li>`).join('')||'<li><span class="muted">Abhi khaali hai</span></li>';
+}
+function toggleItem(k,i){const a=store.get(k,[]);a[i].done=!a[i].done;store.set(k,a);renderLists()}
+function delItem(k,i){const a=store.get(k,[]);a.splice(i,1);store.set(k,a);renderLists()}
+function renderLists(){renderList('tasks','tasksList');renderList('notes','notesList');
+ renderList('customers','custList',x=>x.p?` <a href="https://wa.me/${esc(x.p)}" target="_blank">💬</a>`:'');
+ renderList('stock','stkList',x=>x.q!=null?` — <b>${x.q}</b>`:'');
+ renderList('orders','ordList',x=>x.s?` — <b>${esc(x.s)}</b>`:'');renderMoney();renderHabits();renderKb()}
+function addCust(){const n=$('custName').value.trim();if(!n)return;const a=store.get('customers',[]);
+ a.unshift({t:n,p:$('custPhone').value.replace(/\D/g,'')});store.set('customers',a);$('custName').value=$('custPhone').value='';renderLists()}
+function addStock(){const n=$('stkName').value.trim();if(!n)return;const a=store.get('stock',[]);
+ a.unshift({t:n,q:+$('stkQty').value||0});store.set('stock',a);$('stkName').value=$('stkQty').value='';renderLists()}
+function addOrder(){const n=$('ordName').value.trim();if(!n)return;const a=store.get('orders',[]);
+ a.unshift({t:n,s:$('ordStatus').value});store.set('orders',a);$('ordName').value='';renderLists()}
+function addHabit(){const v=$('habitIn').value.trim();if(!v)return;const a=store.get('habits',[]);
+ a.unshift({t:v,days:[]});store.set('habits',a);$('habitIn').value='';renderHabits()}
+function renderHabits(){const today=new Date().toDateString();const a=store.get('habits',[]);
+ $('habitsList').innerHTML=a.map((h,i)=>`<li><span>${esc(h.t)} — 🔥 ${h.days.length} din</span>
+ <button class="${h.days.includes(today)?'alt':'good'}" onclick="habitDone(${i})">${h.days.includes(today)?'Ho gaya ✓':'Aaj kiya'}</button>
+ <button class="danger" onclick="delItem('habits',${i});renderHabits()">✕</button></li>`).join('')||'<li><span class="muted">Aadat add karo</span></li>'}
+function habitDone(i){const a=store.get('habits',[]);const t=new Date().toDateString();
+ if(!a[i].days.includes(t))a[i].days.push(t);store.set('habits',a);renderHabits()}
+function addKb(){const v=$('kbIn').value.trim();if(!v)return;const a=store.get('kanban',[]);a.unshift({t:v,col:0});store.set('kanban',a);$('kbIn').value='';renderKb()}
+function renderKb(){const cols=['📋 Karna hai','🔄 Chal raha hai','✅ Ho gaya'];const a=store.get('kanban',[]);
+ $('kbBoard').innerHTML=cols.map((c,ci)=>`<b>${c}</b><ul class="list">${a.map((x,i)=>x.col===ci?
+ `<li><span>${esc(x.t)}</span>${ci<2?`<button onclick="kbMove(${i})">→</button>`:''}<button class="danger" onclick="delItem('kanban',${i});renderKb()">✕</button></li>`:'').join('')}</ul>`).join('')}
+function kbMove(i){const a=store.get('kanban',[]);a[i].col=Math.min(2,a[i].col+1);store.set('kanban',a);renderKb()}
+function setReminder(){const t=$('remText').value||'Reminder';const min=+$('remMin').value||10;
+ if('Notification'in window)Notification.requestPermission();
+ $('remOut').textContent='⏰ '+min+' minute baad yaad dilaunga: '+t;
+ setTimeout(()=>{speak('Yaad karo: '+t);alert('⏰ '+t);
+  if(Notification.permission==='granted')new Notification('Sky Reminder',{body:t})},min*60000)}
+
+/* ---------- Clock / calendar / world ---------- */
+function tick(){const n=new Date();$('bigClock').textContent=n.toLocaleTimeString();
+ $('dateOut').textContent=n.toLocaleDateString('ur-PK',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const zones=[['🇵🇰 Quetta','Asia/Karachi'],['🇬🇧 London','Europe/London'],['🇦🇪 Dubai','Asia/Dubai'],['🇸🇦 Makkah','Asia/Riyadh'],['🇺🇸 New York','America/New_York']];
+ $('worldClock').textContent=zones.map(z=>z[0]+': '+n.toLocaleTimeString('en-GB',{timeZone:z[1],hour:'2-digit',minute:'2-digit'})).join('\n')}
+setInterval(tick,1000);tick();
+(function(){const n=new Date(),y=n.getFullYear(),mo=n.getMonth();
+ const first=new Date(y,mo,1).getDay(),days=new Date(y,mo+1,0).getDate();let h=n.toLocaleDateString('en',{month:'long',year:'numeric'})+'\nSu Mo Tu We Th Fr Sa\n';
+ for(let i=0;i<first;i++)h+='   ';for(let d=1;d<=days;d++){h+=(d===n.getDate()?'['+d+']':String(d).padStart(2))+' ';if((first+d)%7===0)h+='\n'}
+ $('calOut').textContent=h})();
+
+/* ---------- Timers ---------- */
+let pomoInt;function pomoStart(min){clearInterval(pomoInt);let s=min*60;
+ const show=()=>$('pomo').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');show();
+ pomoInt=setInterval(()=>{s--;show();if(s<=0){clearInterval(pomoInt);speak('Time khatam ho gaya');alert('⏰ Time khatam!')}},1000)}
+function pomoStop(){clearInterval(pomoInt)}
+let swInt,swT=0;function swStart(){const st=Date.now()-swT;clearInterval(swInt);
+ swInt=setInterval(()=>{swT=Date.now()-st;const s=swT/1000;
+ $('sw').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+(s%60).toFixed(1).padStart(4,'0')},100)}
+function swStop(){clearInterval(swInt)}function swReset(){swStop();swT=0;$('sw').textContent='00:00.0'}
+
+/* ---------- PC info / weather / speed ---------- */
+async function pcInfo(){let lines=['Browser: '+navigator.userAgent.split(') ')[0]+')',
+ 'Screen: '+screen.width+'×'+screen.height,'CPU cores: '+(navigator.hardwareConcurrency||'?'),
+ 'RAM (andaaza): '+(navigator.deviceMemory?navigator.deviceMemory+' GB':'maloom nahi'),
+ 'Internet: '+(navigator.onLine?'Online ✅':'Offline ❌')];
+ try{const b=await navigator.getBattery();lines.push('Battery: '+Math.round(b.level*100)+'%'+(b.charging?' (charging ⚡)':''))}catch(e){}
+ try{const e=await navigator.storage.estimate();lines.push('Browser storage: '+Math.round((e.usage||0)/1048576)+' MB / '+Math.round((e.quota||0)/1073741824)+' GB')}catch(e){}
+ $('pcInfo').textContent=lines.join('\n')}
+pcInfo();
+async function speedTest(){$('speedOut').textContent='Test chal raha hai…';
+ try{const t0=performance.now();const r=await fetch('https://speed.cloudflare.com/__down?bytes=5000000');await r.arrayBuffer();
+ const sec=(performance.now()-t0)/1000;$('speedOut').textContent='⚡ Download speed: '+(5*8/sec).toFixed(1)+' Mbps'}
+ catch(e){$('speedOut').textContent='Speed test nahi ho saka, internet check karo.'}}
+function weather(){navigator.geolocation.getCurrentPosition(async p=>{
+ try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m`);
+ const j=await r.json();const c=j.current;
+ $('wxOut').textContent=`🌡️ ${c.temperature_2m}°C · 💧 Nami ${c.relative_humidity_2m}% · 💨 Hawa ${c.wind_speed_10m} km/h`}
+ catch(e){$('wxOut').textContent='Mausam nahi mila.'}},
+ ()=>$('wxOut').textContent='Location allow karo, phir mausam milega.')}
+
+/* ---------- Money ---------- */
+function addMoney(){const d=$('mDesc').value.trim(),a=+$('mAmt').value;if(!d||!a)return;
+ const arr=store.get('money',[]);arr.unshift({d,a,t:$('mType').value,date:new Date().toLocaleDateString()});
+ store.set('money',arr);$('mDesc').value=$('mAmt').value='';renderMoney()}
+function renderMoney(){const arr=store.get('money',[]);
+ const bal=arr.reduce((s,x)=>s+(x.t==='in'?x.a:-x.a),0);
+ $('mBal').innerHTML='Balance: <b>Rs '+bal.toLocaleString()+'</b>';
+ $('mTable').innerHTML=arr.length?'<table><tr><th>Cheez</th><th>Raqam</th><th></th></tr>'+
+ arr.map((x,i)=>`<tr><td>${esc(x.d)}<br><span class="muted">${x.date}</span></td>
+ <td style="color:${x.t==='in'?'#34d399':'#f87171'}">${x.t==='in'?'+':'−'}${x.a.toLocaleString()}</td>
+ <td><button class="danger" onclick="delItem('money',${i});renderMoney()">✕</button></td></tr>`).join('')+'</table>':''}
+const calcKeys=['7','8','9','/','4','5','6','*','1','2','3','-','0','.','C','+','='];
+$('calcBtns').innerHTML=calcKeys.map(k=>`<button class="${k==='='?'eq':''}" onclick="calcPress('${k}')">${k}</button>`).join('');
+function calcPress(k){const d=$('calcDisp');
+ if(k==='C'){d.value='0';return}
+ if(k==='='){try{d.value=Function('return('+d.value+')')()}catch(e){d.value='Error'}return}
+ d.value=(d.value==='0'?'':d.value)+k}
+function pct(){const a=+$('pcA').value,b=+$('pcB').value;const off=a*b/100;
+ $('pcOut').textContent=`${b}% = ${off.toFixed(2)}\nDiscount ke baad qeemat: ${(a-off).toFixed(2)}\nTax ke saath: ${(a+off).toFixed(2)}`}
+function profit(){const c=+$('pfCost').value,s=+$('pfSell').value;if(!c||!s)return;
+ $('pfOut').textContent=`Munafa: Rs ${(s-c).toLocaleString()}\nMargin: ${((s-c)/s*100).toFixed(1)}%\nLagat par munafa: ${((s-c)/c*100).toFixed(1)}%`}
+function emi(){const P=+$('lnAmt').value,r=(+$('lnRate').value)/1200,n=(+$('lnYears').value)*12;if(!P||!n)return;
+ const e=r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;
+ $('lnOut').textContent=`Mahina qist: Rs ${Math.round(e).toLocaleString()}\nKul adaigi: Rs ${Math.round(e*n).toLocaleString()}\nKul sood: Rs ${Math.round(e*n-P).toLocaleString()}`}
+async function currency(){const a=+$('curAmt').value,f=$('curFrom').value,t=$('curTo').value;
+ $('curOut').textContent='Live rate la raha hoon…';
+ try{const r=await fetch(`https://api.frankfurter.app/latest?amount=${a}&from=${f}&to=${t}`);const j=await r.json();
+ $('curOut').textContent=`${a} ${f} = ${j.rates[t].toLocaleString()} ${t}  (${j.date} ka rate)`}
+ catch(e){$('curOut').textContent='Rate nahi mila, internet check karo.'}}
+function taxCalc(){const a=+$('taxAmt').value,p=+$('taxPct').value;const tax=a*p/100;
+ $('taxOut').textContent=`Tax: ${tax.toFixed(2)}\nTax ke saath kul: ${(a+tax).toFixed(2)}`}
+function budget(){const a=+$('budIn').value;if(!a)return;
+ $('budOut').textContent=`Zaroorat (50%): Rs ${(a*.5).toLocaleString()}\nShauk (30%): Rs ${(a*.3).toLocaleString()}\nBachat (20%): Rs ${(a*.2).toLocaleString()}`}
+
+/* ---------- Business ---------- */
+function invoice(){const lines=$('invItems').value.trim().split('\n').filter(Boolean);let total=0;
+ const rows=lines.map(l=>{const p=l.split(',').map(x=>x.trim());const price=+p[1]||0,qty=+p[2]||1;total+=price*qty;
+ return `<tr><td>${esc(p[0])}</td><td>${price.toLocaleString()}</td><td>${qty}</td><td>${(price*qty).toLocaleString()}</td></tr>`}).join('');
+ const html=`<div style="background:#fff;color:#111;padding:22px;border-radius:12px">
+ <h2 style="margin:0">${esc($('invShop').value||'Sky Dukaan')}</h2>
+ <p>Customer: ${esc($('invCust').value||'-')} · ${new Date().toLocaleDateString()}</p>
+ <table><tr><th>Cheez</th><th>Qeemat</th><th>Tadaad</th><th>Kul</th></tr>${rows}</table>
+ <h3>Kul: Rs ${total.toLocaleString()}</h3><p>Shukriya! 🙏</p></div>`;
+ $('invOut').innerHTML=html;const w=window.open('');w.document.write('<title>Invoice</title>'+html);w.document.close();w.print()}
+function waLink(){const n=$('waNum').value.replace(/\D/g,'');const m=encodeURIComponent($('waMsg').value);
+ const url=`https://wa.me/${n}?text=${m}`;$('waOut').innerHTML=`<a href="${url}" target="_blank">${url}</a>`;window.open(url)}
+function makeQR(){const t=$('qrText').value.trim();if(!t)return;
+ $('qrOut').innerHTML=`<img alt="QR" style="background:#fff;padding:10px;border-radius:12px" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(t)}">
+ <br><a href="https://api.qrserver.com/v1/create-qr-code/?size=600x600&data=${encodeURIComponent(t)}" download>⬇️ Bara QR download</a>`}
+</script>
+<script>
+/* ---------- Text / dev / files ---------- */
+$('txtIn').addEventListener('input',()=>{const v=$('txtIn').value;
+ $('txtCount').textContent=(v.trim()?v.trim().split(/\s+/).length:0)+' words · '+v.length+' characters'});
+function txtOp(op){let v=$('txtIn').value;
+ if(op==='upper')v=v.toUpperCase();if(op==='lower')v=v.toLowerCase();
+ if(op==='title')v=v.replace(/\b\w/g,c=>c.toUpperCase());
+ if(op==='dedupe')v=[...new Set(v.split('\n'))].join('\n');
+ if(op==='sort')v=v.split('\n').sort().join('\n');
+ $('txtIn').value=v;$('txtIn').dispatchEvent(new Event('input'))}
+function copyTxt(){navigator.clipboard.writeText($('txtIn').value);alert('Copy ho gaya 📋')}
+function genPw(){const len=Math.min(64,Math.max(6,+$('pwLen').value||16));
+ const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*?';
+ const arr=new Uint32Array(len);crypto.getRandomValues(arr);
+ $('pwOut').textContent=[...arr].map(n=>chars[n%chars.length]).join('')}
+async function devOp(op){const v=$('devIn').value;let out='';
+ try{
+  if(op==='json')out=JSON.stringify(JSON.parse(v),null,2);
+  if(op==='b64e')out=btoa(unescape(encodeURIComponent(v)));
+  if(op==='b64d')out=decodeURIComponent(escape(atob(v.trim())));
+  if(op==='url')out=encodeURIComponent(v);
+  if(op==='uuid')out=crypto.randomUUID();
+  if(op==='hash'){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+   out=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+ }catch(e){out='Ghalti: '+e.message}
+ $('devOut').textContent=out}
+function downloadFile(){const blob=new Blob([$('fileIn').value],{type:'text/plain'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=$('fileName').value||'sky.txt';a.click()}
+function readFile(input){const f=input.files[0];if(!f)return;$('fileName').value=f.name;
+ f.text().then(t=>$('fileIn').value=t)}
+function randNum(){const a=+$('rndMin').value,b=+$('rndMax').value;
+ $('rndOut').textContent=Math.floor(Math.random()*(b-a+1))+a}
+function coin(){$('rndOut').textContent=Math.random()<.5?'🪙 Heads':'🪙 Tails'}
+function dice(){$('rndOut').textContent='🎲 '+(Math.floor(Math.random()*6)+1)}
+
+/* ---------- Photo / design ---------- */
+function imgConvert(){const f=$('imgFile').files[0];if(!f){$('imgOut').textContent='Pehle photo chuno';return}
+ const img=new Image();img.onload=()=>{const w=Math.min(+$('imgW').value||1080,img.width);
+ const c=document.createElement('canvas');c.width=w;c.height=img.height*w/img.width;
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);
+ a.download='sky-photo.'+$('imgFmt').value.split('/')[1];a.click();
+ $('imgOut').textContent=`Ho gaya: ${c.width}×${c.height}px, ${Math.round(b.size/1024)} KB`},$('imgFmt').value,.88)};
+ img.src=URL.createObjectURL(f)}
+const board=$('board'),bctx=board.getContext('2d');bctx.fillStyle='#fff';bctx.fillRect(0,0,640,260);
+let drawing=false;
+function boardPos(e){const r=board.getBoundingClientRect();
+ return[(e.clientX-r.left)*640/r.width,(e.clientY-r.top)*260/r.height]}
+board.addEventListener('pointerdown',e=>{drawing=true;const[x,y]=boardPos(e);bctx.beginPath();bctx.moveTo(x,y)});
+board.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=boardPos(e);
+ bctx.strokeStyle=$('penColor').value;bctx.lineWidth=3;bctx.lineCap='round';bctx.lineTo(x,y);bctx.stroke()});
+addEventListener('pointerup',()=>drawing=false);
+function clearBoard(){bctx.fillStyle='#fff';bctx.fillRect(0,0,640,260)}
+function saveBoard(){const a=document.createElement('a');a.href=board.toDataURL('image/png');a.download='sky-drawing.png';a.click()}
+function gradient(){const css=`linear-gradient(135deg, ${$('col1').value}, ${$('col2').value})`;
+ $('gradOut').style.background=css;$('gradOut').textContent='CSS: background: '+css}
+$('emojiBox').innerHTML='😀 😂 ❤️ 🔥 👍 🙏 🎉 💰 🛒 📱 💻 ⚡ 🌙 ⭐ ✅ ❌ 📸 🎥 🎵 🏆 🚀 💡 📌 🔔 💬 🛍️ 👑 💯 🤲 😍 🥳'.split(' ')
+ .map(e=>`<span style="cursor:pointer" onclick="navigator.clipboard.writeText('${e}');this.textContent='✓'">${e}</span>`).join(' ');
+
+/* ---------- Audio / camera ---------- */
+let recorder,chunks=[];
+async function recStart(){try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ recorder=new MediaRecorder(stream);chunks=[];
+ recorder.ondataavailable=e=>chunks.push(e.data);
+ recorder.onstop=()=>{const blob=new Blob(chunks,{type:'audio/webm'});
+  $('recOut').innerHTML=`<audio controls src="${URL.createObjectURL(blob)}" style="width:100%"></audio>
+  <a href="${URL.createObjectURL(blob)}" download="sky-recording.webm">⬇️ Recording download</a>`;
+  stream.getTracks().forEach(t=>t.stop())};
+ recorder.start();$('recOut').textContent='🔴 Record ho raha hai…'}
+ catch(e){$('recOut').textContent='Mic allow karo phir record karo.'}}
+function recStop(){if(recorder&&recorder.state!=='inactive')recorder.stop()}
+async function camStart(){try{$('cam').srcObject=await navigator.mediaDevices.getUserMedia({video:true})}
+ catch(e){$('camOut').textContent='Camera allow karo.'}}
+function camShot(){const v=$('cam');if(!v.videoWidth){$('camOut').textContent='Pehle camera kholo';return}
+ const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;
+ c.getContext('2d').drawImage(v,0,0);
+ $('camOut').innerHTML=`<img src="${c.toDataURL('image/png')}" style="width:100%;border-radius:12px">
+ <a href="${c.toDataURL('image/png')}" download="sky-photo.png">⬇️ Photo download</a>`}
+
+/* ---------- Health / learning ---------- */
+function bmi(){const w=+$('bmiW').value,h=(+$('bmiH').value)/100;if(!w||!h)return;
+ const b=w/(h*h);const cat=b<18.5?'Kam wazan':b<25?'Theek hai ✅':b<30?'Zyada wazan':'Bohot zyada — doctor se mashwara karo';
+ $('bmiOut').textContent='BMI: '+b.toFixed(1)+' — '+cat}
+function ageCalc(){const d=new Date($('dob').value);if(isNaN(d))return;const n=new Date();
+ let age=n.getFullYear()-d.getFullYear();
+ if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))age--;
+ $('ageOut').textContent=`Umar: ${age} saal\nZinda din: ${Math.floor((n-d)/86400000).toLocaleString()} din`}
+function unitConv(){const v=+$('uVal').value,t=$('uType').value;
+ const f={'kg-lb':x=>x*2.20462+' pound','lb-kg':x=>x/2.20462+' kg','m-ft':x=>x*3.28084+' feet',
+ 'ft-m':x=>x/3.28084+' meter','km-mi':x=>x*.621371+' mile','mi-km':x=>x/.621371+' km',
+ 'c-f':x=>(x*9/5+32)+' °F','f-c':x=>((x-32)*5/9)+' °C','l-gal':x=>x*.264172+' gallon','in-cm':x=>x*2.54+' cm'};
+ $('uOut').textContent=v+' = '+f[t](v)}
+const SENTENCES=['mera naam naimat hai aur main quetta se hoon','sky har kaam ek jagah karta hai','mehnat karne wala kabhi nahi harta','aaj ka kaam aaj hi karna chahiye'];
+let typeStartTime=0;
+function typeStart(){$('typeText').textContent=SENTENCES[Math.floor(Math.random()*SENTENCES.length)];
+ $('typeIn').value='';typeStartTime=Date.now();$('typeOut').textContent='Likhna shuru karo…'}
+$('typeIn').addEventListener('input',()=>{if($('typeIn').value.trim()===$('typeText').textContent){
+ const sec=(Date.now()-typeStartTime)/1000;const words=$('typeText').textContent.split(' ').length;
+ $('typeOut').textContent=`✅ Ho gaya! ${sec.toFixed(1)} second · Speed: ${Math.round(words/(sec/60))} words/minute`}});
+typeStart();
+let fcIdx=0,fcFlip=false;
+function addCard(){const q=$('fcQ').value.trim(),a=$('fcA').value.trim();if(!q||!a)return;
+ const arr=store.get('cards',[]);arr.push({q,a});store.set('cards',arr);$('fcQ').value=$('fcA').value='';showCard()}
+function showCard(){const arr=store.get('cards',[]);fcFlip=false;
+ $('fcOut').textContent=arr.length?arr[fcIdx%arr.length].q:'Card add karo, sawal yahan aayega'}
+function flipCard(){const arr=store.get('cards',[]);if(!arr.length)return;fcFlip=!fcFlip;
+ $('fcOut').textContent=fcFlip?arr[fcIdx%arr.length].a:arr[fcIdx%arr.length].q}
+function nextCard(){fcIdx++;showCard()}
+showCard();
+
+/* ---------- Backup ---------- */
+function exportBackup(){const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+ if(k.startsWith('sky_'))data[k]=localStorage.getItem(k)}
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sky-backup.json';a.click()}
+function importBackup(input){const f=input.files[0];if(!f)return;
+ f.text().then(t=>{const data=JSON.parse(t);
+ Object.entries(data).forEach(([k,v])=>{if(k.startsWith('sky_'))localStorage.setItem(k,v)});
+ alert('Backup wapas aa gaya ✅');location.reload()}).catch(()=>alert('Backup file theek nahi hai'))}
+
+renderLists();genPw();
+</script>
+</body></html>

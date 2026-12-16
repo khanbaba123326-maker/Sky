@@ -1,40 +1,19 @@
-# ☁️ Sky
+# Sky — Har Kaam, Ek Jagah
 
-**Sky** is a free, big all-in-one fast system for your PC. Everything runs in the browser — no installation, no account, no cost.
+Free all-in-one PC system. Live: https://khanbaba123326-maker.github.io/Sky/
 
-## 🚀 How to run Sky on your PC
+## Kya kya hai
+- 🎤 Voice + Roman Urdu command center ("youtube kholo", "daraz par jacket search karo", "note banao …")
+- 🚀 42 sites ek click mein (WhatsApp, YouTube, Gmail, ChatGPT, Gemini, Daraz, Amazon…)
+- ✅ Tasks, notes, reminders, habits, kanban, calendar
+- ⏱️ Focus timer, stopwatch, world clock
+- 💰 Aamdani/kharcha, calculator, percentage, munafa, EMI, live currency, tax, budget
+- 🧾 Invoice/bill print, customer list, stock, order tracker, WhatsApp link, QR code
+- ✍️ Text tools, bol kar sunao, dictation, password generator, developer tools, file editor
+- 🎨 Photo convert/compress, drawing board, gradient, emoji
+- 🎙️ Voice recording, camera photo, music/news
+- ❤️ BMI, umar, unit converter, typing test, flashcards
+- 🌦️ Mausam, PC info, internet speed test
+- 💾 Backup export/import — data sirf tumhare PC par (localStorage)
 
-1. Open `index.html` from this repository (download it, then double-click it), **or** use the GitHub Pages link if enabled in Settings → Pages.
-2. Bookmark it in your browser for one-click access.
-3. It also works offline after download.
-
-## ⭐ What is inside Sky
-
-- 🏠 **Dashboard** — clock, date, greeting, quick search and your totals
-- ⚡ **PC Tez / Speed** — PC information, a 12-step speed-up checklist, Windows shortcuts and commands
-- ✅ **Tasks** — add tasks with priority and date
-- 📝 **Notes** — save notes on your PC
-- 🧮 **Calculator** — full calculator plus percentage tool
-- ⏱️ **Timer** — Pomodoro countdown and stopwatch
-- 🔐 **Passwords** — strong password generator (generated locally)
-- 🔄 **Converter** — distance, weight, temperature, data and more
-- ✍️ **Text Tools** — word count, case change, reverse, download as .txt
-- 💰 **Money Tracker** — income, expenses and balance
-- ❤️ **Health & Dates** — BMI and age calculator
-- 📅 **Calendar** — current month with today highlighted
-- 🎨 **Drawing Board** — draw and download your picture
-- ⚙️ **Settings & Backup** — dark/light theme, export and import your data
-
-## 🔒 Privacy
-
-All Sky data (tasks, notes, money, checklist) is saved only in your own browser on your own PC using `localStorage`. Nothing is sent to any server. Use **Export backup** in Sky to save a JSON copy.
-
-## 📁 Files
-
-- `index.html` — the complete Sky system in one file
-- `README.md` — this guide
-- `LICENSE` — MIT licence
-
-## 📜 Licence
-
-Free for everyone under the MIT licence. Use it, share it, improve it.
+Ek hi `index.html` file hai. Koi install nahi, koi paisa nahi.
