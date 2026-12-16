@@ -212,13 +212,34 @@ body.light .sheet{background:#fff}
 textarea.inf-ta{width:100%;min-height:92px;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:12px;padding:11px 13px;font:inherit;font-size:14px;resize:vertical}
 .inf-out{background:#0a0e22;color:#c9f7ff;border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;margin-top:10px;max-height:260px;overflow:auto}
 body.light .inf-out{background:#101736}
+
+/* ---------- v20 SAAF DESIGN: chat pehli screen par, box khatam ---------- */
+.wrap{padding:10px 14px 230px}
+header{position:static;background:rgba(11,15,30,.82);backdrop-filter:blur(14px);padding:10px 2px;border-radius:0 0 16px 16px}
+body.light header{background:rgba(238,241,251,.88)}
+.hero{display:block;min-height:0;height:152px;padding:0;border-radius:24px}
+.hero img.jay{object-position:50% 22%}
+.hero .htext{padding:14px 18px}
+.hero h1{font-size:21px}
+.hero p{font-size:13px;max-width:34ch}
+.hero .live{margin-top:8px;padding:5px 11px;font-size:12px}
+@media(min-width:700px){.hero{height:210px}.hero img.jay{left:0;width:100%}.hero .shade{background:linear-gradient(180deg,transparent 25%,rgba(5,8,25,.88))}.hero .htext{top:auto;transform:none;max-width:100%}}
+.chips{flex-wrap:wrap;overflow:visible}
+#chat{min-height:0}
+nav{width:min(560px,calc(100% - 16px));justify-content:space-between;overflow:visible}
+nav button{flex:1;justify-content:center;padding:10px 4px;font-size:12.5px;white-space:nowrap}
+.composer{bottom:calc(76px + env(safe-area-inset-bottom))}
+.bigmode{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bigmode button{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:18px;padding:16px;cursor:pointer;font:inherit}
+.bigmode b{display:block;font-size:16px;margin-bottom:4px}
+.bigmode span{color:var(--mut);font-size:12.5px;line-height:1.45;display:block}
 </style>
 </head>
 <body>
 <div class="glow"></div>
 <div class="wrap">
 <header>
-  <div class="logo">Sky</div><span class="ver">v19 · INFINITY</span>
+  <div class="logo">Sky</div><span class="ver">v20 · SAAF</span>
   <div class="sp"></div>
   <button class="icobtn" id="themeBtn" title="Rang badlo">◐</button>
   <button class="icobtn" id="voiceBtn" title="Aawaz on/off">🔊</button>
@@ -230,7 +251,7 @@ body.light .inf-out{background:#101736}
     <div class="shade"></div>
     <div class="htext">
       <h1>Assalam-o-Alaikum, main Jay hoon</h1>
-      <p>Bolo ya likho — main khud kaam karungi. Sawal, likhai, tasveer, site, search, note, task, timer, hisaab, mausam, dollar rate — sab yahin, muft.</p>
+      <p>Bolo ya likho — main khud kaam karungi. Sab muft.</p>
       <span class="live"><span class="dot"></span><span id="statusTxt">Tayyar hoon — tap karo aur bolo</span></span>
       <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i></div>
     </div>
@@ -264,6 +285,10 @@ body.light .inf-out{background:#101736}
 <section class="screen" id="scr-tools">
   <h2 class="sec">Tools</h2><p class="sub">Har tool asal kaam karta hai, tap karo.</p>
   <div class="row"><input id="toolSearch" placeholder="Tool dhoondo… misal: bill, qr, timer" style="flex:1" aria-label="Tool dhoondo"></div>
+  <div class="bigmode">
+    <button onclick="show('godmode')"><b>◆ Godmode</b><span>6 mode, 8 agent, blueprint, budget, roadmap</span></button>
+    <button onclick="show('infinity')"><b>∞ Infinity</b><span>Mission runner, 20 agent, memory, code</span></button>
+  </div>
   <div class="grid" id="toolGrid"></div>
   <h2 class="sec">Sites — ek tap mein</h2><p class="sub">Roz wali sites seedha khulti hain.</p>
   <div class="grid" id="siteGrid"></div>
@@ -402,8 +427,6 @@ body.light .inf-out{background:#101736}
   <button data-s="kaam">✓ Kaam</button>
   <button data-s="paisa">Rs Paisa</button>
   <button data-s="tools">▦ Tools</button>
-  <button data-s="godmode">◆ Godmode</button>
-  <button data-s="infinity">∞ Infinity</button>
   <button data-s="setting">⚙ Setting</button>
 </nav>
 
@@ -641,9 +664,8 @@ $("photoIn").onchange=e=>{const f=e.target.files[0];if(!f)return;
    toast("Photo lag gayi — ab sawal likho ya bhejo dabao");$("inp").focus()};
   img.onerror=()=>{pendingPhoto=r.result;toast("Photo lag gayi")};
   img.src=r.result};r.readAsDataURL(f)};
-const CHIPS=["Aaj ka plan banao","Paisa kamana hai, kya karun?","Tasveer banao Quetta ke pahad shaam ko",
- "YouTube kholo","Daraz par jacket search karo","Mausam kaisa hai?","Dollar rate kya hai?",
- "Note banao rate check karna","25 minute timer lagao","500 + 250 kitna hua","GODMODE kholo","INFINITY kholo"];
+const CHIPS=["Aaj ka plan banao","Paisa kamana hai, kya karun?","YouTube kholo",
+ "Daraz par jacket search karo","Mausam kaisa hai?","500 + 250 kitna hua"];
 $("chips").innerHTML=CHIPS.map(c=>`<button class="chip">${esc(c)}</button>`).join("");
 document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>send(b.textContent));
 /* ---------- data render ---------- */
