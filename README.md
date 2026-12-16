@@ -62,3 +62,11 @@ Full research ke baad: Chat/Work/Codex/Study modes, Apps connect
 (Gmail/Drive/GitHub/WhatsApp…), asal video maker (bolo: video banao: …),
 Excel/Word/PDF deliverables, roz wale Tasks, Projects, camera/screen.
 Bolo: **research checklist** — har feature ka sach haal chat mein milega.
+
+## v26 — FULL MIX (ChatGPT A to Z)
+Bolo **ChatGPT A to Z batao** — har feature, kya kar sakta hai, kya nahi, Sky mein kya hai.
+**Image generate kar do: …** har jumla samajh kar asal tasveer chat mein (download,
+dobara, Library; line busy ho to AI Horde muft backup + khud retry).
+/ commands, @ apps, Temporary chat, pin/archive/rename, Helpers, asal Library
+gallery, follow-up chips, YouTube embed, shopping compare, PDF/Word/Excel/audio/
+video attach, reasoning levels, accent/persona, data export.

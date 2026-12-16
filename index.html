@@ -2087,4 +2087,496 @@ window.__skyV25={version:V25,apps:appsMsg,video:makeVideo,checklist:checklistMsg
 })();
 
 </script>
+<script>
+/* v26-layer */
+/* ================= Sky v26 FULL MIX layer =================
+   ChatGPT A-to-Z research ke baad har chhoti cheez ek hi chat mein:
+   image generate (har jumla samajh kar), / commands, @ apps, Temporary chat,
+   pin/archive/rename, Helpers (GPTs), asal Library gallery, follow-up chips,
+   YouTube embed, shopping compare, PDF/Word/Excel parhna, audio/video attach,
+   reasoning levels, accent/persona, data export. Purana data mehfooz. */
+(function(){
+"use strict";
+var V26="v26 · FULL MIX";
+function $(id){return document.getElementById(id)}
+var css=document.createElement("style");css.textContent=[
+".v26grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}",
+".v26card{border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--panel);color:var(--text);font:inherit;text-align:left;cursor:pointer}",
+".v26card:hover{background:var(--hover)}.v26card b{display:block;margin-bottom:3px}.v26card small{color:var(--muted);line-height:1.45;display:block}",
+".v26imgwrap{position:relative;max-width:520px}.v26imgwrap img.gen{width:100%;border-radius:14px;display:block;background:var(--hover);min-height:220px;object-fit:cover}",
+".v26load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;background:var(--hover);border-radius:14px;text-align:center;padding:16px}",
+".v26btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}",
+".v26chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 4px 8px;max-width:768px;margin:0 auto;width:100%}",
+".v26chips button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}",
+".v26chips button:hover{background:var(--hover)}",
+"#v26menu{position:absolute;bottom:118px;left:max(20px,calc(50% - 384px));background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px;min-width:280px;max-width:min(92vw,380px);box-shadow:0 18px 50px rgba(0,0,0,.45);z-index:70;display:none;max-height:52dvh;overflow:auto}",
+"#v26menu.on{display:block}",
+".chatRow .mini{flex:0 0 auto;padding:4px 5px;border-radius:7px;color:var(--faint);font-size:12px}",
+".chatRow .mini:hover{background:var(--hover);color:var(--text)}",
+".v26yt{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:14px;margin:8px 0;background:#000}",
+".v26lib img{width:100%;height:110px;object-fit:cover;border-radius:10px;display:block;margin-bottom:7px}",
+"#tempBtn.on{background:#b45309;color:#fff}",
+".azSec{margin:14px 0}.azSec h3{font-size:16px;margin:0 0 6px}.azSec li{margin:3px 0;line-height:1.5}"
+].join("\n");document.head.appendChild(css);
+
+function dl(name,content,type){var b=content instanceof Blob?content:new Blob([content],{type:type||"text/plain"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},5000)}
+function libAdd(item){var l=store.get("skyLibrary",[]);l.unshift(item);store.set("skyLibrary",l.slice(0,80))}
+function followUps(list){var box=$("v26follow");if(!box)return;
+ box.innerHTML=(list||[]).map(function(s){return '<button data-fu="'+esc(s)+'">'+esc(s)+"</button>"}).join("");
+ box.querySelectorAll("[data-fu]").forEach(function(b){b.onclick=function(){box.innerHTML="";send(b.dataset.fu)}})}
+
+/* ---------- ChatGPT A to Z (asal sach) ---------- */
+var AZ=[
+["1. Chat / dimagh","Sawal, likhai, tarjuma, khulasa, kahani, darkhwast, email, script, code, hisaab, plan — streaming jawab, purani baat yaad, message edit, jawab dobara, copy, sunao, like/dislike.","✅ Sky mein hai"],
+["2. Models + reasoning","Instant / Medium / High / Extra High soch ki satah; mushkil kaam par zyada sochta hai.","✅ Sky: Tez/Bara/Reasoning/Research/Code/Business/Dost/Work/Codex/Study + bolo 'reasoning high karo'"],
+["3. Web search","Taaza maloomat sources/citations ke saath.","✅ Sky research sources ke saath; site search bhi"],
+["4. Deep Research","Plan pehle, phir kai minute tehqeeq, cited report.","✅ Sky: 'research karo: …' Wikipedia+DuckDuckGo+report"],
+["5. Work / Agent","Apna browser/computer chala kar site kholna, click, form, document/sheet/deck/site tayyar karna; khatarnak kaam par ijazat maangta hai.","🟡 Sky Work mode + mission + file tayyar; poore PC click laptop par Jay PC Tez"],
+["6. Codex / coding","Software banana, ghalti theek karna, test, repo kaam.","✅ Sky Codex + JS code chalana; bara repo kaam laptop/GitHub se"],
+["7. Tasveer (image)","Text se tasveer banana, photo edit karna, Library mein save.","✅ Sky v26: 'image generate kar do: …' asal tasveer chat mein + download + dobara + Library"],
+["8. Video","ChatGPT mein Sora band ho chuka (Dec 2026 research); uploaded video samajhna paid plans par.","✅ Sky video banata hai (animated, download); video attach par player+frame"],
+["9. Voice","Bol kar baat, dictation, jawab sunana, mobile par live video/screen share.","✅ Sky voice mode+mic+sunao; camera/screen frame bhi"],
+["10. Canvas","Side panel mein document/code edit, hissa badlo, preview, download.","✅ Sky Canvas hai"],
+["11. Files","PDF, Word, Excel, CSV, PowerPoint, text, photo, audio, video parh kar jawab, chart/table.","✅ Sky v26 PDF/Word/Excel/text/photo/audio/video attach"],
+["12. Data analysis","Sheet ka hisaab, chart, code chala kar natija.","✅ Sky chart+Excel+code run"],
+["13. Apps / Plugins connect","Gmail, Drive, Calendar, Outlook, Slack, Notion, GitHub, Canva, Figma, Spotify waghera OAuth se connect; @App likh kar kaam; permissions (hamesha poochho/sirf parho/sab).","🟡 Sky apps panel+@mention+chat se search/message/email tayyar; private data ke liye us app mein apna login lazmi (password Sky kabhi nahi maangta)"],
+["14. GPTs / Helpers","Custom GPTs retire; ab Plugins/Skills (apps+maharat bundle).","✅ Sky Helpers: Store Manager, Teacher, Designer, Video, Code, Business, Writer, Researcher"],
+["15. Projects","Chats+files+hidayat ek workspace, project memory.","✅ Sky projects"],
+["16. Memory + personalization","Yaad rakhi baatein dekho/mitao, custom instructions, style/tone, naam.","✅ Sky memory manager+custom instructions+persona"],
+["17. Temporary chat","History/memory mein save nahi hoti.","✅ Sky v26 upar Temporary button"],
+["18. Tasks / schedules","Ek dafa ya roz wala kaam, notification.","✅ Sky roz wale tasks+reminder (Sky khula ho to)"],
+["19. Study mode","Ustaad ki tarah step-by-step, quiz/flashcard.","✅ Sky Study+quiz+flashcard"],
+["20. Shopping","Product compare, rate, guide; kuch jagah order.","🟡 Sky compare: Daraz/Amazon/eBay/Google par asal search, jhoota rate nahi; khareed tum khud confirm karte ho"],
+["21. Library","Banayi tasveer/file/document ki gallery.","✅ Sky v26 asal Library gallery"],
+["22. Sidebar/chats","New chat, search, pin, archive, rename, delete, share, groups.","✅ Sky v26 sab"],
+["23. Composer","+, @ apps, / commands, tools pill, mic, voice, send/stop, drag-drop, paste, Shift+Enter.","✅ Sky v26 sab"],
+["24. Settings","Theme/accent/language, voice, notifications, plugins, data export/delete, security, plan/usage.","✅ Sky theme/font/density/accent/voice/export; plan muft"],
+["25. Health/Wallet/Orders","Kuch region/plan par health, wallet, orders.","🟡 Sky paisa ledger (aamdani/kharcha/balance); bank/health account connect nahi — paisa tumhare haath mein"]];
+var AZ_CANNOT=[
+"ChatGPT bhi ghalti karta hai — taaza rate, qanoon, dawa, paisa hamesha check karna parta hai.",
+"Baghair connect kiye tumhara private Gmail/Drive/bank nahi parh sakta; connect par bhi permission tum dete ho.",
+"Tumhare PC/mobile ke har program ko baghair ijazat/setup ke khud click nahi kar sakta (Skydive sirf Mac paid, research Dec 2026).",
+"Asal duniya mein khud paisa nahi bhejta, order/salary ki guarantee nahi deta; khareed par confirm tum karte ho.",
+"Photoreal film jaisi video har kisi ke liye muft nahi; Sora ChatGPT se band ho chuka hai.",
+"Password/CNIC/bank ki baat chat mein likhna mehfooz nahi — ChatGPT ho ya Sky.",
+"Muft plan par limits hain; bara model, zyada research/agent kaam paid plans par hai."];
+function azText(){return "# ChatGPT A to Z — Sky v26\n\n"+AZ.map(function(r){return "## "+r[0]+"\nChatGPT: "+r[1]+"\nSky: "+r[2]}).join("\n\n")+
+ "\n\n## ChatGPT kya NAHI kar sakta\n"+AZ_CANNOT.map(function(x){return "- "+x}).join("\n")}
+function azMsg(){
+ addMsg("jay","ChatGPT A to Z — kya hai, kya kar sakta hai, kya nahi, aur Sky mein kya hai.",{html:
+ "<p><strong>🧠 ChatGPT A to Z</strong> — poora sach, chhoti se chhoti cheez. Har hisse ke neeche Sky ka haal bhi hai.</p>"+
+ AZ.map(function(r){return "<div class='azSec'><h3>"+esc(r[0])+"</h3><ul><li><b>ChatGPT:</b> "+esc(r[1])+"</li><li><b>Sky:</b> "+esc(r[2])+"</li></ul></div>"}).join("")+
+ "<div class='azSec'><h3>❌ ChatGPT kya NAHI kar sakta</h3><ul>"+
+ AZ_CANNOT.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div>"+
+ "<p>Ab test karo — bolo: <b>image generate kar do: Quetta ki pahariyon par suraj</b></p>"+
+ "<div class='v26btns'><button class='openBtn' data-azdl='1'>⬇ A to Z file download karo</button></div>"});
+ speak("ChatGPT A to Z de diya hai.");
+ followUps(["Image generate kar do: Quetta ki pahariyon par suraj doob raha hai","Apps kholo","Helpers kholo","Library kholo"])}
+
+/* ---------- IMAGE: har jumla samajh kar asal tasveer ---------- */
+function imgPromptClean(p){return String(p||"").replace(/^(please|plz|zara|bhai|jay)[,\s]+/i,"")
+ .replace(/\b(kar do|kardo|bana do|banado|banao|generate karo|generate kar do|create karo|please)\b/gi," ")
+ .replace(/^[:\-\s]+|[:\-\s]+$/g,"").replace(/\s+/g," ").trim()}
+function parseImage(raw){
+ var t=SkyCore.roman(raw),m=null,p="";
+ var pats=[
+  /(?:image|tasveer|photo|poster|logo|wallpaper|drawing|picture|pic)\s+(?:generate|banao|bana do|banado|create|make|design)\s*(?:kar do|karo|do)?\s*[:\-]?\s*(.*)$/i,
+  /(?:generate|create|make|draw|design)\s+(?:an?\s+|the\s+)?(?:image|picture|photo|poster|logo|wallpaper|drawing)\s*(?:of|for|:|-)?\s*(.*)$/i,
+  /(?:tasveer|image|photo|poster|logo)\s+(?:banao|bana do|banado|generate karo|generate kar do)\s*[:\-]?\s*(.*)$/i,
+  /^(.+?)\s+(?:ki|ka|ke liye)\s+(?:tasveer|image|photo|poster|logo|wallpaper)\s+(?:banao|bana do|generate kar do|generate karo)$/i,
+  /(?:image|tasveer)\s+generate\s*(?:kar do|karo)?\s*[:\-]?\s*(.*)$/i];
+ for(var i=0;i<pats.length;i++){m=String(raw).match(pats[i]);if(m){p=imgPromptClean(m[1]||"");break}}
+ if(m&&(!p||p.length<3)){var pre=String(raw).match(/^(.+?)\s+(?:ki|ka|ke liye)\s+(?:tasveer|image|photo|poster|logo|wallpaper)\b/i);
+  if(pre)p=imgPromptClean(pre[1])}
+ if(!m&&/^(image|tasveer|photo)\s+(generate|banao)/.test(t))p="";
+ if(!m)return null;
+ var kind=/logo/.test(t)?"logo":/poster/.test(t)?"poster":/wallpaper/.test(t)?"wallpaper":"image";
+ if(!p||p.length<3)p="Quetta mountains at golden sunset, beautiful valley, dramatic sky, ultra detailed";
+ var w=1024,h=1024;
+ if(/vertical|story|reel|shorts|mobile wallpaper|9:16/.test(t)){w=768;h=1344}
+ else if(/wide|banner|landscape|16:9|youtube thumbnail|thumbnail/.test(t)){w=1344;h=768}
+ var style=kind==="logo"?" , clean modern logo design, centered, plain background, vector style, no mockup":
+  kind==="poster"?" , professional poster design, bold composition, high contrast, print ready":
+  " , highly detailed, beautiful lighting, sharp focus, professional quality";
+ return {prompt:p,full:p+style,w:w,h:h,kind:kind}}
+function imgUrl(prompt,w,h,seed){return "https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+
+ "?width="+w+"&height="+h+"&seed="+seed}
+function makeImage(spec){
+ var seed=Math.floor(Math.random()*999999);
+ var url=imgUrl(spec.full,spec.w,spec.h,seed);
+ libAdd({type:"image",prompt:spec.prompt,url:url,when:Date.now()});
+ store.set("lastImage",spec);
+ addMsg("jay","Tasveer ban rahi hai: "+spec.prompt,{html:
+  "<p>🖼 <strong>Tasveer ban rahi hai</strong> — "+esc(spec.prompt)+"<br><small>10-30 second lag sakte hain, yahin aa jayegi.</small></p>"+
+  "<div class='v26imgwrap'><div class='v26load'>🎨 Tasveer ban rahi hai…</div>"+
+  "<img class='gen v26gen' src='"+esc(url)+"' alt='"+esc(spec.prompt)+"' data-prompt='"+esc(spec.full)+"' data-w='"+spec.w+"' data-h='"+spec.h+"' data-seed='"+seed+"'></div>"+
+  "<div class='v26btns'><button class='openBtn' data-imgdl='"+esc(url)+"'>⬇ Download</button>"+
+  "<button class='openBtn' data-imgopen='"+esc(url)+"'>Poori tasveer kholo</button>"+
+  "<button class='openBtn' data-imgagain='1'>🔀 Dobara / dusri banao</button></div>"});
+ speak("Tasveer ban rahi hai, yahin aa jayegi.");
+ followUps(["Isi tasveer ko raat wala banao","Isi tasveer ko cartoon style banao","Image generate kar do: laal sports car","Library kholo"])}
+/* tasveer load/error + button wiring (purani chat par bhi) */
+function wireImages(root){(root||document).querySelectorAll("img.v26gen:not([data-wired])").forEach(function(img){
+ img.dataset.wired="1";
+ function done(){var l=img.parentElement&&img.parentElement.querySelector(".v26load");if(l)l.remove()}
+ img.addEventListener("load",done);
+ img.addEventListener("error",function(){var tries=+(img.dataset.tries||0);
+  var l=img.parentElement&&img.parentElement.querySelector(".v26load");
+  if(tries===0){img.dataset.tries=1;var wait=50;
+   var iv=setInterval(function(){wait--;if(l)l.textContent="Line khaali honay ka wait: "+wait+" second — tasveer khud ban jayegi, page band na karo.";
+    if(wait<=0){clearInterval(iv);
+     img.src=imgUrl(img.dataset.prompt,+img.dataset.w,+img.dataset.h,Math.floor(Math.random()*999999))}},1000)}
+  else if(tries===1){img.dataset.tries=2;
+   if(l)l.textContent="Ab dusre muft raaste (AI Horde) par laga diya hai — line lambi ho sakti hai, tasveer aate hi yahin dikhegi.";
+   hordeImage(img)}
+  else if(l)l.textContent="Tasveer abhi nahi bani — thodi dair baad 'Dobara' dabao."});
+ if(img.complete&&img.naturalWidth)done()})}
+
+/* AI Horde: muft, bina account (anonymous) — pollinations busy ho to ye raasta */
+async function hordeImage(img){
+ try{
+  var r=await fetch("https://aihorde.net/api/v2/generate/async",{method:"POST",
+   headers:{"apikey":"0000000000","Client-Agent":"Sky:26:naimat","Content-Type":"application/json"},
+   body:JSON.stringify({prompt:img.dataset.prompt,params:{width:576,height:576,steps:20,n:1},
+    nsfw:false,censor_nsfw:true})});
+  var j=await r.json();if(!j.id)throw new Error("horde");
+  for(var i=0;i<36;i++){await new Promise(function(res){setTimeout(res,10000)});
+   var c=await (await fetch("https://aihorde.net/api/v2/generate/check/"+j.id)).json();
+   var l=img.parentElement&&img.parentElement.querySelector(".v26load");
+   if(l&&c.wait_time)l.textContent="Tasveer line mein hai — takreeban "+c.wait_time+" second baaki…";
+   if(c.done){var st=await (await fetch("https://aihorde.net/api/v2/generate/status/"+j.id)).json();
+    var g=st.generations&&st.generations[0];
+    if(g&&g.img){img.src=g.img;return}
+    throw new Error("horde khaali")}}
+  throw new Error("horde dair");
+ }catch(e){img.dispatchEvent(new Event("error"))}}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-azdl],[data-imgdl],[data-imgopen],[data-imgagain],[data-libimg]");
+ if(!b)return;
+ if(b.dataset.azdl)dl("chatgpt-a-to-z.md",azText(),"text/markdown");
+ if(b.dataset.imgopen)window.open(b.dataset.imgopen,"_blank");
+ if(b.dataset.libimg)window.open(b.dataset.libimg,"_blank");
+ if(b.dataset.imgagain){var last=store.get("lastImage",null);
+  if(last)makeImage(last);else makeImage(parseImage("image generate kar do: Quetta mountains sunset"))}
+ if(b.dataset.imgdl){var url=b.dataset.imgdl;b.textContent="Download ho raha hai…";
+  fetch(url).then(function(r){return r.blob()}).then(function(bl){dl("sky-tasveer.jpg",bl);
+   b.textContent="⬇ Download";toast("Tasveer download ho gayi")})
+  .catch(function(){window.open(url,"_blank");b.textContent="⬇ Download"})}});
+new MutationObserver(function(){wireImages(document)}).observe(document.body,{childList:true,subtree:true});
+
+/* ---------- Helpers (GPTs jaisay) ---------- */
+var HELPERS=[
+["🛒 Store Manager","Shopify/Amazon/eBay, product, rate, customer jawab","business","Mere store ke liye product description likho: "],
+["🎓 Teacher","Asaan lafzon mein sikhao, quiz bhi","study","Mujhe asaan lafzon mein sikhao: "],
+["🎨 Designer","Tasveer, poster, logo, rang","tez","Image generate kar do: "],
+["🎬 Video Maker","Script, hook, caption, video","tez","Video banao: "],
+["💻 Codex","Website, app, code, ghalti fix","codex","Code likho: "],
+["💰 Business Dost","Paisa, munafa, plan, invoice","business","Business plan banao: "],
+["✍️ Writer","Darkhwast, email, kahani, script","tez","Likh do: "],
+["🔎 Researcher","Tehqeeq, report, sources","research","Research karo: "]];
+function helpersMsg(){
+ addMsg("jay","Helpers — kaam ke mahir, ek tap mein tayyar.",{html:
+ "<p><strong>🤖 Helpers</strong> — jis kaam ka mahir chahiye, tap karo, phir apni baat likho.</p><div class='v26grid'>"+
+ HELPERS.map(function(h,i){return "<button class='v26card' data-helper='"+i+"'><b>"+esc(h[0])+"</b><small>"+esc(h[1])+"</small></button>"}).join("")+
+ "</div>"});
+ document.querySelectorAll("[data-helper]").forEach(function(b){b.onclick=function(){
+  var h=HELPERS[+b.dataset.helper];mode=h[2];store.set("godMode",mode);syncModel();
+  var inp=$("input");inp.value=h[3];syncInput();inp.focus();toast(h[0]+" tayyar hai")}})}
+
+/* ---------- Library asal gallery ---------- */
+function libraryMsg(){
+ var lib=store.get("skyLibrary",[]),projects=store.get("projects",[]);
+ var imgs=lib.filter(function(x){return x.type==="image"});
+ addMsg("jay","Library — banayi hui cheezein yahan save hain.",{html:
+ "<p><strong>📚 Library</strong> — tasveerein "+imgs.length+" · websites "+projects.length+
+ " · note "+notes.length+" · task "+tasks.length+" · balance "+esc(SkyCore.fmtRs(balance()))+"</p>"+
+ (imgs.length?"<div class='v26grid'>"+imgs.slice(0,24).map(function(x){
+   return "<button class='v26card v26lib' data-libimg='"+esc(x.url)+"'><img src='"+esc(x.url)+"' loading='lazy'><b>Tasveer</b><small>"+esc(x.prompt||"")+"</small></button>"}).join("")+"</div>"
+  :"<p>Abhi koi tasveer nahi. Bolo: <b>image generate kar do: Quetta ki pahariyan</b></p>")+
+ "<div class='v26btns'><button class='openBtn' data-libcmd='note'>Note batao</button>"+
+ "<button class='openBtn' data-libcmd='task'>Task list</button>"+
+ "<button class='openBtn' data-libcmd='balance'>Balance</button></div>"});
+ document.querySelectorAll("[data-libcmd]").forEach(function(b){b.onclick=function(){
+  send(b.dataset.libcmd==="note"?"Note batao":b.dataset.libcmd==="task"?"Task list":"Balance batao")}})}
+
+/* ---------- Temporary chat ---------- */
+var tempOn=false,origSaveChats=saveChats;
+saveChats=function(){if(tempOn)return;origSaveChats()};
+function setTemp(on){tempOn=on;var b=$("tempBtn");if(b)b.classList.toggle("on",on);
+ toast(on?"Temporary chat ON — ye chat save nahi hogi":"Temporary chat OFF — chat save hogi");
+ if(on){activeId="";renderThread();renderChatList()}}
+
+/* ---------- pin / archive / rename chat list ---------- */
+function pinnedIds(){return store.get("pinnedChats",[])}
+function archivedIds(){return store.get("archivedChats",[])}
+var origRenderChatList=renderChatList;
+renderChatList=function(filter){
+ filter=filter||"";var el=$("chatList");if(!el)return;el.innerHTML="";
+ var pin=pinnedIds(),arc=archivedIds();
+ var list=chats.filter(function(c){return arc.indexOf(c.id)<0&&
+  c.title.toLowerCase().indexOf(filter.toLowerCase())>-1})
+  .sort(function(a,b){var pa=pin.indexOf(a.id)>-1?1:0,pb=pin.indexOf(b.id)>-1?1:0;
+   return pb-pa||b.at-a.at});
+ if(!list.length){el.innerHTML='<div style="padding:8px 10px;color:var(--faint);font-size:13.5px">Koi chat nahi</div>';return}
+ list.forEach(function(c){var r=document.createElement("div");
+  r.className="chatRow"+(c.id===activeId?" on":"");
+  r.innerHTML='<button class="t">'+(pin.indexOf(c.id)>-1?"📌 ":"")+esc(c.title)+'</button>'+
+   '<button class="mini" data-a="pin" title="Pin karo / hatao">📌</button>'+
+   '<button class="mini" data-a="ren" title="Naam badlo">✏️</button>'+
+   '<button class="mini" data-a="arc" title="Archive karo">🗄</button>'+
+   '<button class="del" title="Mitao">'+ICON.trash+'</button>';
+  r.querySelector(".t").onclick=function(){activeId=c.id;saveChats();renderChatList(filter);renderThread();closeSideMobile()};
+  r.querySelector("[data-a=pin]").onclick=function(){var p=pinnedIds();
+   p=p.indexOf(c.id)>-1?p.filter(function(x){return x!==c.id}):p.concat(c.id);
+   store.set("pinnedChats",p);renderChatList(filter);toast("Pin badal gaya")};
+  r.querySelector("[data-a=ren]").onclick=function(){var n=prompt("Chat ka naya naam:",c.title);
+   if(n&&n.trim()){c.title=n.trim().slice(0,60);saveChats();renderChatList(filter)}};
+  r.querySelector("[data-a=arc]").onclick=function(){store.set("archivedChats",archivedIds().concat(c.id));
+   if(activeId===c.id)activeId="";saveChats();renderChatList(filter);renderThread();toast("Chat archive ho gayi")};
+  r.querySelector(".del").onclick=function(){chats=chats.filter(function(x){return x.id!==c.id});
+   if(activeId===c.id)activeId=chats.length?chats[0].id:"";saveChats();renderChatList(filter);renderThread()};
+  el.appendChild(r)})};
+
+/* ---------- sidebar + topbar naye button ---------- */
+(function(){
+ var nav=document.createElement("div");
+ nav.innerHTML='<button class="navItem" id="v26helpers">🤖<span>Helpers</span></button>'+
+  '<button class="navItem" id="v26apps">🔌<span>Apps connect</span></button>'+
+  '<button class="navItem" id="v26az">🧠<span>ChatGPT A to Z</span></button>'+
+  '<button class="navItem" id="v26archive">🗄<span>Archive chats</span></button>';
+ $("libraryBtn").after(nav);
+ $("v26helpers").onclick=function(){closeSideMobile();helpersMsg()};
+ $("v26apps").onclick=function(){closeSideMobile();send("Apps kholo")};
+ $("v26az").onclick=function(){closeSideMobile();azMsg()};
+ $("v26archive").onclick=function(){closeSideMobile();archiveMsg()};
+ $("libraryBtn").onclick=function(){closeSideMobile();libraryMsg()};
+ var tb=document.createElement("button");tb.className="pillBtn";tb.id="tempBtn";
+ tb.textContent="Temporary";tb.title="Ye chat save nahi hogi";
+ $("shareBtn").before(tb);tb.onclick=function(){setTemp(!tempOn)};
+ var fu=document.createElement("div");fu.className="v26chips";fu.id="v26follow";
+ $("composerWrap").before(fu);
+})();
+
+function archiveMsg(){var arc=archivedIds();
+ var list=chats.filter(function(c){return arc.indexOf(c.id)>-1});
+ if(!list.length){say("Archive mein koi chat nahi. Chat ke saath 🗄 dabao to archive hogi.");return}
+ addMsg("jay","Archive chats: "+list.map(function(c){return c.title}).join(", "),{html:
+ "<p><strong>🗄 Archive chats</strong> — wapas laane ke liye tap karo:</p><div class='v26grid'>"+
+ list.map(function(c){return "<button class='v26card' data-unarc='"+esc(c.id)+"'><b>"+esc(c.title)+"</b><small>Wapas lao</small></button>"}).join("")+"</div>"});
+ document.querySelectorAll("[data-unarc]").forEach(function(b){b.onclick=function(){
+  store.set("archivedChats",archivedIds().filter(function(x){return x!==b.dataset.unarc}));
+  activeId=b.dataset.unarc;saveChats();renderChatList();renderThread();toast("Chat wapas aa gayi")}})}
+
+/* ---------- / commands + @ apps menu ---------- */
+var SLASH=[["/image","Tasveer banao","Image generate kar do: "],["/video","Video banao","Video banao: "],
+["/research","Deep research","Research karo: "],["/website","Website banao","Website banao: "],
+["/apps","Apps connect","Apps kholo"],["/helpers","Helpers","Helpers kholo"],
+["/library","Library","Library kholo"],["/temporary","Temporary chat","Temporary chat on karo"],
+["/project","Project","Project banao: "],["/study","Study mode","Study mode"],
+["/agent","Work/Agent mode","Work mode"],["/codex","Codex mode","Codex mode"],
+["/chart","Chart","Chart banao: Jan 12000, Feb 18000"],["/excel","Excel file","Excel banao: Jan 12000, Feb 18000"],
+["/az","ChatGPT A to Z","ChatGPT A to Z batao"],["/shopping","Shopping compare","Shopping compare: "]];
+var ATAPPS=["Gmail","Drive","Calendar","WhatsApp","YouTube","Daraz","Amazon","eBay","Shopify","GitHub","Canva","Maps","Notion","Facebook","Instagram","TikTok"];
+(function(){var menu=document.createElement("div");menu.id="v26menu";document.body.appendChild(menu);
+ var inp=$("input");
+ function show(items,prefix){if(!items.length){menu.classList.remove("on");return}
+  menu.innerHTML=items.map(function(it,i){return '<button class="menuItem" data-i="'+i+'"><span><b>'+
+   esc(it[0])+"</b><small>"+esc(it[1])+"</small></span></button>"}).join("");
+  menu.classList.add("on");
+  menu.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){
+   menu.classList.remove("on");var it=items[+b.dataset.i];
+   if(prefix==="@"){inp.value="@"+it[0]+" ";syncInput();inp.focus()}
+   else if(/[: ]$/.test(it[2])){inp.value=it[2];syncInput();inp.focus()}
+   else{inp.value="";syncInput();send(it[2])}}})}
+ inp.addEventListener("input",function(){var v=inp.value;
+  if(v.startsWith("/")&&v.length<24&&v.indexOf(" ")<0)
+   show(SLASH.filter(function(s){return s[0].indexOf(v.toLowerCase())===0}),"/");
+  else if(v.startsWith("@")&&v.indexOf(" ")<0)
+   show(ATAPPS.filter(function(a){return a.toLowerCase().indexOf(v.slice(1).toLowerCase())===0})
+    .map(function(a){return ["@"+a,"app bulao",a]}),"@");
+  else menu.classList.remove("on")});
+ document.addEventListener("click",function(e){if(!menu.contains(e.target)&&e.target!==inp)menu.classList.remove("on")});
+})();
+
+/* ---------- plus menu poora (ChatGPT jaisa) ---------- */
+(function(){var items=[
+ ["🖼","Image generate kar do","Asal tasveer chat mein banegi",function(){fill26("Image generate kar do: ")}],
+ ["🎬","Video banao","Video chat mein + download",function(){fill26("Video banao: ")}],
+ ["📷","Photo lagao","Photo dekh kar jawab",function(){pick26("image/*")}],
+ ["📄","File lagao","PDF, Word, Excel, text parho",function(){pick26(".pdf,.docx,.xlsx,.xls,.csv,.txt,.md,.json,.html")}],
+ ["🎧","Audio / video lagao","Player + frame se jawab",function(){pick26("audio/*,video/*")}],
+ ["🔎","Deep research","Sources ke saath report",function(){fill26("Research karo: ")}],
+ ["🌐","Website banao","Live preview + Canvas",function(){fill26("Website banao: ")}],
+ ["🔌","Apps connect","Gmail, WhatsApp, Daraz…",function(){send("Apps kholo")}],
+ ["🤖","Helpers","Kaam ke mahir",function(){helpersMsg()}],
+ ["📚","Library","Banayi cheezein",function(){libraryMsg()}],
+ ["🛒","Shopping compare","Daraz/Amazon/eBay rate dekho",function(){fill26("Shopping compare: ")}],
+ ["🎓","Study mode","Seekhna step-by-step",function(){send("Study mode")}]];
+ function fill26(s){var i=$("input");i.value=s;syncInput();i.focus()}
+ function pick26(a){var f=$("fileInput");f.accept=a;f.click()}
+ window.__v26fill=fill26;
+ $("plusMenu").innerHTML=items.map(function(p,i){return '<button class="menuItem" data-i="'+i+'"><span><b>'+
+  p[0]+" "+esc(p[1])+"</b><small>"+esc(p[2])+"</small></span></button>"}).join("");
+ $("plusMenu").querySelectorAll(".menuItem").forEach(function(b){b.onclick=function(){
+  $("plusMenu").classList.remove("on");items[+b.dataset.i][3]()}});
+})();
+
+/* ---------- PDF / Word / Excel / audio / video file parhna ---------- */
+function loadScript(src){return new Promise(function(res,rej){
+ var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function extractFile(f){
+ var name=f.name.toLowerCase();
+ if(name.endsWith(".pdf")){
+  if(!window.pdfjsLib)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  var pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,out=[];
+  for(var i=1;i<=Math.min(pdf.numPages,30);i++){var pg=await pdf.getPage(i);
+   var tc=await pg.getTextContent();out.push(tc.items.map(function(x){return x.str}).join(" "))}
+  return out.join("\n")}
+ if(name.endsWith(".docx")){
+  if(!window.mammoth)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js");
+  var r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});return r.value}
+ if(name.endsWith(".xlsx")||name.endsWith(".xls")){
+  if(!window.XLSX)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");
+  var wb=XLSX.read(await f.arrayBuffer(),{type:"array"});
+  return wb.SheetNames.map(function(sn){return "Sheet "+sn+":\n"+
+   XLSX.utils.sheet_to_csv(wb.Sheets[sn])}).join("\n\n")}
+ return await f.text()}
+async function handle26(f){
+ if(!f)return;pendingName=f.name;
+ if(f.type.startsWith("image/")){var img=new Image(),url=URL.createObjectURL(f);
+  img.onload=function(){var sc=Math.min(1,1024/Math.max(img.width,img.height));
+   var cv=document.createElement("canvas");cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
+   cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+   pending={photo:cv.toDataURL("image/jpeg",.85)};showAttach(f.name,pending.photo);URL.revokeObjectURL(url)};
+  img.src=url;return}
+ if(f.type.startsWith("video/")||f.type.startsWith("audio/")){
+  var vurl=URL.createObjectURL(f),isV=f.type.startsWith("video/");
+  addMsg("jay",(isV?"Video":"Audio")+" lag gaya: "+f.name,{html:
+   "<p><strong>"+(isV?"🎬 Video":"🎧 Audio")+": "+esc(f.name)+"</strong></p>"+
+   (isV?"<video class='gen' controls src='"+vurl+"'></video>":"<audio controls src='"+vurl+"' style='width:100%'></audio>")+
+   "<p><small>Ye file isi session mein chalegi. Video ke frame par sawal ke liye neeche likho ke kya jaanna hai — main frame dekh kar jawab dungi.</small></p>"});
+  if(isV){var v=document.createElement("video");v.src=vurl;v.muted=true;
+   v.addEventListener("loadeddata",function(){v.currentTime=Math.min(1,(v.duration||2)/2)});
+   v.addEventListener("seeked",function(){try{var cv=document.createElement("canvas");
+    cv.width=v.videoWidth||640;cv.height=v.videoHeight||360;
+    cv.getContext("2d").drawImage(v,0,0,cv.width,cv.height);
+    pending={photo:cv.toDataURL("image/jpeg",.85)};showAttach(f.name+" (frame)",pending.photo)}catch(e){}})}
+  return}
+ toast("File parh rahi hoon…");
+ try{var txt=await extractFile(f);pending={text:String(txt).slice(0,60000)};
+  showAttach(f.name,null);toast("File parh li — ab sawal likho")}
+ catch(e){toast("Ye file nahi parh saki — PDF/Word/Excel/text try karo")}}
+$("fileInput").onchange=function(){var f=$("fileInput").files[0];$("fileInput").value="";handle26(f)};
+document.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+ if(f&&/\.(pdf|docx|xlsx|xls)$/i.test(f.name)||f&&(f.type.startsWith("video/")||f.type.startsWith("audio/"))){
+  e.preventDefault();e.stopPropagation();handle26(f)}},true);
+
+/* ---------- YouTube + shopping ---------- */
+function youtubeMsg(url,id){
+ addMsg("jay","YouTube video: "+url,{html:
+ "<p><strong>▶ YouTube video</strong> — yahin chalegi.</p>"+
+ "<iframe class='v26yt' src='https://www.youtube.com/embed/"+esc(id)+"' allowfullscreen loading='lazy'></iframe>"+
+ "<div class='v26btns'><button class='openBtn' data-imgopen='"+esc(url)+"'>YouTube par kholo</button></div>"+
+ "<p><small>Khulasa chahiye to bolo: is video ka khulasa batao — title/description se bata dungi, poori video sunna browser se pakka nahi.</small></p>"});
+ fetch("https://noembed.com/embed?url="+encodeURIComponent(url)).then(function(r){return r.json()})
+ .then(function(j){if(j&&j.title)say("Video ka title: **"+j.title+"**"+(j.author_name?"\nChannel: "+j.author_name:""))})
+ .catch(function(){})}
+function shoppingMsg(q){
+ var links=[["Daraz","https://www.daraz.pk/catalog/?q="+encodeURIComponent(q)],
+  ["Amazon","https://www.amazon.com/s?k="+encodeURIComponent(q)],
+  ["eBay","https://www.ebay.com/sch/i.html?_nkw="+encodeURIComponent(q)],
+  ["Google Shopping","https://www.google.com/search?tbm=shop&q="+encodeURIComponent(q)]];
+ addMsg("jay","Shopping compare: "+q,{html:
+ "<p><strong>🛒 Shopping compare — "+esc(q)+"</strong></p>"+
+ "<p>Asal rate wahi hoga jo site par khulega — main jhoota rate nahi likhti. Har site par rate + delivery + rating dekho, phir faisla karo:</p>"+
+ "<div class='v26btns'>"+links.map(function(l){
+  return "<button class='openBtn' data-imgopen='"+esc(l[1])+"'>"+esc(l[0])+" par dekho</button>"}).join("")+"</div>"+
+ "<p><small>Rate bata do to munafa/margin ka hisaab yahin kar dungi: bolo 'munafa: khareed 1000 bech 1500'.</small></p>"})}
+
+/* ---------- v26 router (sab se pehle) ---------- */
+var origAnswer26=answer;
+answer=async function(text,photo,fromVoice){
+ var raw=String(text||"").trim(),t=SkyCore.roman(raw),m;
+ try{if(!photo){
+  if(/chatgpt a to z|a to z batao|chatgpt.*kya.*kar sakta|chatgpt ke paas|full mix|v26 mein|naya kya hai/.test(t)){azMsg();return}
+  if(/^(helpers|gpts|mahir)( kholo| dikhao)?$/.test(t)){helpersMsg();return}
+  if(/^(library)( kholo| dikhao)?$/.test(t)){libraryMsg();return}
+  if(/archive chats|archive dikhao/.test(t)){archiveMsg();return}
+  if(/temporary chat (on|chalao|shuru)/.test(t)){setTemp(true);say("Temporary chat on hai — ye chat history/memory mein save nahi hogi. Band karne ke liye upar Temporary dabao.");return}
+  if(/temporary chat (off|band)/.test(t)){setTemp(false);say("Temporary chat band — ab chat save hogi.");return}
+  if(/chat pin karo/.test(t)){var c=cur();if(c){store.set("pinnedChats",pinnedIds().concat(c.id));renderChatList();say("📌 Ye chat pin ho gayi — sidebar mein sab se upar rahegi.")}return}
+  /* image — pehle, taaki 'image generate kar do' kabhi text jawab na bane */
+  var lastImg=store.get("lastImage",null);
+  if(lastImg&&/isi tasveer|us tasveer|tasveer ko/.test(t)){
+   var spec=Object.assign({},lastImg);
+   spec.prompt=lastImg.prompt+" — "+raw;spec.full=spec.prompt+" , highly detailed, professional quality";
+   makeImage(spec);return}
+  var ispec=parseImage(raw);
+  if(ispec){makeImage(ispec);return}
+  /* slash commands */
+  if(raw.startsWith("/")){var sc=SLASH.filter(function(s){return raw.toLowerCase().startsWith(s[0])})[0];
+   if(sc){var rest=raw.slice(sc[0].length).trim();
+    if(sc[0]==="/image"){makeImage(parseImage("image generate kar do: "+rest));return}
+    if(sc[0]==="/az"){azMsg();return}
+    if(sc[0]==="/helpers"){helpersMsg();return}
+    if(sc[0]==="/library"){libraryMsg();return}
+    return origAnswer26((sc[2]+rest).trim(),photo,fromVoice)}}
+  /* @ app mention */
+  m=raw.match(/^@(\w+)\s*(.*)$/);
+  if(m){var app=m[1].toLowerCase(),q=m[2].trim();
+   if(app==="whatsapp"&&q){return origAnswer26("whatsapp par "+q,photo,fromVoice)}
+   if(q&&/search|dhoondo/.test(SkyCore.roman(q))||q&&["gmail","drive","github","calendar","notion"].indexOf(app)>-1){
+    return origAnswer26(app+" mein "+q.replace(/search karo$/i,"").trim()+" search karo",photo,fromVoice)}
+   return origAnswer26("Apps kholo",photo,fromVoice)}
+  /* youtube link */
+  m=raw.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/i);
+  if(m){youtubeMsg(raw.match(/https?:\/\/\S+/)[0],m[1]);return}
+  /* shopping */
+  m=raw.match(/shopping compare[: ]*(.+)/i)||raw.match(/(.+?)\s+(?:ka rate compare|compare karo|sab se sasta kahan)/i);
+  if(m){shoppingMsg(m[1].trim());return}
+  /* reasoning level */
+  m=t.match(/reasoning (instant|medium|high|extra high|tez|gehri)/);
+  if(m){var lvl=m[1];thinkOn=lvl!=="instant"&&lvl!=="tez";
+   if(lvl==="high"||lvl==="extra high"||lvl==="gehri"){mode="reasoning";syncModel()}
+   store.set("reasonLevel",lvl);say("🧠 Reasoning level: **"+lvl+"** lag gaya."+
+    (thinkOn?" Jawab zyada soch kar aayega, thoda waqt lagega.":" Foran jawab aayega."));return}
+  /* accent rang */
+  m=t.match(/(?:accent|app ka rang|rang) (neela|hara|gulabi|laal|jamni|sunehra) karo/);
+  if(m){var colors={neela:"#2563eb",hara:"#16a34a",gulabi:"#db2777",laal:"#dc2626",jamni:"#7c3aed",sunehra:"#b45309"};
+   document.documentElement.style.setProperty("--accent",colors[m[1]]);
+   store.set("accent26",colors[m[1]]);say("🎨 App ka rang "+m[1]+" ho gaya.");return}
+  /* persona */
+  m=raw.match(/(?:persona|andaaz)[: ]*(.+)/i);
+  if(m){store.set("customInstr","Andaaz: "+m[1].trim());say("🎭 Andaaz save ho gaya: "+m[1].trim()+" — ab har jawab isi andaaz mein aayega.");return}
+  /* data export / notification */
+  if(/data export|mera data download|backup download/.test(t)){
+   dl("sky-data.json",JSON.stringify({chats:chats,tasks:tasks,notes:notes,money:money,memory:memory,
+    library:store.get("skyLibrary",[])},null,2),"application/json");
+   say("⬇ Tumhara saara data download ho gaya (chats, task, note, hisaab, yaad, library).");return}
+  if(/notification (on|chalao|ijazat)/.test(t)){
+   if("Notification"in window){var p=await Notification.requestPermission();
+    say(p==="granted"?"🔔 Notification on ho gaya — reminder par bata dungi.":"Notification ki ijazat nahi mili, browser setting se do.")}
+   else say("Is browser mein notification nahi hai.");return}
+  if(/^(agent|work)[: ]+(.+)/i.test(raw)){mode="work";syncModel();
+   return origAnswer26("Mission: "+raw.replace(/^(agent|work)[: ]+/i,""),photo,fromVoice)}
+ }}catch(e){/* girne par purana raasta */}
+ var r=await origAnswer26(text,photo,fromVoice);
+ followUps(["Aur tafseel batao","Misaal do","Image generate kar do: is topic par tasveer","Note banao: ye baat"]);
+ return r};
+
+/* ---------- labels v26 + accent restore ---------- */
+document.querySelectorAll(".userRow small").forEach(function(el){el.textContent="Sky Free · v26"});
+var fn=$("footNote");if(fn)fn.textContent="Sky v26 · FULL MIX · ChatGPT A to Z ek hi chat mein · Bolo: image generate kar do: … · Password/CNIC/bank yahan na likhna";
+document.title="Sky v26 — Ek Chat, Har Kaam";
+var badge=$("v24badge");if(badge)badge.textContent=V26;
+var acc=store.get("accent26","");if(acc)document.documentElement.style.setProperty("--accent",acc);
+renderChatList();wireImages(document);
+window.__skyV26={version:V26,az:azMsg,image:function(p){makeImage(parseImage("image generate kar do: "+p))},
+ parseImage:parseImage,helpers:helpersMsg,library:libraryMsg,route:answer};
+})();
+
+</script>
 </body></html>
