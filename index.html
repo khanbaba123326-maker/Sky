@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sky — Apna ChatGPT</title>
-<meta name="description" content="Sky v30: ek screen, ek chat, ek input. Sawal, soch, code, website, tasveer, video, research, files, voice — sab ek jagah, Roman Urdu mein.">
+<meta name="description" content="Sky v31: ek screen, ek chat, ek input. Sawal, soch, code, website, tasveer, video, research, files, voice — sab ek jagah, Roman Urdu mein.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <meta name="theme-color" content="#ffffff">
@@ -129,6 +129,19 @@ input,textarea,select{font:inherit;color:inherit}
  #empty h1{font-size:26px}
  .msg.user .bub{max-width:90%}
 }
+#veStage{background:#000;border-radius:16px;overflow:hidden;margin-bottom:12px;max-height:52dvh;display:flex;align-items:center;justify-content:center}
+#veStage video,#veStage img{width:100%;height:100%;max-height:52dvh;object-fit:contain}
+.veLab{font-weight:700;margin:18px 0 8px;font-size:15px}
+.veR{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px;flex-wrap:wrap}
+.veR input[type=range]{flex:1;min-width:120px}
+.veR input[type=number]{width:76px;border:1px solid var(--line);border-radius:9px;padding:7px;background:var(--bg)}
+.veIn{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:var(--bg);margin:6px 0}
+.veGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0}
+.veGrid select{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);width:100%}
+.veClip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:7px 0;cursor:pointer;font-size:14px}
+.veClip.on{border-color:#7c3aed;background:var(--bubble)}
+.veClip span{flex:1}.veClip small{display:block;color:var(--muted)}
+.veClip button{padding:4px 8px;border-radius:8px}.veClip button:hover{background:var(--hover)}
 </style>
 </head>
 <body>
@@ -142,7 +155,7 @@ input,textarea,select{font:inherit;color:inherit}
   <button class="row" id="appsBtn"><span class="ic">⊞</span>Apps</button>
   <div id="chatList"></div>
   <div id="sideFoot">
-   <button class="row" id="profileBtn"><span class="avatar">N</span><span>Naimat<br><small style="color:var(--muted)">Sky Free · v30</small></span></button>
+   <button class="row" id="profileBtn"><span class="avatar">N</span><span>Naimat<br><small style="color:var(--muted)">Sky Free · v31</small></span></button>
   </div>
  </aside>
  <div id="scrim"></div>
@@ -184,7 +197,7 @@ input,textarea,select{font:inherit;color:inherit}
 <input type="file" id="fileIn" multiple style="display:none">
 <script>
 "use strict";
-/* Sky v30 — EK SCREEN, EK CHAT, EK INPUT. Saaf nayi file, purana data mehfooz.
+/* Sky v31 — EK SCREEN, EK CHAT, EK INPUT. Saaf nayi file, purana data mehfooz.
    Dimagh ke kai raaste: ek sust/band ho to dusra khud chalta hai, atakna nahi. */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -732,13 +745,23 @@ async function answer(text,photo){
   if(/^(server check|server check karo|server kaisa|server connect|connection check|system check)/.test(t)){await serverCheck();return}
   if(/^(salaam|assalam|hello|hi|hey|aoa)\b/.test(t)&&t.length<30){say("Wa alaikum assalam! Main Sky hoon, tumhari agent Jay. Bolo, kya kaam hai — sawal, website, tasveer, video, plan, sab yahin hoga.");return}
   if(/tum kaun|tum kon|who are you|apna taaruf|sky kya hai/.test(t)){say("Main **Sky** hoon, tumhari apni agent **Jay** — tumhara apna ChatGPT jaisa system. Ek hi chat mein sawal, soch, code, website, tasveer, video, research, files, voice aur poora kaam hota hai. Bolo, kya karna hai?");return}
-  if(/sky kya kar sakta|kya kya kar sakti|madad|help$|features/.test(t)&&t.length<60){say("Main ye sab karti hoon, ek hi chat mein:\n- **Sawal / likhai / tarjuma / code / hisaab / plan**\n- **Website banao:** bolo *meri dukaan par website banao*\n- **Tasveer:** *image generate kar do: laal sports car*\n- **Video:** *video banao: AK Khan Enterprises. Quetta ki dukaan.*\n- **Research:** *research karo: …* sources ke saath\n- **Chart / Excel / Word / PDF / presentation**\n- **Note, task, reminder, aamdani-kharcha, invoice**\n- **Apps:** *apps kholo*, *@Gmail*, *whatsapp par message bhejo*\n- **Photo/file** attach karo, main parh kar jawab dungi\n- **Voice:** mic dabao aur bolo\n- **Server check karo** — har raasta test karke bataungi");return}
+  if(/sky kya kar sakta|kya kya kar sakti|madad|help$|features/.test(t)&&t.length<60){say("Main ye sab karti hoon, ek hi chat mein:\n- **Sawal / likhai / tarjuma / code / hisaab / plan**\n- **Website banao:** bolo *meri dukaan par website banao*\n- **Tasveer:** *image generate kar do: laal sports car*\n- **Video:** *video banao: AK Khan Enterprises. Quetta ki dukaan.*\n- **Research:** *research karo: …* sources ke saath\n- **Chart / Excel / Word / PDF / presentation**\n- **Note, task, reminder, aamdani-kharcha, invoice**\n- **Apps:** *apps kholo*, *@Gmail*, *whatsapp par message bhejo*\n- **Photo/file** attach karo, main parh kar jawab dungi\n- **Voice:** mic dabao aur bolo\n- **Video edit karo** — trim, jodna, text, filter, Reel size, music, export sab yahin\n- **Audio edit karo / Photo edit karo** — kaatna, filter, download\n- **Server check karo** — har raasta test karke bataungi");return}
   if(/chatgpt a to z|a to z batao/.test(t)){say("**ChatGPT A to Z — poora sach**\n- Chat/dimagh, soch ke level, web search, Deep Research: Sky mein hai\n- Tasveer banana/edit, Library: Sky mein hai\n- Video: Sky animated video banati hai; film jaisi video muft nahi banti\n- Voice, camera, screen, Canvas, files (PDF/Word/Excel/photo/audio/video): Sky mein hai\n- Apps connect: panel + @mention; private Gmail/Drive tumhare apne login se khulta hai, password Sky kabhi nahi maangti\n- Projects, Memory, Temporary chat, roz ke Tasks, Helpers: Sky mein hai\n- Shopping: Daraz/Amazon/eBay par asal search, jhoota rate nahi\n- PC ke program click karna: browser wali Sky nahi kar sakti, wo laptop par Jay PC Tez karta hai\n- Paisa bank se khud nahi bhejti, sales ki guarantee koi nahi de sakta");return}
   /* hisaab */
   const calc=calcAnswer(raw);if(calc){say(calc);return}
   /* mausam / dollar */
   if(/mausam|weather/.test(t)){try{say(await weatherAnswer(t))}catch(e){say("Mausam wala server abhi jawab nahi de raha, thori der baad phir poochho.")}return}
   if(/dollar (ka )?rate|usd rate|dollar kitne/.test(t)){try{say(await dollarAnswer())}catch(e){say("Rate wala server abhi busy hai, thori der baad phir poochho.")}return}
+  /* video / audio / photo EDIT — sab se pehle */
+  if(/video edit|edit karo.*video|video.*edit|video trim|video kaato|video jodo|video merge|reel edit|shorts edit|video compress|video chhota karo|thumbnail/.test(t)){
+   say("**Video Editor khol diya hai** — video lagao, trim karo, text/filter/size/speed/music sab set karo, phir export dabao. Kai video/photo jod bhi sakti hoon.");
+   openVideoEditor();return}
+  if(/audio edit|gaana kaato|audio trim|ringtone|aawaz nikalo|audio nikalo/.test(t)){
+   say("**Audio Editor khol diya hai** — audio ya video lagao, kaato, speed/aawaz set karo, export karo.");
+   openAudioEditor();return}
+  if(/photo edit|tasveer edit|photo filter|photo crop/.test(t)){
+   say("**Photo Editor khol diya hai** — photo lagao, filter/crop/text lagao, download karo.");
+   openPhotoEditor();return}
   /* tasveer */
   let m=raw.match(/(?:image generate kar do|image generate karo|generate an image of|tasveer bana(?:o| do)?|photo bana(?:o| do)?|logo bana(?:o| do)?|poster bana(?:o| do)?|wallpaper bana(?:o| do)?)[:\s]*(.*)/i);
   if(m){await makeImage((m[1]||"beautiful scenery").trim());return}
@@ -939,9 +962,12 @@ async function handleFiles(files){
   if(f.type.startsWith("image/")){
    const dataUrl=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});
    attachments.push({name:f.name,dataUrl:dataUrl,kind:"image"});
-  }else if(f.type.startsWith("video/")||f.type.startsWith("audio/")){
-   const obj=URL.createObjectURL(f);
-   say(f.name+" mil gayi.",(f.type.startsWith("video/")?'<video controls src="':'<audio controls src="')+obj+'"></video><p>Is par sawal poochho, main madad karungi.</p>');
+  }else if(f.type.startsWith("video/")){
+   say("**"+f.name+"** mil gayi — Video Editor khol diya hai. Trim, text, filter, size, music set karke export karo.");
+   openVideoEditor([f]);
+  }else if(f.type.startsWith("audio/")){
+   say("**"+f.name+"** mil gayi — Audio Editor khol diya hai.");
+   openAudioEditor(f);
   }else{
    let text="";
    try{
@@ -1012,7 +1038,7 @@ function openSettings(){
   '<div class="setRow"><div class="lab">Yaad rakhi baatein<small>'+(mem.length?esc(mem.join("; ")):"Abhi kuch nahi")+'</small></div><button class="btn" id="stMemClear">Mitao</button></div>'+
   '<div class="setRow"><div class="lab">Data<small>Chat, note, task, hisaab download karo</small></div><button class="btn" id="stExport">Export</button></div>'+
   '<div class="setRow"><div class="lab">Server<small>Har raasta test karo</small></div><button class="btn" id="stServer">Server check karo</button></div>'+
-  '<div class="setRow"><div class="lab">Sky v30<small>Ek screen, ek chat, ek input</small></div></div>');
+  '<div class="setRow"><div class="lab">Sky v31<small>Ek screen, ek chat, ek input</small></div></div>');
  $("stTheme").value=settings.theme;$("stFont").value=settings.font;$("stVoice").value=settings.voice?"1":"0";
  $("stTheme").onchange=e=>{settings.theme=e.target.value;applySettings()};
  $("stFont").onchange=e=>{settings.font=+e.target.value;applySettings()};
@@ -1025,6 +1051,419 @@ function openSettings(){
  $("stExport").onclick=()=>dl("sky-data.json",JSON.stringify({chats:chats,notes:get("notes",[]),tasks:get("tasks",[]),money:get("money",[]),memory:get("memory",[])},null,1),"application/json");
  $("stServer").onclick=()=>{$("panel").classList.remove("open");sendText("server check karo")};
 }
+/* ---------- v31: VIDEO / AUDIO / PHOTO EDITOR — sab ek chat mein ---------- */
+const VE={clips:[],sel:0,music:null,exporting:false,cancel:false};
+function veFmt(s){s=Math.max(0,s||0);return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")}
+function veFilterStr(){
+ const p=$("veFilter")?$("veFilter").value:"none";
+ const b=+$("veBright").value,c=+$("veContrast").value,sat=+$("veSat").value;
+ let f="brightness("+b+"%) contrast("+c+"%) saturate("+sat+"%)";
+ if(p==="vivid")f+=" saturate(160%) contrast(112%)";
+ if(p==="warm")f+=" sepia(35%) saturate(130%)";
+ if(p==="cool")f+=" hue-rotate(15deg) saturate(115%)";
+ if(p==="bw")f+=" grayscale(100%) contrast(110%)";
+ if(p==="sepia")f+=" sepia(75%)";
+ if(p==="cinema")f+=" contrast(118%) saturate(82%) brightness(96%)";
+ return f;
+}
+function veDims(){
+ const a=$("veAspect").value;
+ if(a==="9:16")return[720,1280];if(a==="1:1")return[1080,1080];
+ if(a==="16:9")return[1280,720];if(a==="4:5")return[864,1080];
+ const v=$("vePrev");return[v.videoWidth||720,v.videoHeight||1280];
+}
+function veDraw(ctx,W,H,src,sw,sh,alpha){
+ ctx.save();ctx.globalAlpha=alpha==null?1:alpha;
+ ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+ try{ctx.filter=veFilterStr()}catch(e){}
+ const fit=$("veFit").value,scale=fit==="fill"?Math.max(W/sw,H/sh):Math.min(W/sw,H/sh);
+ const dw=sw*scale,dh=sh*scale;
+ ctx.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh);
+ ctx.restore();
+ /* text overlay */
+ const txt=($("veText").value||"").trim();
+ if(txt){
+  const size=Math.round(W*(+$("veTextSize").value)/100);
+  ctx.save();ctx.font="800 "+size+"px sans-serif";ctx.textAlign="center";
+  const pos=$("veTextPos").value;
+  const y=pos==="top"?size*1.4:pos==="center"?H/2:H-size*1.1;
+  const lines=[];let line="";
+  txt.split(/\s+/).forEach(w=>{const t=line?line+" "+w:w;
+   if(ctx.measureText(t).width>W*0.88&&line){lines.push(line);line=w}else line=t});
+  lines.push(line);
+  lines.forEach((ln,i)=>{
+   const yy=y+(i-(lines.length-1)/2)*size*1.25;
+   const tw=ctx.measureText(ln).width;
+   ctx.fillStyle="rgba(0,0,0,.55)";
+   const bx=(W-tw)/2-18,by=yy-size*0.85,bw=tw+36,bh=size*1.25;
+   ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,bw,bh,16):ctx.rect(bx,by,bw,bh);ctx.fill();
+   ctx.fillStyle=$("veTextColor").value;ctx.fillText(ln,W/2,yy);
+  });
+  ctx.restore();
+ }
+ const wm=($("veWatermark").value||"").trim();
+ if(wm){ctx.save();ctx.font="700 "+Math.round(W*0.032)+"px sans-serif";ctx.textAlign="right";
+  ctx.fillStyle="rgba(255,255,255,.9)";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=8;
+  ctx.fillText(wm,W-24,Math.round(W*0.055));ctx.restore()}
+}
+function veClipList(){
+ const el=$("veClips");if(!el)return;
+ el.innerHTML=VE.clips.length?VE.clips.map((c,i)=>
+  '<div class="veClip'+(i===VE.sel?" on":"")+'" data-i="'+i+'"><span>'+(c.type==="video"?"🎬":"🖼")+" "+esc(c.name.slice(0,26))+"<small>"+veFmt(c.type==="video"?(c.end-c.start):c.dur)+"</small></span>"+
+  '<button data-a="up" data-i="'+i+'">↑</button><button data-a="down" data-i="'+i+'">↓</button><button data-a="del" data-i="'+i+'">✕</button></div>').join("")
+  :'<p style="color:var(--muted);font-size:14px">Abhi koi clip nahi. Neeche se video ya photo lagao — kai clips jod bhi sakti hoon.</p>';
+ el.querySelectorAll(".veClip").forEach(d=>d.onclick=e=>{
+  const i=+d.dataset.i,a=e.target.dataset.a;
+  if(a==="del"){VE.clips.splice(i,1);VE.sel=0}
+  else if(a==="up"&&i>0){[VE.clips[i-1],VE.clips[i]]=[VE.clips[i],VE.clips[i-1]];VE.sel=i-1}
+  else if(a==="down"&&i<VE.clips.length-1){[VE.clips[i+1],VE.clips[i]]=[VE.clips[i],VE.clips[i+1]];VE.sel=i+1}
+  else VE.sel=i;
+  veClipList();veLoadSel();
+ });
+ const total=VE.clips.reduce((a,c)=>a+(c.type==="video"?(c.end-c.start):c.dur),0)/(+$("veSpeed").value||1);
+ $("veTotal").textContent=VE.clips.length?("Kul lambai: "+veFmt(total)+" · "+VE.clips.length+" clip"):"";
+}
+async function veAddFiles(files){
+ for(const f of files){
+  if(f.type.startsWith("video/")){
+   const url=URL.createObjectURL(f);
+   const dur=await new Promise(r=>{const v=document.createElement("video");v.preload="metadata";v.src=url;
+    v.onloadedmetadata=()=>r(isFinite(v.duration)?v.duration:10);v.onerror=()=>r(10)});
+   VE.clips.push({type:"video",file:f,url:url,name:f.name,start:0,end:dur,dur:dur});
+  }else if(f.type.startsWith("image/")){
+   VE.clips.push({type:"image",file:f,url:URL.createObjectURL(f),name:f.name,dur:3});
+  }else if(f.type.startsWith("audio/")){
+   VE.music={file:f,url:URL.createObjectURL(f),name:f.name};
+   $("veMusicName").textContent="🎵 "+f.name;
+  }
+ }
+ if(VE.clips.length)VE.sel=VE.clips.length-1;
+ veClipList();veLoadSel();
+}
+function veLoadSel(){
+ const c=VE.clips[VE.sel],v=$("vePrev"),img=$("vePrevImg");
+ if(!c){v.style.display="none";img.style.display="none";return}
+ if(c.type==="video"){
+  img.style.display="none";v.style.display="block";
+  if(v.dataset.url!==c.url){v.src=c.url;v.dataset.url=c.url}
+  v.currentTime=c.start||0;
+  $("veStart").max=c.dur;$("veEnd").max=c.dur;
+  $("veStart").value=c.start;$("veEnd").value=c.end;
+  $("veStartN").value=(+c.start).toFixed(1);$("veEndN").value=(+c.end).toFixed(1);
+  $("veTrimRow").style.display="block";$("veImgRow").style.display="none";
+ }else{
+  v.style.display="none";img.style.display="block";img.src=c.url;
+  $("veImgDur").value=c.dur;
+  $("veTrimRow").style.display="none";$("veImgRow").style.display="block";
+ }
+ vePreviewFx();
+}
+function vePreviewFx(){
+ const f=veFilterStr();
+ $("vePrev").style.filter=f;$("vePrevImg").style.filter=f;
+ const a=$("veAspect").value;
+ const box=$("veStage");
+ box.style.aspectRatio=a==="original"?"":a.replace(":","/");
+}
+async function veExport(){
+ if(VE.exporting)return;
+ if(!VE.clips.length){toast("Pehle video ya photo lagao");return}
+ VE.exporting=true;VE.cancel=false;
+ const btn=$("veExport");btn.textContent="⏳ Export ho raha hai… (video chalegi, rukna nahi)";
+ $("veProg").style.display="block";$("veCancel").style.display="inline-block";
+ try{
+  const[W,H]=veDims();
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  const ctx=cv.getContext("2d");
+  const stream=cv.captureStream(30);
+  /* audio mix: asal aawaz + music */
+  let actx=null,dest=null,vgain=null,mgain=null;
+  const v=$("vePrev"),mus=$("veMusicEl");
+  try{
+   actx=new (window.AudioContext||window.webkitAudioContext)();
+   dest=actx.createMediaStreamDestination();
+   if(!v._srcNode)v._srcNode=actx.createMediaElementSource(v);
+   vgain=actx.createGain();v._srcNode.connect(vgain);vgain.connect(dest);vgain.connect(actx.destination);
+   if(VE.music){
+    if(mus.dataset.url!==VE.music.url){mus.src=VE.music.url;mus.dataset.url=VE.music.url}
+    if(!mus._srcNode)mus._srcNode=actx.createMediaElementSource(mus);
+    mgain=actx.createGain();mus._srcNode.connect(mgain);mgain.connect(dest);mgain.connect(actx.destination);
+   }
+   dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  }catch(e){actx=null}
+  const mime=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+  if(!mime)throw new Error("Is browser mein video export nahi hota — Chrome mein kholo.");
+  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:(+$("veQuality").value)*1000000});
+  const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  const done=new Promise(r=>rec.onstop=r);
+  const speed=+$("veSpeed").value;
+  const total=VE.clips.reduce((a,c)=>a+(c.type==="video"?(c.end-c.start):c.dur),0)/speed;
+  let elapsed=0;const t0=performance.now();
+  rec.start(250);
+  if(VE.music&&mus){mus.currentTime=0;mus.loop=true;mus.play().catch(()=>{})}
+  for(const c of VE.clips){
+   if(VE.cancel)break;
+   const clipLen=(c.type==="video"?(c.end-c.start):c.dur)/speed;
+   if(c.type==="video"){
+    if(v.dataset.url!==c.url){v.src=c.url;v.dataset.url=c.url;
+     await new Promise(r=>{v.onloadedmetadata=r;setTimeout(r,3000)})}
+    v.playbackRate=speed;v.muted=false;
+    if(vgain)vgain.gain.value=$("veMute").checked?0:+$("veVol").value;
+    if(mgain)mgain.gain.value=+$("veMusicVol").value;
+    v.currentTime=c.start;
+    await new Promise(r=>{const h=()=>{v.removeEventListener("seeked",h);r()};v.addEventListener("seeked",h);setTimeout(r,1500)});
+    await v.play().catch(()=>{});
+    await new Promise(res=>{
+     (function frame(){
+      if(VE.cancel||v.currentTime>=c.end||v.ended){res();return}
+      const gt=(performance.now()-t0)/1000;
+      let alpha=1;
+      if($("veFade").checked){if(gt<0.6)alpha=gt/0.6;if(total-gt<0.6)alpha=Math.max(0,(total-gt)/0.6)}
+      veDraw(ctx,W,H,v,v.videoWidth||W,v.videoHeight||H,alpha);
+      $("veProgBar").style.width=Math.min(100,gt/total*100)+"%";
+      $("veProgTxt").textContent="Export "+Math.min(100,Math.round(gt/total*100))+"% · "+veFmt(gt)+" / "+veFmt(total);
+      requestAnimationFrame(frame);
+     })();
+    });
+    v.pause();
+   }else{
+    const im=new Image();im.src=c.url;await im.decode().catch(()=>{});
+    const start=performance.now();
+    await new Promise(res=>{
+     (function frame(){
+      const lt=(performance.now()-start)/1000;
+      if(VE.cancel||lt>=c.dur/speed){res();return}
+      const gt=(performance.now()-t0)/1000;
+      /* halka zoom (Ken Burns) */
+      ctx.save();ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+      try{ctx.filter=veFilterStr()}catch(e){}
+      const fit=$("veFit").value,zoom=1+0.08*(lt/(c.dur/speed));
+      const scale=(fit==="fill"?Math.max(W/im.width,H/im.height):Math.min(W/im.width,H/im.height))*zoom;
+      ctx.drawImage(im,(W-im.width*scale)/2,(H-im.height*scale)/2,im.width*scale,im.height*scale);
+      ctx.restore();
+      const saveTxt=$("veText").value;veDrawTextOnly(ctx,W,H);
+      $("veProgBar").style.width=Math.min(100,gt/total*100)+"%";
+      $("veProgTxt").textContent="Export "+Math.min(100,Math.round(gt/total*100))+"%";
+      requestAnimationFrame(frame);
+     })();
+    });
+   }
+   elapsed+=clipLen;
+  }
+  if(mus)mus.pause();
+  rec.stop();await done;
+  if(VE.cancel){toast("Export rok diya");return}
+  const blob=new Blob(chunks,{type:mime.split(";")[0]});
+  const ext=mime.includes("mp4")?"mp4":"webm";
+  const obj=URL.createObjectURL(blob);
+  $("panel").classList.remove("open");
+  say("**Video edit ho gayi!** "+W+"×"+H+" · "+veFmt(total)+" · "+(blob.size/1048576).toFixed(1)+" MB",
+   '<video controls playsinline src="'+obj+'"></video><div class="btnRow"><button class="btn primary" data-act="dlve">Edited video download karo</button></div>');
+  $("msgs").querySelector("[data-act=dlve]").onclick=()=>dl("sky-edited-video."+ext,blob);
+  const lib=get("skyLibrary",[]);lib.unshift({type:"video",prompt:"Edited video "+W+"x"+H,ts:Date.now()});set("skyLibrary",lib.slice(0,60));
+ }catch(e){toast(e.message||"Export nahi hua")}
+ finally{
+  VE.exporting=false;btn.textContent="🎬 Video export karo (download milega)";
+  $("veProg").style.display="none";$("veCancel").style.display="none";
+ }
+}
+function veDrawTextOnly(ctx,W,H){
+ const txt=($("veText").value||"").trim();if(!txt)return;
+ const size=Math.round(W*(+$("veTextSize").value)/100);
+ ctx.save();ctx.font="800 "+size+"px sans-serif";ctx.textAlign="center";
+ const pos=$("veTextPos").value,y=pos==="top"?size*1.4:pos==="center"?H/2:H-size*1.1;
+ const tw=ctx.measureText(txt).width;
+ ctx.fillStyle="rgba(0,0,0,.55)";
+ ctx.beginPath();const bx=(W-tw)/2-18,by=y-size*0.85;
+ ctx.roundRect?ctx.roundRect(bx,by,tw+36,size*1.25,16):ctx.rect(bx,by,tw+36,size*1.25);ctx.fill();
+ ctx.fillStyle=$("veTextColor").value;ctx.fillText(txt,W/2,y);ctx.restore();
+}
+function openVideoEditor(files){
+ openPanel("🎬 Video Editor — sab yahin",
+ '<div id="veStage"><video id="vePrev" controls playsinline style="display:none"></video><img id="vePrevImg" style="display:none"></div>'+
+ '<audio id="veMusicEl" style="display:none"></audio>'+
+ '<div class="btnRow"><button class="btn primary" id="veAdd">＋ Video / photo lagao</button>'+
+ '<button class="btn" id="veAddMusic">🎵 Music lagao</button><span id="veMusicName" style="font-size:13px;color:var(--muted)"></span></div>'+
+ '<input type="file" id="veFile" accept="video/*,image/*" multiple style="display:none">'+
+ '<input type="file" id="veMusicFile" accept="audio/*" style="display:none">'+
+ '<div id="veClips"></div><p id="veTotal" style="font-size:13.5px;color:var(--muted)"></p>'+
+ '<div id="veTrimRow"><div class="veLab">✂️ Trim — shuru aur aakhir chuno</div>'+
+ '<label class="veR">Shuru <input type="range" id="veStart" min="0" step="0.1" value="0"><input type="number" id="veStartN" step="0.1" value="0"> sec</label>'+
+ '<label class="veR">Aakhir <input type="range" id="veEnd" min="0" step="0.1" value="0"><input type="number" id="veEndN" step="0.1" value="0"> sec</label></div>'+
+ '<div id="veImgRow" style="display:none"><label class="veR">Photo kitne second dikhe <input type="number" id="veImgDur" value="3" min="1" max="30"> sec</label></div>'+
+ '<div class="veLab">📐 Size (Reel/Shorts/TikTok ke liye 9:16)</div>'+
+ '<div class="veGrid"><select id="veAspect"><option value="original">Asal size</option><option value="9:16" selected>9:16 Reel/Shorts</option><option value="1:1">1:1 Square</option><option value="4:5">4:5 Post</option><option value="16:9">16:9 YouTube</option></select>'+
+ '<select id="veFit"><option value="fill">Poori screen bharo (crop)</option><option value="fit">Poori video dikhao (kaali patti)</option></select>'+
+ '<select id="veSpeed"><option value="0.5">Speed 0.5x slow</option><option value="1" selected>Speed 1x normal</option><option value="1.5">Speed 1.5x tez</option><option value="2">Speed 2x boht tez</option></select>'+
+ '<select id="veQuality"><option value="2">Quality halki (chhoti file)</option><option value="5" selected>Quality achhi</option><option value="10">Quality sab se achhi (bari file)</option></select></div>'+
+ '<div class="veLab">✍️ Video par text / caption</div>'+
+ '<input type="text" id="veText" class="veIn" placeholder="Masalan: AK Khan Enterprises — WhatsApp 0306-7000682">'+
+ '<div class="veGrid"><select id="veTextPos"><option value="bottom">Text neeche</option><option value="center">Text beech mein</option><option value="top">Text upar</option></select>'+
+ '<label class="veR">Size <input type="range" id="veTextSize" min="3" max="10" step="0.5" value="5.5"></label>'+
+ '<label class="veR">Rang <input type="color" id="veTextColor" value="#ffffff"></label></div>'+
+ '<input type="text" id="veWatermark" class="veIn" placeholder="Upar kone mein naam (watermark) — khaali chor sakte ho">'+
+ '<div class="veLab">🎨 Filter aur rang</div>'+
+ '<div class="veGrid"><select id="veFilter"><option value="none">Filter: koi nahi</option><option value="vivid">Vivid (rang tez)</option><option value="warm">Warm (garam)</option><option value="cool">Cool (thanda)</option><option value="cinema">Cinema</option><option value="bw">Kala safed</option><option value="sepia">Purana (sepia)</option></select></div>'+
+ '<label class="veR">Roshni <input type="range" id="veBright" min="50" max="150" value="100"></label>'+
+ '<label class="veR">Contrast <input type="range" id="veContrast" min="50" max="150" value="100"></label>'+
+ '<label class="veR">Rang gehra <input type="range" id="veSat" min="0" max="200" value="100"></label>'+
+ '<div class="veLab">🔊 Aawaz</div>'+
+ '<label class="veR">Video ki aawaz <input type="range" id="veVol" min="0" max="1.5" step="0.05" value="1"></label>'+
+ '<label class="veR">Music ki aawaz <input type="range" id="veMusicVol" min="0" max="1.5" step="0.05" value="0.5"></label>'+
+ '<label class="veR"><input type="checkbox" id="veMute"> Video ki aawaz band (sirf music)</label>'+
+ '<label class="veR"><input type="checkbox" id="veFade" checked> Shuru/aakhir mein halka fade</label>'+
+ '<div id="veProg" style="display:none;margin:14px 0"><div style="height:10px;background:var(--bubble);border-radius:99px;overflow:hidden"><div id="veProgBar" style="height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#ec4899)"></div></div><p id="veProgTxt" style="font-size:13.5px;color:var(--muted);margin-top:6px"></p></div>'+
+ '<div class="btnRow"><button class="btn primary" id="veExport">🎬 Video export karo (download milega)</button>'+
+ '<button class="btn" id="veCancel" style="display:none">Roko</button>'+
+ '<button class="btn" id="veThumb">🖼 Thumbnail (photo) nikalo</button></div>'+
+ '<p style="font-size:13px;color:var(--muted);line-height:1.6">Export asal waqt leta hai — 30 second ki video ko takreeban 30 second lagenge, page band na karna. File WebM banti hai, YouTube/TikTok/Facebook sab par chalti hai.</p>');
+ const syncTrim=()=>{
+  const c=VE.clips[VE.sel];if(!c||c.type!=="video")return;
+  let s=parseFloat($("veStartN").value)||0,e=parseFloat($("veEndN").value)||c.dur;
+  s=Math.max(0,Math.min(s,c.dur-0.2));e=Math.max(s+0.2,Math.min(e,c.dur));
+  c.start=s;c.end=e;$("veStart").value=s;$("veEnd").value=e;
+  $("veStartN").value=s.toFixed(1);$("veEndN").value=e.toFixed(1);
+  $("vePrev").currentTime=s;veClipList();
+ };
+ $("veStart").oninput=e=>{$("veStartN").value=e.target.value;syncTrim()};
+ $("veEnd").oninput=e=>{$("veEndN").value=e.target.value;syncTrim()};
+ $("veStartN").onchange=syncTrim;$("veEndN").onchange=syncTrim;
+ $("veImgDur").onchange=e=>{const c=VE.clips[VE.sel];if(c)c.dur=Math.max(1,+$("veImgDur").value||3);veClipList()};
+ $("veAdd").onclick=()=>$("veFile").click();
+ $("veFile").onchange=e=>{veAddFiles([...e.target.files]);e.target.value=""};
+ $("veAddMusic").onclick=()=>$("veMusicFile").click();
+ $("veMusicFile").onchange=e=>{veAddFiles([...e.target.files]);e.target.value=""};
+ ["veAspect","veFit","veFilter","veBright","veContrast","veSat","veSpeed"].forEach(id=>$(id).oninput=()=>{vePreviewFx();veClipList()});
+ $("veExport").onclick=veExport;
+ $("veCancel").onclick=()=>{VE.cancel=true};
+ $("veThumb").onclick=()=>{
+  const v=$("vePrev"),c=VE.clips[VE.sel];
+  const src=c&&c.type==="image"?$("vePrevImg"):v;
+  const sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight;
+  if(!sw){toast("Pehle video lagao");return}
+  const[W,H]=veDims();const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  veDraw(cv.getContext("2d"),W,H,src,sw,sh,1);
+  cv.toBlob(b=>{dl("sky-thumbnail.jpg",b);toast("Thumbnail download ho gaya")},"image/jpeg",0.92);
+ };
+ veClipList();veLoadSel();
+ if(files&&files.length)veAddFiles(files);
+}
+/* ---------- audio editor ---------- */
+function wavBlob(buffer){
+ const nCh=Math.min(2,buffer.numberOfChannels),sr=buffer.sampleRate,len=buffer.length*nCh;
+ const ab=new ArrayBuffer(44+len*2),dv=new DataView(ab);
+ const ws=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
+ ws(0,"RIFF");dv.setUint32(4,36+len*2,true);ws(8,"WAVEfmt ");dv.setUint32(16,16,true);
+ dv.setUint16(20,1,true);dv.setUint16(22,nCh,true);dv.setUint32(24,sr,true);
+ dv.setUint32(28,sr*nCh*2,true);dv.setUint16(32,nCh*2,true);dv.setUint16(34,16,true);
+ ws(36,"data");dv.setUint32(40,len*2,true);
+ const chans=[];for(let c=0;c<nCh;c++)chans.push(buffer.getChannelData(c));
+ let o=44;for(let i=0;i<buffer.length;i++)for(let c=0;c<nCh;c++){
+  const s=Math.max(-1,Math.min(1,chans[c][i]));dv.setInt16(o,s*32767,true);o+=2}
+ return new Blob([ab],{type:"audio/wav"});
+}
+let AE={file:null,buf:null};
+function openAudioEditor(file){
+ openPanel("🎵 Audio Editor",
+ '<div class="btnRow"><button class="btn primary" id="aeAdd">＋ Audio / gaana lagao</button><span id="aeName" style="font-size:13px;color:var(--muted)"></span></div>'+
+ '<input type="file" id="aeFile" accept="audio/*,video/*" style="display:none">'+
+ '<audio id="aePrev" controls style="width:100%;margin:8px 0"></audio>'+
+ '<label class="veR">Shuru (sec) <input type="number" id="aeStart" value="0" step="0.5" min="0"></label>'+
+ '<label class="veR">Aakhir (sec, 0 = poora) <input type="number" id="aeEnd" value="0" step="0.5" min="0"></label>'+
+ '<label class="veR">Speed <select id="aeSpeed"><option value="0.75">0.75x</option><option value="1" selected>1x normal</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></label>'+
+ '<label class="veR">Aawaz <input type="range" id="aeVol" min="0" max="2" step="0.05" value="1"></label>'+
+ '<label class="veR"><input type="checkbox" id="aeFade" checked> Shuru/aakhir fade</label>'+
+ '<div class="btnRow"><button class="btn primary" id="aeExport">🎵 Audio export karo (WAV download)</button></div>'+
+ '<p style="font-size:13px;color:var(--muted)">Video file lagao to us ki aawaz nikal ayegi. Ringtone, voice note trim, gaana kaatna — sab yahin.</p>');
+ const load=async f=>{
+  AE.file=f;$("aeName").textContent=f.name;
+  $("aePrev").src=URL.createObjectURL(f);
+  try{const ac=new (window.AudioContext||window.webkitAudioContext)();
+   AE.buf=await ac.decodeAudioData(await f.arrayBuffer());
+   $("aeEnd").value=AE.buf.duration.toFixed(1);
+   toast("Audio tayyar hai: "+veFmt(AE.buf.duration));
+  }catch(e){toast("Ye audio parha nahi gaya")}
+ };
+ $("aeAdd").onclick=()=>$("aeFile").click();
+ $("aeFile").onchange=e=>{if(e.target.files[0])load(e.target.files[0])};
+ $("aeExport").onclick=async()=>{
+  if(!AE.buf){toast("Pehle audio lagao");return}
+  const s=Math.max(0,+$("aeStart").value||0);
+  let e=+$("aeEnd").value||AE.buf.duration;e=Math.min(e,AE.buf.duration);
+  if(e<=s){toast("Aakhir shuru se bara rakho");return}
+  const speed=+$("aeSpeed").value,dur=(e-s)/speed;
+  const off=new OfflineAudioContext(Math.min(2,AE.buf.numberOfChannels),Math.ceil(dur*AE.buf.sampleRate),AE.buf.sampleRate);
+  const src=off.createBufferSource();src.buffer=AE.buf;src.playbackRate.value=speed;
+  const g=off.createGain();g.gain.value=+$("aeVol").value;
+  if($("aeFade").checked){g.gain.setValueAtTime(0,0);g.gain.linearRampToValueAtTime(+$("aeVol").value,0.4);
+   g.gain.setValueAtTime(+$("aeVol").value,Math.max(0.4,dur-0.4));g.gain.linearRampToValueAtTime(0,dur)}
+  src.connect(g);g.connect(off.destination);src.start(0,s,e-s);
+  const out=await off.startRendering();
+  const blob=wavBlob(out);dl("sky-audio.wav",blob);
+  say("**Audio edit ho gaya** — "+veFmt(dur)+", download ho raha hai.",
+   '<audio controls src="'+URL.createObjectURL(blob)+'"></audio>');
+  $("panel").classList.remove("open");
+ };
+ if(file)load(file);
+}
+/* ---------- photo editor ---------- */
+let PE={img:null,name:"photo"};
+function openPhotoEditor(file){
+ openPanel("🖼 Photo Editor",
+ '<div class="btnRow"><button class="btn primary" id="peAdd">＋ Photo lagao</button></div>'+
+ '<input type="file" id="peFile" accept="image/*" style="display:none">'+
+ '<canvas id="peCv" style="width:100%;border-radius:14px;border:1px solid var(--line);background:#000"></canvas>'+
+ '<div class="veGrid"><select id="peFilter"><option value="none">Filter: koi nahi</option><option value="vivid">Vivid</option><option value="warm">Warm</option><option value="cool">Cool</option><option value="cinema">Cinema</option><option value="bw">Kala safed</option><option value="sepia">Purana</option></select>'+
+ '<select id="peCrop"><option value="original">Asal size</option><option value="1:1">Square 1:1</option><option value="9:16">Story/Reel 9:16</option><option value="16:9">Wide 16:9</option><option value="4:5">Post 4:5</option></select></div>'+
+ '<label class="veR">Roshni <input type="range" id="peBright" min="50" max="150" value="100"></label>'+
+ '<label class="veR">Contrast <input type="range" id="peContrast" min="50" max="150" value="100"></label>'+
+ '<label class="veR">Rang <input type="range" id="peSat" min="0" max="200" value="100"></label>'+
+ '<label class="veR">Ghumao <select id="peRot"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>'+
+ '<input type="text" id="peText" class="veIn" placeholder="Photo par text likho (khaali chor sakte ho)">'+
+ '<div class="btnRow"><button class="btn primary" id="peDl">🖼 Photo download karo</button>'+
+ '<button class="btn" id="peToVideo">🎬 Is photo se video banao</button></div>');
+ const draw=()=>{
+  if(!PE.img)return;const cv=$("peCv"),ctx=cv.getContext("2d");
+  const rot=+$("peRot").value,swap=rot===90||rot===270;
+  let W=swap?PE.img.height:PE.img.width,H=swap?PE.img.width:PE.img.height;
+  const crop=$("peCrop").value;
+  if(crop!=="original"){const[a,b]=crop.split(":").map(Number);
+   if(W/H>a/b)W=Math.round(H*a/b);else H=Math.round(W*b/a)}
+  const max=1600,sc=Math.min(1,max/Math.max(W,H));
+  cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);
+  ctx.save();
+  const p=$("peFilter").value;
+  let f="brightness("+$("peBright").value+"%) contrast("+$("peContrast").value+"%) saturate("+$("peSat").value+"%)";
+  if(p==="vivid")f+=" saturate(160%)";if(p==="warm")f+=" sepia(35%) saturate(130%)";
+  if(p==="cool")f+=" hue-rotate(15deg)";if(p==="bw")f+=" grayscale(100%)";
+  if(p==="sepia")f+=" sepia(75%)";if(p==="cinema")f+=" contrast(118%) saturate(82%)";
+  try{ctx.filter=f}catch(e){}
+  ctx.translate(cv.width/2,cv.height/2);ctx.rotate(rot*Math.PI/180);
+  const dw=(swap?cv.height:cv.width),dh=(swap?cv.width:cv.height);
+  const s2=Math.max(dw/PE.img.width,dh/PE.img.height);
+  ctx.drawImage(PE.img,-PE.img.width*s2/2,-PE.img.height*s2/2,PE.img.width*s2,PE.img.height*s2);
+  ctx.restore();
+  const txt=$("peText").value.trim();
+  if(txt){const size=Math.round(cv.width*0.055);ctx.font="800 "+size+"px sans-serif";ctx.textAlign="center";
+   const tw=ctx.measureText(txt).width;
+   ctx.fillStyle="rgba(0,0,0,.55)";ctx.beginPath();
+   const bx=(cv.width-tw)/2-16,by=cv.height-size*1.9;
+   ctx.roundRect?ctx.roundRect(bx,by,tw+32,size*1.3,14):ctx.rect(bx,by,tw+32,size*1.3);ctx.fill();
+   ctx.fillStyle="#fff";ctx.fillText(txt,cv.width/2,cv.height-size*0.95)}
+ };
+ const load=f=>{PE.name=f.name;const im=new Image();im.onload=()=>{PE.img=im;draw()};
+  im.src=URL.createObjectURL(f)};
+ $("peAdd").onclick=()=>$("peFile").click();
+ $("peFile").onchange=e=>{if(e.target.files[0])load(e.target.files[0])};
+ ["peFilter","peCrop","peBright","peContrast","peSat","peRot","peText"].forEach(id=>$(id).oninput=draw);
+ $("peDl").onclick=()=>{if(!PE.img){toast("Pehle photo lagao");return}
+  $("peCv").toBlob(b=>{dl("sky-photo.jpg",b);toast("Photo download ho gayi")},"image/jpeg",0.92)};
+ $("peToVideo").onclick=()=>{if(!PE.file){toast("Pehle photo lagao");return}openVideoEditor([PE.file])};
+ const origLoad=load;
+ $("peFile").onchange=e=>{if(e.target.files[0]){PE.file=e.target.files[0];origLoad(PE.file)}};
+ if(file){PE.file=file;load(file)}
+}
+
 /* ---------- voice ---------- */
 function speak(text){
  if(!settings.voice||!window.speechSynthesis)return;
@@ -1047,7 +1486,7 @@ function setMode(m){mode=m;$("modelName").textContent=MODES[m]||"Sky Instant";
  webOn=(m==="research");thinkOn=["reasoning","bara"].includes(m);
  $("webPill").classList.toggle("on",webOn);$("thinkPill").classList.toggle("on",thinkOn)}
 /* ---------- shuruaat ---------- */
-const PILLS=[["🖼","Create image","image generate kar do: "],["✍️","Write or edit","Mere liye likho: "],["🔎","Look something up","research karo: "],["💻","Code","Code likho: "],["📋","Make a plan","kaam karo: "],["🎬","Video","video banao: "],["🌐","Website","website banao: "],["⋯","More","sky kya kar sakta hai"]];
+const PILLS=[["🖼","Create image","image generate kar do: "],["✍️","Write or edit","Mere liye likho: "],["🔎","Look something up","research karo: "],["💻","Code","Code likho: "],["📋","Make a plan","kaam karo: "],["🎬","Video","video banao: "],["✂️","Video edit","video edit karo"],["🌐","Website","website banao: "],["⋯","More","sky kya kar sakta hai"]];
 $("pills").innerHTML=PILLS.map(p=>'<button class="pill" data-q="'+esc(p[2])+'">'+p[0]+" "+p[1]+"</button>").join("");
 $("pills").querySelectorAll(".pill").forEach(b=>b.onclick=()=>{
  const q=b.dataset.q;
@@ -1080,6 +1519,9 @@ $("plusBtn").onclick=e=>menu(e.currentTarget,[
  {label:"Photo / file lagao",ic:"📎",sub:"PDF, Word, Excel, photo, audio, video",fn:()=>$("fileIn").click()},
  {label:"Create image",ic:"🖼",fn:()=>{$("input").value="image generate kar do: ";$("input").focus();autoGrow()}},
  {label:"Video banao",ic:"🎬",fn:()=>{$("input").value="video banao: ";$("input").focus();autoGrow()}},
+ {label:"Video edit karo",ic:"✂️",sub:"Trim, jodna, text, filter, music, export",fn:()=>{pushMsg("user","Video edit karo");openVideoEditor()}},
+ {label:"Audio edit karo",ic:"🎵",sub:"Kaato, ringtone, aawaz nikalo",fn:()=>{pushMsg("user","Audio edit karo");openAudioEditor()}},
+ {label:"Photo edit karo",ic:"🖼",sub:"Filter, crop, text",fn:()=>{pushMsg("user","Photo edit karo");openPhotoEditor()}},
  {label:"Website banao",ic:"🌐",fn:()=>{$("input").value="website banao: ";$("input").focus();autoGrow()}},
  {label:"Deep research",ic:"🔎",fn:()=>{setMode("research");$("input").value="research karo: ";$("input").focus();autoGrow()}},
  {label:"Web search",ic:"🌐",fn:()=>{webOn=!webOn;$("webPill").classList.toggle("on",webOn);toast(webOn?"Web on hai":"Web off hai")}},
@@ -1129,6 +1571,9 @@ $("input").addEventListener("input",e=>{
   menu($("comp"),[
    {label:"/image — tasveer banao",fn:()=>{$("input").value="image generate kar do: ";$("input").focus()}},
    {label:"/video — video banao",fn:()=>{$("input").value="video banao: ";$("input").focus()}},
+   {label:"/edit — video editor kholo",fn:()=>sendText("video edit karo")},
+   {label:"/audio — audio editor kholo",fn:()=>sendText("audio edit karo")},
+   {label:"/photo — photo editor kholo",fn:()=>sendText("photo edit karo")},
    {label:"/website — website banao",fn:()=>{$("input").value="website banao: ";$("input").focus()}},
    {label:"/research — research karo",fn:()=>{$("input").value="research karo: ";$("input").focus()}},
    {label:"/apps — apps kholo",fn:()=>sendText("apps kholo")},
@@ -1157,7 +1602,7 @@ applySettings();
 if(activeId&&!curChat())activeId=null;
 renderAll();autoGrow();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
-window.__sky30={version:"v30 EK SCREEN",answer:answer,brain:brain,calcAnswer:calcAnswer,routesFor:routesFor,md:md,siteHtml:siteHtml,parsePairs:parsePairs};
+window.__sky31={version:"v31 SAB KUCH",openVideoEditor:openVideoEditor,openAudioEditor:openAudioEditor,openPhotoEditor:openPhotoEditor,VE:VE,answer:answer,brain:brain,calcAnswer:calcAnswer,routesFor:routesFor,md:md,siteHtml:siteHtml,parsePairs:parsePairs};
 </script>
 </body>
 </html>
