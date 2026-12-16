@@ -1,14 +1,24 @@
-# Sky — Mera Apna System
+# Sky — Bolo, Kaam Ho Jayega
 
-Ek hi agent, mobile + PC + iPhone. Chat se kaam: site kholna, search, note, task,
-timer, reminder, hisaab, mausam, dollar rate, paisa ledger, tools aur sawalon ke
-jawab (muft AI dimagh, bina key). Roman Urdu mein baat karti hai, bol kar bhi.
+Muft Roman Urdu AI agent, mobile + PC + iPhone. Bolo ya likho — Jay sirf jawab
+nahi deti, khud kaam karti hai: sawal ke jawab, likhai, site kholna, search,
+note, task, timer, reminder, hisaab, mausam, dollar rate, paisa ledger aur
+roz ke 18 tools.
 
-**Live:** https://khanbaba123326-maker.github.io/Sky/
+**Live (v15 abhi):** https://khanbaba123326-maker.github.io/Sky/
+**v18 GODMODE publish-ready hai, abhi publish nahi kiya gaya.**
+
+## GODMODE Sky ke andar
+Neeche wale nav mein **◆ Godmode** button hai (ya chat mein bolo "GODMODE kholo").
+Andar: zinda core, 6 mode (Godmode, Reasoning, Research, Code, Business,
+Personal — mode chat ke dimagh par asar karta hai), 8 agents (tap karo, kaam
+isi chat mein shuru), Cognitive Mesh blueprint ke 9 hisse, PKR 10 billion
+budget ka interactive hisaab, 36 mahine ka roadmap aur 90 din prototype
+checklist.
 
 ## Kaise chalao
-Link kholo, bas. Mobile par browser menu se "Add to Home Screen" kar lo to app ban jayega.
-Mic ke liye Chrome + mic ijazat chahiye. Data sirf apne device mein rehta hai.
+Link kholo, bas. Mobile par browser menu se "Add to Home Screen" kar lo to app
+ban jayega. Mic ke liye Chrome + mic ijazat chahiye.
 
 ## Misal hukum
 - YouTube kholo / Daraz par jacket search karo
@@ -20,12 +30,16 @@ Mic ke liye Chrome + mic ijazat chahiye. Data sirf apne device mein rehta hai.
 - Yaad rakho … / Kya yaad hai?
 - Koi bhi sawal poochho, photo laga kar bhi
 
+## Privacy
+Task, note, hisaab aur chat sirf tumhare device mein rehte hain. Sawal ka
+jawab dene ke liye sawal muft AI tak jata hai — password, CNIC, bank ya card
+ki baat chat mein kabhi na likhna.
+
 ## PC Control
-`pc/` folder mein Jay PC Tez hai — Windows laptop par aawaz se app kholna, click,
-likhna, multi-step kaam. `install-windows.bat` ek dafa, phir `run.bat`.
+`pc/` folder mein Jay PC Tez hai — Windows laptop par aawaz se app kholna,
+click, likhna, multi-step kaam. `install-windows.bat` ek dafa, phir `run.bat`.
 
 ## Sachi baat
 Sky browser ke andar chalta hai; poore PC ke program khud click karna PC system
 ka kaam hai jo laptop par chalta hai. Muft AI ki kabhi limit aa sakti hai —
 Setting mein apni free Gemini key lagane se jawab aur tez ho jata hai.
-Password/CNIC/bank ki baat chat mein kabhi na likhna.
