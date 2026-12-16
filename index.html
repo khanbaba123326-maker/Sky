@@ -18,9 +18,10 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 8
 main{max-width:1100px;margin:auto;padding:16px 16px 104px}
 .screen{display:none}.screen.on{display:block;animation:up .35s ease both}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero{display:grid;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;overflow:hidden}
-@media(min-width:820px){.hero{grid-template-columns:340px 1fr;padding:24px}}
-.stage{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/4.4;background:#000;cursor:pointer}
+.hero{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:14px;overflow:hidden}
+@media(min-width:820px){.hero{grid-template-columns:250px 1fr;padding:18px}}
+.stage{position:relative;border-radius:20px;overflow:hidden;height:205px;background:#000;cursor:pointer}
+@media(min-width:820px){.stage{height:250px}}
 .stage img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;animation:breathe 4.5s ease-in-out infinite;transition:transform .25s ease}
 @keyframes breathe{0%,100%{scale:1.02}50%{scale:1.055}}
 .stage .shade{position:absolute;inset:auto 0 0 0;padding:38px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff}
@@ -32,13 +33,13 @@ main{max-width:1100px;margin:auto;padding:16px 16px 104px}
 .wave.live i{animation:wv .7s ease-in-out infinite alternate}
 .wave i:nth-child(2n){animation-delay:.12s}.wave i:nth-child(3n){animation-delay:.24s}.wave i:nth-child(4n){animation-delay:.36s}
 @keyframes wv{from{height:5px}to{height:21px}}
-.hero h1{margin:2px 0 6px;font-size:clamp(26px,4.5vw,40px);line-height:1.15}
+.hero h1{margin:2px 0 6px;font-size:clamp(22px,4.5vw,34px);line-height:1.15}
 .hero p{margin:0;color:var(--mut);line-height:1.55}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips{display:flex;gap:8px;padding:10px 12px 4px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}
 .chip{border:1px solid var(--line);background:var(--card2);color:var(--txt);padding:9px 13px;border-radius:99px;cursor:pointer;font-size:14px}
 .chip:active{transform:scale(.96)}
-.chatbox{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden}
-.msgs{height:min(46dvh,430px);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.chatbox{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:26px}
+.msgs{height:min(36dvh,380px);min-height:180px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:82%;padding:11px 14px;border-radius:18px;line-height:1.5;font-size:15.5px;white-space:pre-wrap;word-break:break-word;animation:up .25s ease both}
 .msg.me{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:6px}
 .msg.jay{align-self:flex-start;background:var(--card2);border-bottom-left-radius:6px}
@@ -46,7 +47,11 @@ main{max-width:1100px;margin:auto;padding:16px 16px 104px}
 .typing{display:flex;gap:5px;padding:13px 16px}.typing i{width:8px;height:8px;border-radius:50%;background:var(--mut);animation:tp 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes tp{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
-.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.composerwrap{position:sticky;bottom:62px;background:var(--card);border-radius:0 0 26px 26px;z-index:40;border-top:1px solid var(--line)}
+.composer{display:flex;gap:8px;padding:8px 12px 12px}
+.actbtn{display:inline-block;margin-top:9px;background:var(--acc);color:#fff!important;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:14px;font-size:15px}
+#timerBar{display:none;margin-top:12px;background:var(--card);border:1px solid var(--ok);border-radius:18px;padding:13px 16px;font-weight:700;align-items:center;gap:10px}
+#timerBar.on{display:flex}#timerBar button{margin-left:auto}
 .composer input{flex:1;min-width:0;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:16px;outline:none}
 .btn{border:none;background:var(--acc);color:#fff;padding:13px 18px;border-radius:16px;font-size:15px;font-weight:700;cursor:pointer}
 .btn:active{transform:scale(.96)}.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
@@ -62,7 +67,7 @@ main{max-width:1100px;margin:auto;padding:16px 16px 104px}
 .tile .ini{width:26px;height:26px;border-radius:7px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
 h2.sec{margin:22px 0 4px;font-size:21px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:110px}
-input,select,textarea{width:100%;padding:12px 13px;border-radius:13px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:15px;outline:none;margin:4px 0}
+input,select,textarea{width:100%;padding:12px 13px;border-radius:13px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:16px;outline:none;margin:4px 0}
 label{font-size:13px;color:var(--mut)}
 .out{margin-top:10px;font-size:16px;line-height:1.55;word-break:break-word}
 .big{font-size:38px;font-weight:800;text-align:center;padding:8px 0}
@@ -85,7 +90,7 @@ nav button.on{color:var(--acc)}
 .sheet h3{margin:0 0 12px;font-size:19px}
 .search{margin-top:14px}
 </style></head><body>
-<header><div class="hwrap"><div class="logo">Sky<span>.</span></div>
+<header><div class="hwrap"><div class="logo">Sky<span>.</span> <small style="font-size:12px;color:var(--mut);font-weight:700">v10</small></div>
 <div class="hclock"><b id="clock">--:--</b><small id="dateLine"></small></div>
 <button class="iconbtn" id="ttsBtn" title="Aawaz on/off">🔊</button>
 <button class="iconbtn" id="themeBtn" title="Rang badlo">◐</button></div></header>
@@ -99,13 +104,15 @@ nav button.on{color:var(--acc)}
    <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   </div>
   <div><h1 id="greet">Assalam-o-Alaikum</h1>
-  <p>Main Jay hoon. Chat mein bolo ya likho — main khud kaam kar dungi: site kholna, search, note, task, timer, hisaab, mausam, paisa. Google tabhi khulega jab tum khud kaho ge.</p>
-  <div class="chips" id="chips"></div></div>
+  <p>Chat mein bolo ya likho — main khud kaam kar dungi. Jay ki tasveer dabao to main sunungi. Google tabhi khulega jab tum khud kaho ge.</p>
+  </div>
  </div>
+ <div id="timerBar"><span id="timerTxt"></span><button class="btn ghost" onclick="stopTimer()">Band karo</button></div>
  <div class="chatbox"><div class="msgs" id="msgs"></div>
+ <div class="composerwrap"><div class="chips" id="chips"></div>
  <div class="composer"><button class="btn mic" id="micBtn" title="Bol kar kaho">🎤</button>
  <input id="chatIn" placeholder="Jay ko likho… maslan: hello" autocomplete="off">
- <button class="btn" id="sendBtn">Bhejo</button></div></div>
+ <button class="btn" id="sendBtn">Bhejo</button></div></div></div>
 </section>
 <section class="screen" id="scr-work"><h2 class="sec">Kaam</h2>
  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
@@ -160,13 +167,13 @@ function speak(text){if(!ttsOn||!('speechSynthesis'in window))return;speechSynth
 const u=new SpeechSynthesisUtterance(text.replace(/[*_#]/g,''));u.lang='ur-PK';u.rate=1;
 const v=speechSynthesis.getVoices().find(v=>/ur|hi/i.test(v.lang));if(v)u.voice=v;
 u.onstart=()=>setStatus('Bol rahi hai',true);u.onend=u.onerror=()=>setStatus('Tayyar hai — bolo ya likho',false);
-speechSynthesis.speak(u)}
+try{speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u)}
 /* character: ungli/cursor ki taraf halka jhukao */
 const stage=$('stage'),jayImg=$('jayImg');
 stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
 jayImg.style.transform=`translate(${x*10}px,${y*7}px) rotate(${x*1.6}deg)`});
 stage.addEventListener('pointerleave',()=>jayImg.style.transform='');
-stage.onclick=()=>{$('chatIn').focus();jaySay('Ji, bolo — kya kaam karna hai?',true)};
+stage.onclick=()=>{startMic()};
 /* nav */
 const NAV=[['home','Ghar','M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10'],['work','Kaam','M4 6h16M4 12h16M4 18h10'],['money','Paisa','M3 7h18v10H3zM16 12h.01'],['tools','Tools','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],['set','Setting','M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2']];
 $('nav').innerHTML=NAV.map(n=>`<button data-scr="${n[0]}" class="${n[0]==='home'?'on':''}"><svg viewBox="0 0 24 24"><path d="${n[2]}"/></svg>${n[1]}</button>`).join('');
@@ -174,16 +181,16 @@ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset
 function show(s){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id==='scr-'+s));
 document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.scr===s));window.scrollTo({top:0,behavior:'smooth'})}
 /* sites */
-const SITES=[['WhatsApp','https://web.whatsapp.com'],['YouTube','https://youtube.com'],['Gmail','https://mail.google.com'],['Google Drive','https://drive.google.com'],['ChatGPT','https://chatgpt.com'],['Gemini','https://gemini.google.com'],['Claude','https://claude.ai'],['GitHub','https://github.com'],['Daraz','https://www.daraz.pk'],['Amazon','https://www.amazon.com'],['eBay','https://www.ebay.com'],['Shopify','https://www.shopify.com'],['Facebook','https://facebook.com'],['Instagram','https://instagram.com'],['TikTok','https://www.tiktok.com'],['X','https://x.com'],['Maps','https://maps.google.com'],['Translate','https://translate.google.com'],['Canva','https://www.canva.com'],['Foodpanda','https://www.foodpanda.pk'],['Easypaisa','https://easypaisa.com.pk'],['JazzCash','https://www.jazzcash.com.pk'],['OLX','https://www.olx.com.pk'],['Fiverr','https://www.fiverr.com'],['Upwork','https://www.upwork.com'],['Wikipedia','https://en.wikipedia.org'],['BBC Urdu','https://www.bbc.com/urdu'],['Dawn','https://www.dawn.com'],['Weather','https://www.windy.com'],['Netflix','https://www.netflix.com']];
+const SITES=[['Google','https://www.google.com'],['WhatsApp','https://web.whatsapp.com'],['YouTube','https://youtube.com'],['Gmail','https://mail.google.com'],['Google Drive','https://drive.google.com'],['ChatGPT','https://chatgpt.com'],['Gemini','https://gemini.google.com'],['Claude','https://claude.ai'],['GitHub','https://github.com'],['Daraz','https://www.daraz.pk'],['Amazon','https://www.amazon.com'],['eBay','https://www.ebay.com'],['Shopify','https://www.shopify.com'],['Facebook','https://facebook.com'],['Instagram','https://instagram.com'],['TikTok','https://www.tiktok.com'],['X','https://x.com'],['Maps','https://maps.google.com'],['Translate','https://translate.google.com'],['Canva','https://www.canva.com'],['Foodpanda','https://www.foodpanda.pk'],['Easypaisa','https://easypaisa.com.pk'],['JazzCash','https://www.jazzcash.com.pk'],['OLX','https://www.olx.com.pk'],['Fiverr','https://www.fiverr.com'],['Upwork','https://www.upwork.com'],['Wikipedia','https://en.wikipedia.org'],['BBC Urdu','https://www.bbc.com/urdu'],['Dawn','https://www.dawn.com'],['Weather','https://www.windy.com'],['Netflix','https://www.netflix.com']];
 $('siteGrid').innerHTML=SITES.map(s=>{const d=new URL(s[1]).hostname;
 return `<button class="tile" onclick="window.open('${s[1]}','_blank')"><img src="https://www.google.com/s2/favicons?domain=${d}&sz=64" alt="" onerror="this.outerHTML='<span class=ini>${s[0][0]}</span>'">${s[0]}</button>`}).join('');
 /* chat */
 let chat=store.get('chat',[]);
-function renderChat(){$('msgs').innerHTML=chat.map(m=>`<div class="msg ${m.who}">${esc(m.text)}<small>${m.time}</small></div>`).join('');
+function renderChat(){$('msgs').innerHTML=chat.map(m=>`<div class="msg ${m.who}">${esc(m.text)}${m.link?`<br><a class="actbtn" href="${esc(m.link.url)}" target="_blank" rel="noopener">${esc(m.link.label)} ↗</a>`:''}<small>${m.time}</small></div>`).join('');
 $('msgs').scrollTop=$('msgs').scrollHeight}
-function pushMsg(who,text){chat.push({who,text,time:new Date().toLocaleTimeString('en-PK',{hour:'numeric',minute:'2-digit'})});
+function pushMsg(who,text,link){chat.push({who,text,link:link||null,time:new Date().toLocaleTimeString('en-PK',{hour:'numeric',minute:'2-digit'})});
 if(chat.length>200)chat=chat.slice(-200);store.set('chat',chat);renderChat()}
-function jaySay(text,talk){pushMsg('jay',text);if(talk!==false)speak(text)}
+function jaySay(text,talk,link){pushMsg('jay',text,link);if(talk!==false)speak(text)}
 function clearChat(){chat=[];store.set('chat',chat);renderChat();jaySay('Chat saaf kar di. Bolo, kya kaam hai?',false)}
 if(!chat.length)pushMsg('jay','Assalam-o-Alaikum! Main Jay hoon. Bolo ya likho — main khud kaam kar dungi.');
 else renderChat();
@@ -191,28 +198,69 @@ const CHIPS=['Hello','YouTube kholo','Daraz par jacket search karo','Note banao 
 $('chips').innerHTML=CHIPS.map(c=>`<button class="chip" onclick="sendChat('${c}')">${c}</button>`).join('');
 $('sendBtn').onclick=()=>sendChat($('chatIn').value);
 $('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat($('chatIn').value)});
-function sendChat(text){text=(text||'').trim();if(!text)return;$('chatIn').value='';pushMsg('me',text);
+function sendChat(text,fromVoice){text=(text||'').trim();if(!text)return;$('chatIn').value='';pushMsg('me',text);
+const url=intentUrl(text);let opened=false;
+if(url&&!fromVoice){const w=window.open(url,'_blank');opened=!!w}
 const t=document.createElement('div');t.className='msg jay typing';t.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(t);
 $('msgs').scrollTop=$('msgs').scrollHeight;setStatus('Soch rahi hai…',true);
-setTimeout(async()=>{t.remove();setStatus('Tayyar hai — bolo ya likho',false);await brain(text)},450)}
+setTimeout(async()=>{t.remove();setStatus('Tayyar hai — bolo ya likho',false);await brain(text,url,opened)},350)}
 /* mic */
 let rec=null,listening=false;
-$('micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){toast('Is browser mein aawaz se likhna nahi chalta — Chrome use karo');return}
-if(listening){rec.stop();return}
-rec=new SR();rec.lang='ur-PK';rec.interimResults=true;
-rec.onstart=()=>{listening=true;$('micBtn').classList.add('rec');setStatus('Sun rahi hai… bolo',true)};
+function startMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){jaySay('Is browser mein bol kar kaam nahi hota. Chrome mein kholo, ya neeche likh kar bhejo — likhne se sab kaam hoga.');$('chatIn').focus();return}
+if(listening){try{rec.stop()}catch(e){}return}
+try{rec=new SR()}catch(e){jaySay('Mic shuru nahi ho saka. Neeche likh kar bhejo.');return}
+rec.lang='ur-PK';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+let gotFinal=false;
+rec.onstart=()=>{listening=true;$('micBtn').classList.add('rec');setStatus('Sun rahi hai… bolo',true);toast('Bolo, main sun rahi hoon')};
 rec.onresult=e=>{let s='';for(const r of e.results)s+=r[0].transcript;$('chatIn').value=s;
-if(e.results[e.results.length-1].isFinal)sendChat(s)};
-rec.onend=rec.onerror=()=>{listening=false;$('micBtn').classList.remove('rec');setStatus('Tayyar hai — bolo ya likho',false)};
-rec.start()};
+if(e.results[e.results.length-1].isFinal&&s.trim()){gotFinal=true;sendChat(s,true)}};
+rec.onerror=e=>{listening=false;$('micBtn').classList.remove('rec');setStatus('Tayyar hai — bolo ya likho',false);
+const msgs={'not-allowed':'Mic ki ijazat nahi mili. Browser mein mic Allow karo, phir dobara dabao.','service-not-allowed':'Mic ki ijazat nahi mili. Browser mein mic Allow karo.','no-speech':'Aawaz nahi aayi. Mic ke qareeb bol kar dobara try karo.','audio-capture':'Mic nahi mila. Headphone/mic check karo.','network':'Aawaz pehchanne ke liye internet chahiye. Internet on karke dobara bolo.','language-not-supported':'Urdu aawaz is device par nahi chalti. Neeche likh kar bhejo.'};
+if(e.error!=='aborted')jaySay(msgs[e.error]||'Aawaz samajh nahi aayi. Dobara bolo ya likh kar bhejo.')};
+rec.onend=()=>{listening=false;$('micBtn').classList.remove('rec');if(!gotFinal)setStatus('Tayyar hai — bolo ya likho',false)};
+try{rec.start()}catch(e){jaySay('Mic shuru nahi ho saka. Dobara dabao.')}}
+$('micBtn').onclick=startMic;
 /* ===== dimagh: khud jawab, Google sirf jab khud kaho ===== */
 const has=(s,...ws)=>ws.some(w=>s.includes(w));
-async function brain(raw){
- const s=' '+raw.toLowerCase().replace(/[؟?!.,]/g,' ')+' ';
- const done=t=>jaySay(t);
- /* salaam / hello — Google NAHI */
- if(/^\s*(hello|hi|hey|salam|assalam|aoa|adaab|namaste)\b/.test(raw.toLowerCase())||has(s,' assalam ',' salaam '))
+/* Urdu/Hindi script aur Urdu adad ko Roman mein badlo — mic Urdu mein likhta hai */
+function normalize(raw){
+ let t=' '+String(raw)+' ';
+ const map={'یوٹیوب':'youtube','واٹس ایپ':'whatsapp','واٹسایپ':'whatsapp','گوگل':'google','داراز':'daraz','فیس بک':'facebook','انسٹاگرام':'instagram','ٹک ٹاک':'tiktok','جی میل':'gmail','کھولو':'kholo','کھول':'kholo','چلاؤ':'chalao','تلاش':'search','سرچ':'search','ڈھونڈو':'search karo','نوٹ':'note','بناؤ':'banao','لکھو':'likho','ٹائمر':'timer','منٹ':'minute','سیکنڈ':'second','گھنٹہ':'ghanta','موسم':'mausam','پیسہ':'paisa','پیسے':'paise','کتنا':'kitna','کتنے':'kitne','ہیلو':'hello','سلام':'salaam','السلام':'assalam','وعلیکم':'waalaikum','شکریہ':'shukriya','کیسی':'kaisi','کیسے':'kaise','ہو':'ho','جمع':'plus','منفی':'minus','ضرب':'zarb','تقسیم':'taqseem','کام':'task','یاد':'yaad','دلاؤ':'dilao','لگاؤ':'lagao','پر':'par','میں':'mein','کرو':'karo','ہوا':'hua','بچا':'bacha','ڈالر':'dollar','ریٹ':'rate','خرچہ':'kharcha','آمدنی':'aamdani',
+ 'यूट्यूब':'youtube','व्हाट्सएप':'whatsapp','व्हाट्सऐप':'whatsapp','गूगल':'google','दाराज':'daraz','फेसबुक':'facebook','इंस्टाग्राम':'instagram','टिकटॉक':'tiktok','खोलो':'kholo','खोल':'kholo','चलाओ':'chalao','खोजो':'search karo','सर्च':'search','नोट':'note','बनाओ':'banao','लिखो':'likho','टाइमर':'timer','मिनट':'minute','मौसम':'mausam','पैसा':'paisa','पैसे':'paise','कितना':'kitna','कितने':'kitne','हैलो':'hello','हेलो':'hello','नमस्ते':'salaam','सलाम':'salaam','शुक्रिया':'shukriya','कैसी':'kaisi','कैसे':'kaise','जमा':'plus','काम':'task','याद':'yaad','लगाओ':'lagao','पर':'par','में':'mein','करो':'karo','हुआ':'hua','बचा':'bacha','डॉलर':'dollar'};
+ for(const k of Object.keys(map).sort((a,b)=>b.length-a.length))t=t.split(k).join(' '+map[k]+' ');
+ t=t.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d));
+ return t.replace(/\s+/g,' ').trim();
+}
+function findSite(s){return [...SITES].sort((a,b)=>b[0].length-a[0].length)
+ .find(x=>s.includes(' '+x[0].toLowerCase())||s.includes(x[0].toLowerCase()+' '))}
+/* site/search ka URL — chat bhejte waqt hi khulta hai taake popup block na ho */
+function intentUrl(raw){
+ const n=normalize(raw),s=' '+n.toLowerCase()+' ';
+ const site=findSite(s);
+ if(site&&(has(s,'kholo','khol','open','chalao','par jao','search'))){
+   const q=n.match(/(?:par|pe|mein)\s+(.+?)\s+search/i)||n.match(/search\s+(?:karo\s+)?(.+)/i);
+   if(q&&has(s,'search'))return searchUrl(site[0],q[1].replace(/\s*karo\s*$/i,''));
+   return site[1]}
+ let m;
+ if(m=n.match(/(?:google par|google pe)\s+(.+?)(?:\s+search karo)?$/i))
+   return 'https://www.google.com/search?q='+encodeURIComponent(m[1]);
+ if(m=n.match(/(.+?)\s+search karo/i))
+   return 'https://www.google.com/search?q='+encodeURIComponent(m[1]);
+ return null;
+}
+async function brain(raw,url,opened){
+ const n=normalize(raw);
+ const s=' '+n.toLowerCase().replace(/[؟?!.,]/g,' ')+' ';
+ const done=(t,link)=>jaySay(t,true,link);
+ const site=findSite(s);
+ /* site/search pehle — "hello youtube kholo" par bhi kaam ho */
+ if(url&&(site||has(s,'search'))){
+   const label=site?site[0]+(has(s,'search')?' search':' kholo'):'Search kholo';
+   if(opened)return done((site?site[0]:'Search')+(has(s,'search')?' par search kar diya':' khol diya')+'. Wapas aana ho to Sky wala tab kholo.',{url,label:'Dobara kholo'});
+   return done('Tayyar hai — neeche wala button dabao, '+(site?site[0]:'search')+' khul jayega.',{url,label});
+ }
+ if(/^\s*(hello|hi|hey|salaam|assalam|aoa|adaab|namaste)\b/.test(n.toLowerCase())||has(s,' assalam ',' salaam '))
    return done('Wa-Alaikum-Salaam! Main Jay, hazir hoon. Bolo, aaj kya kaam karna hai?');
  if(has(s,'kaisi ho','kesi ho','kya haal','kaise ho'))return done('Main bilkul theek hoon, shukriya! Tum sunao, kya kaam karna hai?');
  if(has(s,'tum kaun','tum kon','apna naam','tumhara naam'))return done('Main Jay hoon — tumhari apni Sky assistant. Chat mein bolo, main khud kaam kar deti hoon.');
@@ -222,44 +270,31 @@ async function brain(raw){
  if(has(s,'mazak','joke','hansao'))return done('Teacher: "Homework kyun nahi kiya?"\nStudent: "Sir, bijli gayi thi."\nTeacher: "To mombatti jala lete."\nStudent: "Sir, maachis mandir mein thi."\nTeacher: "Mandir kyun gaye thay?"\nStudent: "Sir, dua karne ke bijli aa jaye!"');
  if(has(s,'paisa kamana','paise kamana','income','rozgar'))return done('Paisa kamane ke liye sab se pehle ek hunar pakka karo — store manage karna, video upload, ya design. Main tumhare task, note aur hisaab sambhal dungi, tum kaam par dhyaan do. Bolo, aaj ka pehla task kya likhun?');
  if(has(s,'time kya','waqt kya','kitne baje'))return done('Abhi '+new Date().toLocaleTimeString('en-PK',{hour:'numeric',minute:'2-digit'})+' baje hain, '+new Date().toLocaleDateString('en-PK',{weekday:'long',day:'numeric',month:'long'})+'.');
- /* hisaab */
- const math=raw.replace(/kitna hua|kitne hue|hisaab|=/gi,'').trim();
+ /* hisaab — lafzon wala bhi: 500 plus 250 */
+ let math=n.replace(/kitna hua|kitne hue|hisaab|=/gi,'')
+   .replace(/\bplus\b|\bjama\b/gi,'+').replace(/\bminus\b|\bmanfi\b/gi,'-')
+   .replace(/\bzarb\b|\bmultiply\b/gi,'*').replace(/\btaqseem\b|\bdivide\b/gi,'/').trim();
  if(/^[\d\s+\-*/().%]+$/.test(math)&&/\d/.test(math)&&/[+\-*/]/.test(math)){
    try{const v=Function('"use strict";return('+math.replace(/%/g,'/100')+')')();
    if(isFinite(v))return done(math+' = '+(Math.round(v*100)/100).toLocaleString('en-PK'))}catch(e){}}
  /* note / task / reminder / timer */
  let m;
- if(m=raw.match(/note (?:banao|likho|add karo)\s+(.+)/i)){addNote(m[1]);return done('Note save kar diya: "'+m[1]+'"')}
- if(m=raw.match(/task (?:add karo|banao|likho)\s+(.+)/i)){addTask(m[1]);return done('Task add kar diya: "'+m[1]+'"')}
- if(m=s.match(/(\d+)\s*(minute|min|second|sec|ghanta|hour)/)&&has(s,'timer','yaad','reminder')){
+ if(m=n.match(/note (?:banao|likho|add karo)\s+(.+)/i)){addNote(m[1]);return done('Note save kar diya: "'+m[1]+'"')}
+ if(m=n.match(/task (?:add karo|banao|likho)\s+(.+)/i)){addTask(m[1]);return done('Task add kar diya: "'+m[1]+'"')}
+ if((m=s.match(/(\d+)\s*(minute|min|second|sec|ghanta|hour)/))&&has(s,'timer','yaad','reminder')){
    let mins=+m[1];if(/second|sec/.test(m[2]))mins=mins/60;if(/ghanta|hour/.test(m[2]))mins*=60;
-   startTimer(mins);return done(m[1]+' '+m[2]+' ka timer laga diya. Waqt poora hone par main bata dungi.')}
+   startTimer(mins);return done(m[1]+' '+m[2]+' ka timer laga diya. Upar gin-ti chal rahi hai, waqt poora hone par main bata dungi.')}
  /* paisa */
  if(has(s,'paisa kitna','balance','kitna bacha')){const b=moneyBalance();
    return done('Tumhara baaki paisa: '+fmt(b.balance)+'\nAamdani kul: '+fmt(b.inc)+' — Kharcha kul: '+fmt(b.exp))}
- if(m=raw.match(/(?:aamdani|income)\s*(\d[\d,]*)\s*(.*)/i)){addMoney(1,+m[1].replace(/,/g,''),m[2]||'Aamdani');return done('Aamdani add kar di: '+fmt(+m[1].replace(/,/g,'')))}
- if(m=raw.match(/(?:kharcha|expense)\s*(\d[\d,]*)\s*(.*)/i)){addMoney(-1,+m[1].replace(/,/g,''),m[2]||'Kharcha');return done('Kharcha add kar diya: '+fmt(+m[1].replace(/,/g,'')))}
- /* mausam — khud check */
+ if(m=n.match(/(?:aamdani|income)\s*(\d[\d,]*)\s*(.*)/i)){addMoney(1,+m[1].replace(/,/g,''),m[2]||'Aamdani');return done('Aamdani add kar di: '+fmt(+m[1].replace(/,/g,'')))}
+ if(m=n.match(/(?:kharcha|expense)\s*(\d[\d,]*)\s*(.*)/i)){addMoney(-1,+m[1].replace(/,/g,''),m[2]||'Kharcha');return done('Kharcha add kar diya: '+fmt(+m[1].replace(/,/g,'')))}
  if(has(s,'mausam','weather','garmi','sardi','barish'))return weather();
- /* dollar rate — khud check */
  if(has(s,'dollar','currency','rate kya','pound'))return currency();
- /* site kholo */
- const site=SITES.find(x=>s.includes(' '+x[0].toLowerCase())||s.includes(x[0].toLowerCase()+' '));
- if(site&&has(s,'kholo','khol','open','chalao','par jao')){
-   const q=raw.match(/(?:par|pe|mein)\s+(.+?)\s+search/i);
-   if(q){window.open(searchUrl(site[0],q[1]),'_blank');return done(site[0]+' par "'+q[1]+'" search kar diya.')}
-   window.open(site[1],'_blank');return done(site[0]+' khol diya.')}
- /* search — sirf jab khud kaho */
- if(m=raw.match(/(?:google par|google pe)\s+(.+?)(?:\s+search karo)?$/i)){
-   window.open('https://www.google.com/search?q='+encodeURIComponent(m[1]),'_blank');
-   return done('Google par "'+m[1]+'" search kar diya.')}
- if(m=raw.match(/(.+?)\s+search karo/i)){
-   window.open('https://www.google.com/search?q='+encodeURIComponent(m[1]),'_blank');
-   return done('"'+m[1]+'" search kar diya.')}
  if(has(s,'kaam dikhao','task dikhao')){show('work');return done('Ye rahe tumhare kaam.')}
  if(has(s,'tool','calculator')){show('tools');return done('Tools khol diye — jo chahiye chuno.')}
- /* samajh na aaye to Google nahi — khud poochho */
- return done('Ye wala kaam main is tarah kar sakti hoon: site kholna ("youtube kholo"), search ("daraz par jacket search karo"), note/task, timer, hisaab, mausam ya paisa. Bolo in mein se kya karun?');
+ if(has(s,'paisa dikhao','hisaab dikhao')){show('money');return done('Ye raha paisa hisaab.')}
+ return done('Ye wala kaam main is tarah kar sakti hoon: site kholna ("youtube kholo"), search ("daraz par jacket search karo"), note/task, timer, hisaab, mausam ya paisa. Neeche wale button dabao ya bolo in mein se kya karun?');
 }
 function searchUrl(name,q){const e=encodeURIComponent(q);const map={
 'YouTube':'https://www.youtube.com/results?search_query='+e,'Daraz':'https://www.daraz.pk/catalog/?q='+e,
@@ -305,8 +340,12 @@ habits[i].streak++;habits[i].last=today;store.set('habits',habits);renderHabits(
 function delHabit(i){habits.splice(i,1);store.set('habits',habits);renderHabits()}
 /* timer */
 let timerInt=null;
+function stopTimer(){clearInterval(timerInt);$('timerBar').classList.remove('on');toast('Timer band kar diya')}
 function startTimer(mins){askNotify();clearInterval(timerInt);let left=Math.round(mins*60);
-timerInt=setInterval(()=>{left--;if(left<=0){clearInterval(timerInt);notify('Timer poora ho gaya!','Waqt khatam');jaySay('Timer poora ho gaya!')}},1000)}
+const paint=()=>{$('timerBar').classList.add('on');
+$('timerTxt').textContent='Timer: '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' baaki'};
+paint();
+timerInt=setInterval(()=>{left--;if(left<=0){clearInterval(timerInt);$('timerBar').classList.remove('on');notify('Timer poora ho gaya!','Waqt khatam');jaySay('Timer poora ho gaya!');return}paint()},1000)}
 /* ===== paisa ===== */
 let money=store.get('money',[]);
 function moneyBalance(){let inc=0,exp=0;money.forEach(m=>m.amt>0?inc+=m.amt:exp-=m.amt);return{inc,exp,balance:inc-exp}}
@@ -407,7 +446,9 @@ async function devInfo(){let bat='Battery: maloom nahi';
 try{if(navigator.getBattery){const b=await navigator.getBattery();bat='Battery: '+Math.round(b.level*100)+'%'+(b.charging?' (charge ho rahi hai)':'')}}catch(e){}
 $('devInfo').innerHTML=`${bat}<br>Internet: ${navigator.onLine?'online':'offline'}<br>Screen: ${screen.width}×${screen.height}<br>Device: ${/Mobi|Android/i.test(navigator.userAgent)?'Mobile':'PC / Laptop'}`}
 devInfo();window.addEventListener('online',devInfo);window.addEventListener('offline',devInfo);
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator){let swReloaded=false;
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swReloaded)return;swReloaded=true;location.reload()});
+navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 renderTasks();renderNotes();renderRems();renderHabits();renderMoney();
 document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();show('home');$('chatIn').focus()}});
 </script></body></html>
