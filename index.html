@@ -1958,13 +1958,14 @@ async function docMsg(topic,kind){
  speak("Document tayyar hai.")}
 function brainText(prompt){
  /* askBrain chat mein jawab deta hai; yahan sirf text chahiye — muft raasta seedha */
- var models=["upstage/solar-mini-4-5-free","openrouter/free","kilo-auto/free"];
+ var models=["upstage/solar-mini-4-5-free","nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"];
  var i=0;
  function tryNext(){
   if(i>=models.length)return Promise.resolve("");
+  var ctrl=new AbortController();setTimeout(function(){ctrl.abort()},45000);
   return fetch("https://api.kilo.ai/api/gateway/v1/chat/completions",{method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({model:models[i++],messages:[
+   headers:{"Content-Type":"application/json"},signal:ctrl.signal,
+   body:JSON.stringify({model:models[i++],max_tokens:2500,reasoning:{exclude:true},messages:[
     {role:"system",content:sysPrompt()},{role:"user",content:prompt}]})})
   .then(function(r){return r.ok?r.json():null})
   .then(function(j){var t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
@@ -2973,6 +2974,146 @@ document.addEventListener("keydown",function(e){
 });
 var foot=$v("footNote");if(foot)foot.textContent="Sky can make mistakes. Check important info.";
 window.__skyV28={version:"v28 APNA CHATGPT"};
+})();
+
+</script>
+<script>
+/* ================= Sky v29 BARA SERVER layer =================
+   Asal masla (16 Dec 2026 test): kilo-auto/free 40s+ atak jata tha aur
+   openrouter/free sirf soch bhejta tha, jawab khaali — is liye "server
+   connect nahi ho raha" lagta tha. Ab: tez model pehle, pehla lafz
+   10s mein na aaye to khud dusra raasta, kul 3 raaste, koi 90s intezaar nahi. */
+(function(){
+"use strict";
+var KILO="https://api.kilo.ai/api/gateway/v1/chat/completions";
+var TEXT_MODELS=["upstage/solar-mini-4-5-free",
+                 "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+                 "nvidia/nemotron-3.5-lightning:free"];
+var PHOTO_MODELS=["nvidia/nemotron-3.5-super-vl:free",
+                  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"];
+
+function scrub29(t){
+ return t
+  .replace(/main (solar|chatgpt|gemini|claude)[^.!?\n]*[.!?]?/gi,"Main Sky hoon, tumhari agent Jay.")
+  .replace(/I am (Solar|ChatGPT|Gemini|Claude)[^.!?\n]*[.!?]?/gi,"I am Sky, your agent Jay.")
+  .replace(/as an AI language model[^.!?\n]*[.!?]?/gi,"");
+}
+
+/* ek model se streaming jawab; pehla lafz firstMs mein na aaye to chor do */
+function streamModel(model,msgs,big,onPart){
+ return new Promise(function(resolve,reject){
+  var ctrl=new AbortController();aiAbort=ctrl;
+  var full="",gotFirst=false,done=false;
+  var firstTo=setTimeout(function(){if(!gotFirst){ctrl.abort();fail(new Error(model+" sust"))}},12000);
+  var totalTo=setTimeout(function(){ctrl.abort();fail(new Error(model+" waqt khatam"))},75000);
+  function fail(e){if(done)return;done=true;clearTimeout(firstTo);clearTimeout(totalTo);
+   if(full.trim().length>20)resolve(full.trim());else reject(e)}
+  function ok(){if(done)return;done=true;clearTimeout(firstTo);clearTimeout(totalTo);
+   if(full.trim().length>2)resolve(full.trim());else reject(new Error(model+" khaali"))}
+  fetch(KILO,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,
+   body:JSON.stringify({model:model,messages:msgs,stream:true,
+    max_tokens:big?3200:1800,temperature:0.7,reasoning:{exclude:true}})})
+  .then(function(r){
+   if(!r.ok||!r.body)throw new Error("server "+r.status);
+   var reader=r.body.getReader(),dec=new TextDecoder(),buf="";
+   (function pump(){
+    reader.read().then(function(chunk){
+     if(chunk.done){ok();return}
+     buf+=dec.decode(chunk.value,{stream:true});
+     var lines=buf.split("\n");buf=lines.pop();
+     for(var i=0;i<lines.length;i++){
+      var line=lines[i];if(line.indexOf("data:")!==0)continue;
+      var data=line.slice(5).trim();if(data==="[DONE]")continue;
+      try{var j=JSON.parse(data);
+       var part=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;
+       if(part){if(!gotFirst){gotFirst=true;clearTimeout(firstTo)}
+        full+=part;if(onPart)onPart(full)}}catch(e){}
+     }
+     pump();
+    }).catch(fail);
+   })();
+  }).catch(fail);
+ });
+}
+
+brainKilo=async function(prompt,photo,onPart){
+ var finalPrompt=prompt;
+ var needsWeb=!photo&&(webOn||mode==="research"||
+  /\b(aaj|taaza|latest|news|khabar|rate|price|qemat|abhi ka|2026)\b/i.test(prompt));
+ if(needsWeb){
+  try{
+   var info=await Promise.race([webInfo(prompt),
+    new Promise(function(r){setTimeout(function(){r(null)},6000)})]);
+   if(info)finalPrompt=prompt+"\n\n[Web se mili maloomat — isi ko buniyad banao, jo is mein nahi wo pakka mat kaho, aakhir mein source ka naam batao]\n"+info;
+  }catch(e){}
+ }
+ var msgs=[{role:"system",content:sysPrompt()}].concat(historyMsgs());
+ if(photo)msgs.push({role:"user",content:[
+   {type:"text",text:finalPrompt||"Is photo mein kya hai? Tafseel se batao."},
+   {type:"image_url",image_url:{url:photo}}]});
+ else msgs.push({role:"user",content:finalPrompt});
+ var models=photo?PHOTO_MODELS:TEXT_MODELS;
+ var big=(mode==="bara"||mode==="research"||mode==="code"||mode==="codex"||mode==="work"||thinkOn);
+ var lastErr=null;
+ for(var i=0;i<models.length;i++){
+  try{
+   var out=await streamModel(models[i],msgs,big,onPart);
+   return scrub29(out);
+  }catch(e){
+   lastErr=e;
+   if(aiStopped)throw e;
+   /* 429/5xx par chhota intezaar, phir agla raasta */
+   await new Promise(function(r){setTimeout(r,800)});
+  }
+ }
+ throw lastErr||new Error("dimagh band");
+};
+
+/* ---------- server check: har raasta asal test karke batao ---------- */
+function ping(name,fn){
+ var t0=Date.now();
+ return Promise.race([fn(),
+   new Promise(function(_,rej){setTimeout(function(){rej(new Error("timeout"))},20000)})])
+  .then(function(){return "✅ "+name+" — chal raha hai ("+((Date.now()-t0)/1000).toFixed(1)+"s)"})
+  .catch(function(e){return "❌ "+name+" — jawab nahi ("+(e&&e.message||e)+")"});
+}
+async function serverCheck(){
+ say("Server check kar rahi hoon, har raasta asal test karke batati hoon…");
+ var rows=await Promise.all([
+  ping("Dimagh (sawal jawab)",function(){
+   return streamModel(TEXT_MODELS[0],
+    [{role:"user",content:"Sirf bolo: salaam"}],false,null)}),
+  ping("Dusra dimagh (backup)",function(){
+   return streamModel(TEXT_MODELS[1],
+    [{role:"user",content:"Sirf bolo: salaam"}],false,null)}),
+  ping("Tasveer banana",function(){
+   return fetch("https://image.pollinations.ai/prompt/test%20dot?width=256&height=256&nologo=true&seed="+
+    Math.floor(Math.random()*9999)).then(function(r){if(!r.ok)throw new Error(r.status)})}),
+  ping("Mausam",function(){
+   return fetch("https://api.open-meteo.com/v1/forecast?latitude=30.18&longitude=66.97&current=temperature_2m")
+    .then(function(r){if(!r.ok)throw new Error(r.status)})}),
+  ping("Dollar rate",function(){
+   return fetch("https://open.er-api.com/v6/latest/USD")
+    .then(function(r){if(!r.ok)throw new Error(r.status)})}),
+  ping("Web maloomat (Wikipedia)",function(){
+   return fetch("https://en.wikipedia.org/api/rest_v1/page/summary/Quetta")
+    .then(function(r){if(!r.ok)throw new Error(r.status)})})
+ ]);
+ say("**Server haal — Sky v29**\n"+rows.join("\n")+
+  "\n\nDimagh ke 3 raaste hain: pehla sust ho to Sky khud dusre par chali jati hai, tumhe kuch nahi karna. "+
+  "Tasveer wali muft line par 1 tasveer har 45 second mein banti hai.");
+}
+
+var origAnswer29=answer;
+answer=async function(text,photo,fromVoice){
+ var t=String(text||"").trim().toLowerCase();
+ if(!photo&&/^(server check|server check karo|server kaisa hai|server connect|connection check|system check)/.test(t)){
+  await serverCheck();return;
+ }
+ return origAnswer29(text,photo,fromVoice);
+};
+
+window.__skyV29={version:"v29 BARA SERVER",serverCheck:serverCheck,models:TEXT_MODELS};
 })();
 
 </script>
