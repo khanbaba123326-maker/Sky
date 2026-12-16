@@ -584,4 +584,357 @@ $('micBtn').onclick=window.startMic;
 const st=document.getElementById('stage');if(st)st.onclick=()=>window.startMic();
 })();
 </script>
+<style id="sky-v12">
+/* ===== Sky v12 — ChatGPT/Gemini/Claude jaisa bara AI system ===== */
+.chatbar{display:flex;gap:8px;align-items:center;margin:10px 0 4px}
+.chatbar .sp{flex:1}
+.modelbtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:inherit;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;font-size:14px}
+.modelbtn b{background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.iconround{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:inherit;cursor:pointer;font-size:17px;flex:none}
+.modelmenu{position:absolute;z-index:60;background:#17172a;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.55);min-width:250px}
+.modelmenu button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:11px 12px;border-radius:11px;cursor:pointer;font-size:14px}
+.modelmenu button:hover,.modelmenu button.on{background:rgba(124,92,255,.25)}
+.modelmenu small{display:block;color:#a5a5c4;margin-top:2px;font-size:12px}
+.drawer{position:fixed;inset:0;z-index:80;display:none}
+.drawer.on{display:block}
+.drawer .back{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+.drawer .panel{position:absolute;top:0;left:0;bottom:0;width:min(320px,86vw);background:#12121f;border-right:1px solid rgba(255,255,255,.13);padding:16px;overflow:auto;animation:slidein .25s ease}
+@keyframes slidein{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+.drawer h3{margin:4px 0 12px;color:#fff}
+.chatitem{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:#eee;border-radius:12px;padding:11px 12px;margin:7px 0;cursor:pointer;font-size:14px}
+.chatitem.on{background:rgba(124,92,255,.28);border-color:rgba(167,139,250,.6)}
+.chatitem span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chatitem i{font-style:normal;opacity:.65;padding:2px 6px}
+.sugg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.sugg button{text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:inherit;border-radius:16px;padding:13px;cursor:pointer;font-size:13.5px;line-height:1.45}
+.sugg button b{display:block;font-size:14px;margin-bottom:3px}
+.sugg button:hover{border-color:rgba(167,139,250,.7);transform:translateY(-1px)}
+.msg{position:relative}
+.msg .who2{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;opacity:.85;margin-bottom:6px}
+.msg .who2 img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.msg .who2 .uava{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#a78bfa);display:grid;place-items:center;color:#fff;font-size:12px}
+.msg .body{line-height:1.65;word-break:break-word}
+.msg .body p{margin:0 0 8px}.msg .body ul,.msg .body ol{margin:4px 0 10px;padding-left:20px}
+.msg .body h4{margin:10px 0 5px;font-size:15px}
+.msg .body code{background:rgba(127,127,180,.25);padding:1px 6px;border-radius:6px;font-size:13px}
+.msg .body pre{background:#0b0b16;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px;overflow:auto;position:relative}
+.msg .body pre code{background:none;padding:0;color:#d6f5d6}
+.msg .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.msg .acts button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);color:inherit;border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer}
+.msg img.att{max-width:220px;border-radius:14px;display:block;margin-bottom:8px}
+#stopBtn{display:none;width:100%;margin:8px 0;background:#3b1220;border:1px solid #f472b6;color:#ffd7ea;border-radius:999px;padding:10px;font-weight:800;cursor:pointer}
+#stopBtn.on{display:block}
+.composer textarea{flex:1;resize:none;max-height:130px;min-height:44px;border-radius:16px;padding:12px;font:inherit}
+#attPrev{display:none;gap:8px;align-items:center;margin:6px 0}
+#attPrev.on{display:flex}
+#attPrev img{width:52px;height:52px;object-fit:cover;border-radius:10px}
+.brainstat{font-size:13px;line-height:1.7;color:var(--mut)}
+@media(max-width:640px){.sugg{grid-template-columns:1fr 1fr}.modelbtn{padding:8px 11px;font-size:13px}}
+</style>
+<script id="sky-v12-js">
+/* ===== Sky v12 — asal AI dimagh + bari chat ===== */
+(function(){
+const $id=id=>document.getElementById(id);
+const esc2=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let mode=store.get('mode','bara');
+const MODES={tez:['Sky Tez','Foran jawab — kaam, hisaab, site, note'],bara:['Sky Bara','Asal AI dimagh — har sawal, likhai, madad'],dost:['Jay Dost','Dost jaisi baat-cheet, bol kar jawab']};
+const SYS='You are Jay, a warm friendly girl assistant inside the Sky app, made for Naimat Ullah in Quetta, Pakistan. Always reply in Roman Urdu (Urdu written in English letters), natural and human, never robotic, never list-like unless useful. Keep answers clear and helpful. You can also do tasks in the app: open sites, search, notes, tasks, timers, money tracking, weather, currency. If asked who you are: Jay, Sky ki assistant. Never claim to be human. Short answers for small questions, detailed for big ones.';
+/* ---------- chats (ChatGPT jaisi list) ---------- */
+let chats=store.get('chats',null);
+if(!chats||!chats.length){chats=[{id:Date.now(),title:'Pehli chat',msgs:chat,at:Date.now()}];store.set('chats',chats)}
+let curId=store.get('curChat',chats[0].id);
+let cur=chats.find(c=>c.id===curId)||chats[0];curId=cur.id;chat=cur.msgs;
+function syncChats(){cur.msgs=chat;cur.at=Date.now();
+ const first=chat.find(m=>m.who==='me');if(first)cur.title=first.text.slice(0,42);
+ store.set('chats',chats);store.set('curChat',curId);store.set('chat',chat)}
+/* ---------- markdown ---------- */
+function md(t){
+ let s=esc2(t);
+ s=s.replace(/```(\w*)\n?([\s\S]*?)```/g,(m,l,c)=>'<pre><code>'+c+'</code></pre>');
+ s=s.replace(/`([^`]+)`/g,'<code>$1</code>');
+ s=s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|\W)\*([^*\n]+)\*/g,'$1<i>$2</i>');
+ s=s.replace(/^#{1,3}\s*(.+)$/gm,'<h4>$1</h4>');
+ const lines=s.split('\n');let out='',inUl=false,inOl=false;
+ for(const ln of lines){
+  const ul=ln.match(/^\s*[-•]\s+(.*)/),ol=ln.match(/^\s*\d+[.)]\s+(.*)/);
+  if(ul){if(!inUl){out+='<ul>';inUl=true}out+='<li>'+ul[1]+'</li>';continue}
+  if(ol){if(!inOl){out+='<ol>';inOl=true}out+='<li>'+ol[1]+'</li>';continue}
+  if(inUl){out+='</ul>';inUl=false}if(inOl){out+='</ol>';inOl=false}
+  if(ln.trim())out+=ln.startsWith('<h4>')||ln.startsWith('<pre>')?ln:'<p>'+ln+'</p>';
+ }
+ if(inUl)out+='</ul>';if(inOl)out+='</ol>';
+ return out||'<p></p>';
+}
+/* ---------- render override ---------- */
+const jaySrc=()=>{const i=$id('jayImg');return i?i.src:''};
+window.renderChat=function(){
+ const box=$id('msgs');if(!box)return;
+ box.innerHTML=chat.map((m,i)=>{
+  const head=m.who==='jay'
+   ?'<div class="who2"><img src="'+jaySrc()+'" alt="">Jay · '+esc2(MODES[mode][0])+'</div>'
+   :'<div class="who2"><span class="uava">N</span>Tum</div>';
+  const att=m.img?'<img class="att" src="'+m.img+'" alt="">':'';
+  const link=m.link?'<br><a class="actbtn" href="'+esc2(m.link.url)+'" target="_blank" rel="noopener">'+esc2(m.link.label)+' ↗</a>':'';
+  const acts=m.who==='jay'&&m.text?'<div class="acts"><button onclick="skyCopy('+i+')">Copy</button><button onclick="skySpeakMsg('+i+')">Sunao</button><button onclick="skyRedo('+i+')">Dobara jawab</button></div>':'';
+  return '<div class="msg '+m.who+'">'+head+att+'<div class="body">'+md(m.text)+'</div>'+link+acts+'<small>'+esc2(m.time||'')+'</small></div>';
+ }).join('');
+ box.scrollTop=box.scrollHeight;
+ const sg=$id('sugg');if(sg)sg.style.display=chat.filter(m=>m.who==='me').length?'none':'grid';
+};
+window.skyCopy=i=>{try{navigator.clipboard.writeText(chat[i].text);toast('Copy ho gaya')}catch(e){toast('Copy nahi hua')}};
+window.skySpeakMsg=i=>speak(chat[i].text);
+window.skyRedo=i=>{for(let j=i-1;j>=0;j--)if(chat[j].who==='me'){aiAnswer(chat[j].text);return}};
+/* pushMsg override — chats sync */
+const origPush=pushMsg;
+window.pushMsg=function(who,text,link){origPush(who,text,link);syncChats()};
+/* ---------- upar wali chat bar + drawer + suggestions ---------- */
+function buildUI(){
+ const home=$id('scr-home');if(!home||$id('chatbar'))return;
+ const bar=document.createElement('div');bar.className='chatbar';bar.id='chatbar';
+ bar.innerHTML='<button class="iconround" id="histBtn" title="Purani chats">☰</button>'+
+  '<button class="modelbtn" id="modelBtn"><b id="modelName"></b> ▾</button><div class="sp"></div>'+
+  '<button class="iconround" id="newChatBtn" title="Nayi chat">＋</button>';
+ const chatbox=home.querySelector('.chatbox');
+ home.insertBefore(bar,chatbox);
+ const sugg=document.createElement('div');sugg.className='sugg';sugg.id='sugg';
+ const S=[['Paisa kamana','Online paisa kamane ka asal tareeqa batao, mere paas paisa nahi hai'],
+  ['Likhai madad','Ek achi si application likh do chhutti ke liye'],
+  ['Store madad','Shopify store par pehla order kaise aayega? Poora plan batao'],
+  ['Seekhna','Mujhe eBay store chalana sikhao, shuru se step by step'],
+  ['Video idea','TikTok par viral video ke 5 idea do'],
+  ['Baat-cheet','Jay, aaj dil udaas hai, kuch achi baat karo']];
+ sugg.innerHTML=S.map(s=>'<button data-q="'+esc2(s[1])+'"><b>'+esc2(s[0])+'</b>'+esc2(s[1])+'</button>').join('');
+ home.insertBefore(sugg,chatbox);
+ sugg.querySelectorAll('button').forEach(b=>b.onclick=()=>sendChat(b.dataset.q));
+ const stop=document.createElement('button');stop.id='stopBtn';stop.textContent='■ Jawab roko';
+ chatbox.insertBefore(stop,chatbox.querySelector('.composerwrap'));
+ stop.onclick=()=>{stopGen=true;stop.classList.remove('on');setStatus('Tayyar hai — bolo ya likho',false)};
+ /* composer: textarea + attach */
+ const inp=$id('chatIn');
+ const ta=document.createElement('textarea');ta.id='chatIn';ta.rows=1;
+ ta.placeholder='Jay se kuch bhi poochho… likho ya mic dabao';
+ inp.replaceWith(ta);
+ const att=document.createElement('button');att.className='btn mic';att.id='attBtn';att.title='Photo lagao';att.textContent='＋';
+ ta.parentNode.insertBefore(att,ta);
+ const prev=document.createElement('div');prev.id='attPrev';
+ prev.innerHTML='<img id="attImg" alt=""><span>Photo lag gayi</span><button class="btn ghost" id="attDel">Hatao</button>';
+ chatbox.querySelector('.composerwrap').insertBefore(prev,chatbox.querySelector('.composer'));
+ const file=document.createElement('input');file.type='file';file.accept='image/*';file.style.display='none';document.body.appendChild(file);
+ att.onclick=()=>file.click();
+ file.onchange=()=>{const f=file.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+   const sc=Math.min(1,640/img.width);c.width=img.width*sc;c.height=img.height*sc;
+   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+   attData=c.toDataURL('image/jpeg',.8);$id('attImg').src=attData;prev.classList.add('on')};img.src=r.result};
+  r.readAsDataURL(f)};
+ $id('attDel').onclick=()=>{attData=null;prev.classList.remove('on')};
+ ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat(ta.value)}});
+ ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(130,ta.scrollHeight)+'px'});
+ $id('sendBtn').onclick=()=>sendChat($id('chatIn').value);
+ /* drawer */
+ const dr=document.createElement('div');dr.className='drawer';dr.id='drawer';
+ dr.innerHTML='<div class="back"></div><div class="panel"><h3>Sky chats</h3>'+
+  '<button class="btn" style="width:100%" id="drNew">＋ Nayi chat</button>'+
+  '<input id="drSearch" placeholder="Chat dhoondo…" style="width:100%;margin:12px 0">'+
+  '<div id="drList"></div>'+
+  '<button class="btn ghost" style="width:100%;margin-top:14px" id="drExport">Chat download karo</button></div>';
+ document.body.appendChild(dr);
+ dr.querySelector('.back').onclick=()=>dr.classList.remove('on');
+ $id('histBtn').onclick=()=>{renderDrawer('');dr.classList.add('on')};
+ $id('drSearch').oninput=e=>renderDrawer(e.target.value);
+ const newChat=()=>{cur={id:Date.now(),title:'Nayi chat',msgs:[],at:Date.now()};
+  chats.unshift(cur);curId=cur.id;chat=cur.msgs;syncChats();renderChat();
+  jaySay('Assalam-o-Alaikum! Nayi chat shuru. Bolo, kya kaam hai?',false);dr.classList.remove('on')};
+ $id('newChatBtn').onclick=newChat;$id('drNew').onclick=newChat;
+ $id('drExport').onclick=()=>{const txt=chat.map(m=>(m.who==='jay'?'Jay: ':'Tum: ')+m.text).join('\n\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+  a.download='sky-chat.txt';a.click()};
+ /* model menu */
+ const menu=document.createElement('div');menu.className='modelmenu';menu.id='modelMenu';menu.style.display='none';
+ menu.innerHTML=Object.keys(MODES).map(k=>'<button data-m="'+k+'"><b>'+MODES[k][0]+'</b><small>'+MODES[k][1]+'</small></button>').join('');
+ document.body.appendChild(menu);
+ const setMode=m=>{mode=m;store.set('mode',m);$id('modelName').textContent=MODES[m][0];
+  menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));renderChat()};
+ setMode(mode);
+ $id('modelBtn').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();
+  menu.style.left=Math.min(r.left,innerWidth-270)+'px';menu.style.top=(r.bottom+8+scrollY)+'px';
+  menu.style.display=menu.style.display==='none'?'block':'none'};
+ menu.querySelectorAll('button').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);menu.style.display='none';
+  toast(MODES[b.dataset.m][0]+' on ho gaya')});
+ document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target.id!=='modelBtn'&&!e.target.closest('#modelBtn'))menu.style.display='none'});
+ /* settings: asal AI key + haal */
+ const set=$id('scr-set');
+ if(set&&!$id('brainCard')){
+  const card=document.createElement('div');card.className='card';card.id='brainCard';
+  card.innerHTML='<h3>Jay ka asal AI dimagh</h3><div class="brainstat" id="brainStat">Check ho raha hai…</div>'+
+   '<label>Apni free Gemini key (chaaho to — phir Jay ChatGPT/Gemini jaisi tez ho jayegi)</label>'+
+   '<input id="gemKey" type="password" placeholder="Key yahan lagao (sirf is device mein rehti hai)">'+
+   '<div class="row"><button class="btn" id="gemSave">Key save karo</button>'+
+   '<a class="btn ghost" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://aistudio.google.com/apikey">Free key banao</a></div>'+
+   '<div class="out" id="gemOut"></div>';
+  set.appendChild(card);
+  $id('gemKey').value=store.get('gemKey','');
+  $id('gemSave').onclick=async()=>{const k=$id('gemKey').value.trim();store.set('gemKey',k);
+   $id('gemOut').textContent=k?'Check kar rahi hoon…':'Key hata di.';
+   if(k){try{const a=await gemini('Sirf "theek hai" likho.');$id('gemOut').textContent='Key chal gayi! Jay ab asal AI se jawab degi.'}
+    catch(e){$id('gemOut').textContent='Key nahi chali — sahi key lagao, ya khaali chhod do, Jay waise bhi jawab degi.'}}
+   brainStat()};
+  brainStat();
+ }
+}
+function renderDrawer(f){
+ const list=$id('drList');if(!list)return;
+ list.innerHTML=chats.filter(c=>c.title.toLowerCase().includes((f||'').toLowerCase()))
+  .map(c=>'<button class="chatitem'+(c.id===curId?' on':'')+'" data-id="'+c.id+'"><span>'+esc2(c.title)+'</span><i data-del="'+c.id+'">✕</i></button>').join('')
+  ||'<div class="out">Koi chat nahi mili.</div>';
+ list.querySelectorAll('.chatitem').forEach(b=>b.onclick=e=>{
+  const del=e.target.dataset&&e.target.dataset.del;
+  if(del){chats=chats.filter(c=>c.id!=del);if(!chats.length)chats=[{id:Date.now(),title:'Nayi chat',msgs:[],at:Date.now()}];
+   if(curId==del){cur=chats[0];curId=cur.id;chat=cur.msgs}syncChats();renderChat();renderDrawer(f);return}
+  cur=chats.find(c=>c.id==b.dataset.id);curId=cur.id;chat=cur.msgs;syncChats();renderChat();
+  $id('drawer').classList.remove('on')});
+}
+async function brainStat(){
+ const el=$id('brainStat');if(!el)return;
+ let nano='nahi hai';
+ try{if(window.LanguageModel){const a=await LanguageModel.availability();nano=a}}catch(e){}
+ el.innerHTML='• Apni Gemini key: <b>'+(store.get('gemKey','')?'lagi hui hai':'nahi lagi')+'</b><br>'+
+  '• Chrome ka apna AI (Gemini Nano): <b>'+esc2(nano)+'</b><br>'+
+  '• Muft online AI + live maloomat: <b>'+(navigator.onLine?'internet on hai':'internet band hai')+'</b><br>'+
+  '• Kaam wala dimagh (site/note/task/hisaab): <b>hamesha on</b>';
+}
+/* ---------- asal AI raaste ---------- */
+let attData=null,stopGen=false;
+function historyText(){return chat.slice(-9).map(m=>(m.who==='jay'?'Jay: ':'Naimat: ')+m.text).join('\n')}
+async function gemini(prompt,img){
+ const key=store.get('gemKey','');if(!key)throw 0;
+ const parts=[{text:prompt}];
+ if(img)parts.push({inline_data:{mime_type:'image/jpeg',data:img.split(',')[1]}});
+ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(key),
+  {method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({system_instruction:{parts:[{text:SYS}]},
+    contents:[{role:'user',parts}],generationConfig:{temperature:.8,maxOutputTokens:1200}})});
+ if(!r.ok)throw 0;const j=await r.json();
+ const t=j.candidates&&j.candidates[0]&&j.candidates[0].content.parts.map(p=>p.text||'').join('');
+ if(!t)throw 0;return t.trim();
+}
+async function nanoAI(prompt){
+ if(!window.LanguageModel)throw 0;
+ const a=await LanguageModel.availability();
+ if(a!=='available'&&a!=='downloadable'&&a!=='downloading')throw 0;
+ const s=await LanguageModel.create({initialPrompts:[{role:'system',content:SYS}]});
+ const t=await s.prompt(prompt);try{s.destroy()}catch(e){}
+ if(!t)throw 0;return String(t).trim();
+}
+async function polli(prompt){
+ const url='https://text.pollinations.ai/'+encodeURIComponent(prompt.slice(0,1800))+
+  '?system='+encodeURIComponent(SYS);
+ const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),20000);
+ try{const r=await fetch(url,{signal:ctl.signal});const t=(await r.text()).trim();
+  if(!r.ok||!t||t.startsWith('{')||/free limit|rate limit|invalid model/i.test(t))throw 0;
+  return t}catch(e){throw 0}finally{clearTimeout(to)}
+}
+async function ddg(q){
+ const r=await fetch('https://api.duckduckgo.com/?format=json&no_html=1&skip_disambig=1&q='+encodeURIComponent(q));
+ const j=await r.json();
+ if(j.AbstractText)return j.AbstractText+(j.AbstractSource?'\n\n(Maloomat: '+j.AbstractSource+')':'');
+ if(j.Answer)return String(j.Answer);
+ const rel=(j.RelatedTopics||[]).filter(x=>x.Text).slice(0,3).map(x=>'• '+x.Text);
+ if(rel.length)return rel.join('\n');
+ throw 0;
+}
+async function wiki(q){
+ const clean=q.replace(/kya hai|kya hota hai|what is|who is|kon hai|kaun hai|batao|bata|samjhao|\?/gi,'').trim()||q;
+ const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=1&srsearch='+encodeURIComponent(clean));
+ const j=await r.json();const hit=j.query&&j.query.search&&j.query.search[0];if(!hit)throw 0;
+ const r2=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(hit.title));
+ const j2=await r2.json();if(!j2.extract)throw 0;
+ return '**'+hit.title+'**\n\n'+j2.extract+'\n\nAur tafseel chahiye to bolo, main aur samjha dungi.';
+}
+/* likhai / template wala local dimagh — offline bhi chalta hai */
+function writer(raw){
+ const s=' '+normalize(raw).toLowerCase()+' ';
+ if(has(s,'application','darkhwast','chhutti'))
+  return 'Ye lo application, naam/tareekh badal lena:\n\n**Darkhwast baraye chhutti**\n\nMuhtaram Janab,\n\nAdab se arz hai ke mujhe ghar ke zaroori kaam ki wajah se do din ki chhutti darkar hai. Meharbani farma kar meri chhutti manzoor ki jaye. Main apna kaam pehle se mukammal karke jaunga taake koi rukawat na ho.\n\nAap ki meharbani hogi.\n\nArz guzar,\nNaimat Ullah\nQuetta';
+ if(has(s,'cv','resume'))
+  return '**CV ka khaka** — apni maloomat bhar lo:\n\n**Naimat Ullah**\nE-Commerce Store Manager · Quetta (Remote)\nPhone / Email\n\n**Kaam jo aata hai**\n• Shopify store chalana — product, order, customer\n• Amazon aur eBay store ki dekh bhaal\n• Product listing, rate, photo aur description\n• WhatsApp par customer se baat aur order pakka karna\n\n**Zimmedari**\nMain har kaam ki poori zimmedari leta hoon aur roz report deta hoon.';
+ if(has(s,'caption','hashtag'))
+  return 'Ye caption use karo:\n\n**Quality jo dikhe, rate jo samajh aaye.**\nOrder ke liye WhatsApp karo — ghar baithe delivery.\n\n#Pakistan #Quetta #OnlineShopping #CashOnDelivery #Quality';
+ if(has(s,'shayari','sher','ghazal'))
+  return 'Ye lo ek sher tumhare liye:\n\n*Mehnat ki raah mein jo chala hai thak ke nahi,\nManzil usi ko milti hai jo ruka nahi.*\n\nAur sunaoon?';
+ if(has(s,'dua'))
+  return 'Allah tumhare liye aasaniyan paida kare, rizq mein barkat de aur har mushkil door kare. Ameen.\n\n*Ya Allah, humein duniya aur aakhirat ki bhalai ata farma.*';
+ if(has(s,'business plan','karobar','dukaan khol'))
+  return '**Chhota karobar shuru karne ka asal plan:**\n\n1. Ek hi cheez chuno jo log roz khareedte hain.\n2. Pehle 10 customer doston/mohallay se banao, paisa baad mein bara karo.\n3. Rate aisa rakho ke kharcha nikal kar munafa bache — hisaab Sky ke Paisa hisse mein rakho.\n4. Roz WhatsApp status aur ek video — bina paisa lagaye pehchan banti hai.\n5. Jo cheez bikey, wahi zyada lao; jo na bikey, us par paisa mat phansao.\n\nBolo, kis cheez ka karobar soch rahe ho? Us hisaab se poora plan bana dungi.';
+ if(has(s,'email','mail likh'))
+  return 'Ye email ka khaka hai:\n\n**Subject:** Kaam ke baray mein arz\n\nAssalam-o-Alaikum,\n\nMera naam Naimat Ullah hai. Main aap ke store ka kaam — product lagana, order sambhalna aur customer ko jawab dena — poori zimmedari se kar sakta hoon. Agar mauqa mile to main pehle chhota sa kaam karke dikha dunga.\n\nJawab ka intezaar rahega.\n\nNaimat Ullah, Quetta';
+ if(has(s,'table','pahada'))
+  return '**2 ka pahada:** 2, 4, 6, 8, 10, 12, 14, 16, 18, 20\n**3 ka:** 3, 6, 9, 12, 15, 18, 21, 24, 27, 30\n**4 ka:** 4, 8, 12, 16, 20, 24, 28, 32, 36, 40\n\nKis number ka pahada chahiye, bolo — foran bana dungi.';
+ return null;
+}
+async function aiAnswer(raw,img){
+ stopGen=false;const stop=$id('stopBtn');if(stop)stop.classList.add('on');
+ setStatus('Soch rahi hai…',true);
+ const t=document.createElement('div');t.className='msg jay typing';t.innerHTML='<i></i><i></i><i></i>';
+ $id('msgs').appendChild(t);$id('msgs').scrollTop=$id('msgs').scrollHeight;
+ const prompt=historyText()+'\nNaimat: '+raw+'\nJay:';
+ let ans=null,src='';
+ ans=writer(raw);if(ans)src='Sky likhai';
+ if(!ans&&mode!=='tez'&&!stopGen){
+  const seq=[['Gemini',()=>gemini(prompt,img)],['Chrome AI',()=>nanoAI(prompt)]];
+  for(const [name,fn] of seq){if(stopGen)break;
+   try{ans=await fn();if(ans){src=name;break}}catch(e){}}
+ }
+ if(!ans&&!stopGen&&navigator.onLine){
+  const fact=async()=>{try{return await ddg(raw)}catch(e){return await wiki(raw)}};
+  const racers=[fact()];
+  if(mode!=='tez')racers.push(polli(prompt));
+  try{ans=await Promise.any(racers);src='Asal maloomat'}catch(e){}
+ }
+ t.remove();if(stop)stop.classList.remove('on');
+ setStatus('Tayyar hai — bolo ya likho',false);
+ if(stopGen){jaySay('Jawab rok diya. Bolo, ab kya karna hai?',false);return}
+ if(!ans){
+  jaySay('Is sawal ka pakka jawab mere paas abhi nahi aaya — internet ya AI raasta band hai. Main jhoota jawab nahi dungi.\n\nNeeche wale button se yehi sawal ChatGPT mein khul jayega, ya Setting mein apni free Gemini key laga do to main khud har sawal ka jawab dungi. Tab tak site kholna, note, task, timer, hisaab, mausam — ye sab main khud kar rahi hoon.',
+   true,{url:'https://chatgpt.com/?q='+encodeURIComponent(raw),label:'ChatGPT mein poochho'});
+  return;
+ }
+ /* streaming — lafz ba lafz, ChatGPT ki tarah */
+ pushMsg('jay','');const m=chat[chat.length-1];
+ const words=ans.split(/(\s+)/);let i=0;
+ await new Promise(res=>{const iv=setInterval(()=>{
+   if(stopGen){clearInterval(iv);res();return}
+   i+=3;m.text=words.slice(0,i).join('');renderChat();
+   if(i>=words.length){clearInterval(iv);res()}},24)});
+ m.text=ans;syncChats();renderChat();
+ if(mode==='dost'||ttsOn)speak(ans.slice(0,600));
+}
+/* ---------- send override: kaam = purana dimagh, sawal = asal AI ---------- */
+const origSend=sendChat;
+function isCommand(raw){
+ const n=normalize(raw),s=' '+n.toLowerCase()+' ';
+ if(intentUrl(raw))return true;
+ if(/^\s*(hello|hi|hey|salaam|assalam|aoa)\b/i.test(n))return true;
+ if(has(s,'kaisi ho','kesi ho','kaise ho','tum kaun','tum kon','shukriya','allah hafiz','mazak','joke','time kya','kitne baje','mausam','weather','dollar','currency','paisa kitna','balance','kitna bacha','kaam dikhao','task dikhao','paisa dikhao','tool kholo','calculator kholo'))return true;
+ if(/(note|task)\s+(banao|likho|add)/i.test(n))return true;
+ if(/\d+\s*(minute|min|second|sec|ghanta|hour)/.test(s)&&has(s,'timer','yaad','reminder'))return true;
+ if(/(aamdani|kharcha|income|expense)\s*\d/i.test(n))return true;
+ const math=n.replace(/kitna hua|kitne hue|hisaab|=/gi,'').replace(/\bplus\b|\bjama\b/gi,'+')
+  .replace(/\bminus\b|\bmanfi\b/gi,'-').replace(/\bzarb\b/gi,'*').replace(/\btaqseem\b/gi,'/').trim();
+ if(/^[\d\s+\-*/().%]+$/.test(math)&&/\d/.test(math)&&/[+\-*/]/.test(math))return true;
+ return false;
+}
+window.sendChat=function(text,fromVoice){
+ text=(text||'').trim();if(!text&&!attData)return;
+ const img=attData;attData=null;const prev=$id('attPrev');if(prev)prev.classList.remove('on');
+ if(!img&&isCommand(text)){origSend(text,fromVoice);setTimeout(syncChats,600);return}
+ const ta=$id('chatIn');if(ta){ta.value='';ta.style.height='auto'}
+ pushMsg('me',text||'Is photo ko dekho');
+ if(img){chat[chat.length-1].img=img;syncChats();renderChat()}
+ aiAnswer(text||'Is photo mein kya hai, Roman Urdu mein batao.',img);
+};
+buildUI();syncChats();renderChat();
+const badge=document.querySelector('.logo small');if(badge)badge.textContent='v12';
+})();
+</script>
 </body></html>
