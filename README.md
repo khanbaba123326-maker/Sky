@@ -5,15 +5,15 @@ Mobile aur PC dono ke liye apna system. Ek hi file `index.html` hai, koi install
 Live: https://khanbaba123326-maker.github.io/Sky/
 
 ## Design
-Saaf aur premium — kam rang, zyada khaali jagah, asli type. Koi cartoon nahi,
-koi faltu animation nahi. Ujala mode pehle khulta hai, upar wale button se
-andhera mode bhi hai.
+Premium andhera design, asal character ke saath. Andhera mode pehle khulta
+hai, upar wale button se ujala mode bhi hai. Har cheez par naram animation:
+scroll par ubharna, dabane par jawab, screen badalne par slide.
 
 ## Kya kya hai
-- **Jay — zinda character** — tasveer nahi, real-time banti hai: palak
-  jhapakti hai, bolne par munh hilta hai, aankhein cursor/ungli ki taraf
-  dekhti hain, sunna/bolna/sochna haal bhi dikhta hai. Us par tap karo to
-  baat shuru ho jati hai
+- **Jay — asal character, real-time zinda** — saans leti hai, palak
+  jhapakti hai, bolne par munh hilta hai, nazar cursor/ungli ki taraf
+  jaati hai, sar halka hilta hai, sunna/bolna/sochna haal bhi dikhta hai.
+  Us par tap karo to chat khul jati hai
 - **Chat se kaam** — Jay ko likho ya bolo: "youtube kholo",
   "daraz par jacket search karo", "note banao …", "task add karo …",
   "25 minute timer lagao", "500 + 250 kitna hua", "mausam kaisa hai"
