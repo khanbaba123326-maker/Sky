@@ -56,3 +56,9 @@ click, likhna, multi-step kaam. `install-windows.bat` ek dafa, phir `run.bat`.
 Sky browser ke andar chalta hai; poore PC ke program khud click karna PC system
 ka kaam hai jo laptop par chalta hai. Muft AI ki kabhi limit aa sakti hai —
 Setting mein apni free Gemini key lagane se jawab aur tez ho jata hai.
+
+## v25 — ChatGPT research checklist
+Full research ke baad: Chat/Work/Codex/Study modes, Apps connect
+(Gmail/Drive/GitHub/WhatsApp…), asal video maker (bolo: video banao: …),
+Excel/Word/PDF deliverables, roz wale Tasks, Projects, camera/screen.
+Bolo: **research checklist** — har feature ka sach haal chat mein milega.

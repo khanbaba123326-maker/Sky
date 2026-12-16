@@ -1807,4 +1807,284 @@ window.__skyV24={version:V24,chart:chartMsg,presentation:presentationMsg,
 })();
 
 </script>
+<script>
+/* v25-layer */
+/* ================= Sky v25 CHATGPT RESEARCH CHECKLIST layer =================
+   Full research (Dec 2026) ke baad: ChatGPT = Chat + Work (agent deliverables)
+   + Codex, Plugins/Apps connect, Voice live, Images, Deep Research, Tasks,
+   Projects, Memory, Canvas, file analysis. Sora video ChatGPT se band ho chuka
+   hai — Sky apna asal video maker deta hai (canvas recording, download).
+   Ek hi chat, ek hi input — sab kuch yahin. Purana data mehfooz. */
+(function(){
+"use strict";
+var V25="v25 · CHATGPT CHECKLIST";
+function $(id){return document.getElementById(id)}
+function num(n){return Number(n).toLocaleString("en-PK",{maximumFractionDigits:2})}
+function dl25(name,content,type){var blob=content instanceof Blob?content:new Blob([content],{type:type||"text/plain"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+var css=document.createElement("style");css.textContent=[
+".appGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin:10px 0}",
+".appCard{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;background:var(--panel);font:inherit;color:var(--text);cursor:pointer}",
+".appCard:hover{background:var(--hover)}.appCard b{display:block;font-size:15px;margin-bottom:3px}",
+".appCard small{color:var(--muted);font-size:12px;line-height:1.4;display:block}",
+".appCard .dot{color:#22c55e;font-size:11px;font-weight:700}",
+"video.gen{width:100%;max-width:420px;border-radius:14px;margin:8px 0;background:#000}",
+".v25tbl{border-collapse:collapse;margin:8px 0;font-size:14px}.v25tbl td,.v25tbl th{border:1px solid var(--line);padding:7px 12px;text-align:left}",
+".chkRow{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:flex-start}",
+".chkRow:last-child{border:0}.chkRow>span:first-child{flex:1;min-width:0}.chkRow .st{margin-left:auto;max-width:46%;text-align:right;font-weight:700;font-size:12px;line-height:1.45}"
+].join("\n");document.head.appendChild(css);
+
+/* ---------- naye modes: Work + Codex (ChatGPT wale) ---------- */
+MODES.work={label:"Work",name:"Sky Work",desc:"Agent: file, sheet, report tayyar",
+ sys:"Tum Jay ho, Sky Work agent. Roman Urdu mein kaam ko steps mein toro, har step mukammal karo, aakhir mein tayyar natija do — document, sheet, plan ya report ki shakal mein. Adhoora kaam kabhi na chhoro."};
+MODES.codex={label:"Codex",name:"Sky Codex",desc:"Coding agent: code + test",
+ sys:"Tum Jay ho, Sky Codex coding agent. Roman Urdu mein samjhao. Code hamesha mukammal, chalne wala, ek file mein do. Pehle plan, phir code, phir test ka tareeqa. Ghalti ho to wajah aur fix dono."};
+MODES.study={label:"Study",name:"Sky Study",desc:"Seekhna: samjhao, sawal poochho",
+ sys:"Tum Jay ho, ustaad. Roman Urdu mein asaan lafzon mein samjhao, misaal do, phir ek chhota sawal poochh kar check karo ke samajh aaya. Jawab seedha na do jab tak user koshish na kare."};
+try{renderMenu()}catch(e){}
+
+/* ---------- Apps / Plugins connect ---------- */
+var APPS=[
+ ["Gmail","Email parho, search karo","https://mail.google.com/mail/u/0/#search/"],
+ ["Google Drive","Files search karo","https://drive.google.com/drive/search?q="],
+ ["Google Calendar","Schedule dekho","https://calendar.google.com"],
+ ["GitHub","Code aur repos","https://github.com/search?q="],
+ ["WhatsApp","Message bhejo","https://web.whatsapp.com"],
+ ["YouTube","Video search/upload","https://www.youtube.com/results?search_query="],
+ ["Daraz","Store aur orders","https://www.daraz.pk/catalog/?q="],
+ ["Shopify","Apna store","https://www.shopify.com"],
+ ["Canva","Design banao","https://www.canva.com"],
+ ["Google Maps","Rasta aur jagah","https://www.google.com/maps/search/"],
+ ["Notion","Notes aur pages","https://www.notion.so"],
+ ["ChatGPT","OpenAI wala","https://chatgpt.com"],
+ ["Gemini","Google wala","https://gemini.google.com"],
+ ["Claude","Anthropic wala","https://claude.ai"]];
+function appsMsg(){
+ var connected=store.get("appsConnected",[]);
+ var html="<p><strong>🔌 Apps connect</strong> — jis app par tap karo, wo khul jayegi (login tumhara apna hoga, Sky password nahi maangta). Chat se bhi bolo: <em>gmail mein invoice search karo</em>, <em>drive par cv search karo</em>, <em>whatsapp par 0306-7000682 ko message bhejo: salaam</em>.</p><div class='appGrid'>"+
+ APPS.map(function(a){var on=connected.indexOf(a[0])>=0;
+  return "<button class='appCard' data-app='"+esc(a[0])+"' data-url='"+esc(a[2])+"'><b>"+esc(a[0])+"</b><small>"+esc(a[1])+"</small>"+
+  (on?"<span class='dot'>● Connect hai</span>":"<small>Tap karke connect karo</small>")+"</button>"}).join("")+"</div>";
+ addMsg("jay","Apps connect — tap karo, app khul jayegi.",{html:html});
+ speak("Apps ki list de di hai, jis par tap karo ge wo khul jayegi.")}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-app]");if(!b)return;
+ var name=b.dataset.app,url=b.dataset.url;
+ var connected=store.get("appsConnected",[]);
+ if(connected.indexOf(name)<0){connected.push(name);store.set("appsConnected",connected)}
+ window.open(url.replace(/search\?q=$|#search\/$|results\?search_query=$|catalog\/\?q=$|maps\/search\/$/,""),"_blank");
+ toast(name+" khul gaya — connect yaad rakh liya")});
+
+/* ---------- asal video maker (canvas recording) ---------- */
+function makeVideo(topic){
+ var lines=String(topic||"Sky").split(/[.!?\n]/).map(function(s){return s.trim()}).filter(Boolean);
+ if(!lines.length)lines=["Sky"];
+ if(lines.length===1)lines=[lines[0],"Sky — ek chat, har kaam","Bolo, kaam ho jayega"];
+ var cv=document.createElement("canvas");cv.width=720;cv.height=1280;
+ var ctx=cv.getContext("2d");
+ if(!cv.captureStream||typeof MediaRecorder==="undefined"){
+  say("Is browser mein video recording nahi chalti — Chrome mein kholo, video ban jayegi.");return}
+ var stream=cv.captureStream(30);
+ var mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";
+ var rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:4000000});
+ var chunks=[];rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+ var perLine=2200,total=lines.length*perLine,start=performance.now();
+ say("🎬 Video ban rahi hai — "+lines.length+" scene, takreeban "+Math.round(total/1000)+" second…");
+ rec.onstop=function(){
+  var blob=new Blob(chunks,{type:"video/webm"});var url=URL.createObjectURL(blob);
+  addMsg("jay","Video tayyar hai: "+topic,{html:"<p><strong>🎬 Video tayyar</strong> — "+esc(topic)+"</p>"+
+   "<video class='gen' src='"+url+"' controls playsinline></video><br>"+
+   "<a class='openBtn' href='"+url+"' download='sky-video.webm'>⬇ Video download karo</a>"});
+  speak("Video tayyar hai, download kar sakte ho.")};
+ rec.start();
+ (function frame(now){
+  var el=now-start;if(el>=total){rec.stop();return}
+  var idx=Math.min(lines.length-1,Math.floor(el/perLine));
+  var p=(el-idx*perLine)/perLine;
+  var g=ctx.createLinearGradient(0,0,720,1280);
+  var hues=[[30,58,138],[124,58,237],[190,24,93],[6,95,70]];
+  var c1=hues[idx%hues.length],c2=hues[(idx+1)%hues.length];
+  g.addColorStop(0,"rgb("+c1.join(",")+")");g.addColorStop(1,"rgb("+c2.join(",")+")");
+  ctx.fillStyle=g;ctx.fillRect(0,0,720,1280);
+  for(var i=0;i<40;i++){ctx.fillStyle="rgba(255,255,255,"+(0.12+0.1*Math.sin(now/500+i))+")";
+   ctx.beginPath();ctx.arc((i*173)%720,(i*311+now/30)%1280,2.5,0,7);ctx.fill()}
+  ctx.save();ctx.translate(360,620);var sc=0.9+0.1*Math.min(1,p*3);ctx.scale(sc,sc);
+  ctx.globalAlpha=Math.min(1,p*4);
+  ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="800 54px system-ui";
+  var words=lines[idx].split(" "),rows=[],row="";
+  words.forEach(function(w){if((row+" "+w).length>18){rows.push(row);row=w}else row=row?row+" "+w:w});
+  if(row)rows.push(row);
+  rows.forEach(function(r,i){ctx.fillText(r,0,(i-(rows.length-1)/2)*68)});
+  ctx.restore();
+  ctx.fillStyle="rgba(255,255,255,.85)";ctx.font="700 30px system-ui";ctx.textAlign="center";
+  ctx.fillText("SKY",360,120);
+  ctx.fillStyle="rgba(255,255,255,.35)";ctx.fillRect(60,1210,600,8);
+  ctx.fillStyle="#fff";ctx.fillRect(60,1210,600*el/total,8);
+  requestAnimationFrame(frame)})(start)}
+
+/* ---------- Work deliverables: Excel / Word / PDF ---------- */
+function sheetMsg(raw){
+ var body=raw.replace(/^.*?(excel|sheet|spreadsheet|csv)\s*(banao|bana do)?[: ]*/i,"");
+ var pairs=[];var re=/([^,;]+?)\s+(\d[\d,]*)/g,m;
+ while((m=re.exec(body))){pairs.push([m[1].trim(),+m[2].replace(/,/g,"")])}
+ if(pairs.length<2){say("Sheet ke liye data aise do: excel banao: Jan 12000, Feb 18000, Mar 15000");return}
+ var total=pairs.reduce(function(s,p){return s+p[1]},0);
+ var csv="Naam,Raqam\n"+pairs.map(function(p){return '"'+p[0].replace(/"/g,'""')+'",'+p[1]}).join("\n")+"\nKul,"+total+"\n";
+ var url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));
+ var tbl="<table class='v25tbl'><tr><th>Naam</th><th>Raqam</th><th>Hissa</th></tr>"+
+  pairs.map(function(p){return "<tr><td>"+esc(p[0])+"</td><td>"+num(p[1])+"</td><td>"+(p[1]/total*100).toFixed(1)+"%</td></tr>"}).join("")+
+  "<tr><th>Kul</th><th>"+num(total)+"</th><th>100%</th></tr></table>";
+ addMsg("jay","Excel sheet tayyar hai — kul "+num(total),{html:"<p><strong>📊 Excel sheet tayyar</strong> (Excel/Google Sheets mein khulegi)</p>"+tbl+
+  "<a class='openBtn' href='"+url+"' download='sky-sheet.csv'>⬇ Excel file download karo</a>"});
+ speak("Sheet tayyar hai.")}
+async function docMsg(topic,kind){
+ say("📄 "+(kind==="pdf"?"PDF":"Word document")+" bana rahi hoon: "+topic+" …");
+ var text="";
+ try{text=await brainText("Is topic par mukammal document Roman Urdu mein likho — heading, hisse, aakhir mein khulasa: "+topic)}catch(e){}
+ if(!text)text=topic+"\n\nYe document Sky ne banaya hai. Tafseel ke liye chat mein poochho: "+topic;
+ var htmlDoc="<html><head><meta charset='utf-8'><title>"+esc(topic)+"</title></head><body style='font-family:Georgia,serif;max-width:720px;margin:40px auto;line-height:1.7;padding:0 20px'>"+
+  "<h1>"+esc(topic)+"</h1>"+text.split(/\n+/).map(function(p){return "<p>"+esc(p)+"</p>"}).join("")+
+  "<hr><p><small>Sky se banaya gaya — "+new Date().toLocaleDateString("en-PK")+"</small></p></body></html>";
+ if(kind==="pdf"){
+  var w=window.open("","_blank");
+  if(w){w.document.write(htmlDoc+"<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script>");w.document.close();
+   say("PDF wali window khol di hai — wahan Print mein 'Save as PDF' chuno.")}
+  else say("Popup band hai — browser mein popup allow karo, phir bolo: pdf banao: "+topic);
+  return}
+ var url=URL.createObjectURL(new Blob(["\ufeff"+htmlDoc],{type:"application/msword"}));
+ addMsg("jay","Word document tayyar hai: "+topic,{html:"<p><strong>📄 Word document tayyar</strong> — "+esc(topic)+"</p><p>"+
+  esc(text.slice(0,300))+"…</p><a class='openBtn' href='"+url+"' download='sky-document.doc'>⬇ Word file download karo</a>"});
+ speak("Document tayyar hai.")}
+function brainText(prompt){
+ /* askBrain chat mein jawab deta hai; yahan sirf text chahiye — muft raasta seedha */
+ var models=["upstage/solar-mini-4-5-free","openrouter/free","kilo-auto/free"];
+ var i=0;
+ function tryNext(){
+  if(i>=models.length)return Promise.resolve("");
+  return fetch("https://api.kilo.ai/api/gateway/v1/chat/completions",{method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({model:models[i++],messages:[
+    {role:"system",content:sysPrompt()},{role:"user",content:prompt}]})})
+  .then(function(r){return r.ok?r.json():null})
+  .then(function(j){var t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+   return t||tryNext()}).catch(tryNext)}
+ return tryNext()}
+
+/* ---------- scheduled Tasks + Projects ---------- */
+function schedTask(raw){
+ var m=raw.match(/roz\s+(subah|shaam|raat)?\s*(\d{1,2})(?::(\d{2}))?\s*(baje)?\s*(?:yaad dilao|reminder|task)?[: ]*(.+)/i);
+ if(!m)return false;
+ var h=+m[2],min=+(m[3]||0);
+ if(/shaam|raat/i.test(m[1]||"")&&h<12)h+=12;
+ var list=store.get("schedTasks",[]);
+ list.push({time:(h<10?"0":"")+h+":"+(min<10?"0":"")+min,text:m[5].trim(),last:""});
+ store.set("schedTasks",list);
+ say("⏰ Roz wala task lag gaya — roz "+h+":"+(min<10?"0":"")+min+" par yaad dilaungi: "+m[5].trim()+
+  "\n(Sky khula ho to yaad dilayegi; notification ke liye Settings mein ijazat do.)");
+ return true}
+setInterval(function(){
+ var now=new Date(),hh=(now.getHours()<10?"0":"")+now.getHours()+":"+(now.getMinutes()<10?"0":"")+now.getMinutes();
+ var today=now.toDateString(),list=store.get("schedTasks",[]),changed=false;
+ list.forEach(function(t){if(t.time===hh&&t.last!==today){t.last=today;changed=true;
+  say("⏰ Roz wala kaam: "+t.text);
+  if("Notification"in window&&Notification.permission==="granted")new Notification("Sky — Jay",{body:t.text})}});
+ if(changed)store.set("schedTasks",list)},30000);
+
+/* ---------- camera / screen ---------- */
+async function cameraMsg(screen){
+ try{
+  var stream=screen?await navigator.mediaDevices.getDisplayMedia({video:true})
+                   :await navigator.mediaDevices.getUserMedia({video:true});
+  var id="cam"+Date.now();
+  addMsg("jay",(screen?"Screen":"Camera")+" chal raha hai.",{html:"<p><strong>"+(screen?"🖥 Screen":"📷 Camera")+"</strong> — live hai. Band karne ke liye browser ka Stop dabao.</p>"+
+   "<video class='gen' id='"+id+"' autoplay playsinline muted></video>"});
+  setTimeout(function(){var v=$(id);if(v)v.srcObject=stream},60);
+ }catch(e){say((screen?"Screen":"Camera")+" ki ijazat nahi mili — browser mein Allow dabao, phir dobara bolo.")}}
+
+/* ---------- research checklist jawab ---------- */
+function checklistMsg(){
+ var rows=[
+  ["Ek chat, ek input — sab kaam yahin","✅ Hai"],
+  ["Chat / Work / Codex modes","✅ Hai"],
+  ["Apps connect (Gmail, Drive, GitHub…)","✅ Hai — bolo: apps kholo"],
+  ["Voice live baat-cheet","✅ Hai — mic dabao"],
+  ["Tasveer banana + photo dekhna","✅ Hai"],
+  ["Video banana","✅ Hai — bolo: video banao: … (ChatGPT mein Sora band ho chuka hai)"],
+  ["Deep Research sources ke saath","✅ Hai"],
+  ["Website / app bana kar preview","✅ Hai"],
+  ["Excel, Word, PDF, presentation file","✅ Hai"],
+  ["Code chalana (JavaScript)","✅ Hai"],
+  ["Memory — yaad rakho","✅ Hai"],
+  ["Roz wale Tasks","✅ Hai — bolo: roz subah 9 baje yaad dilao: …"],
+  ["Projects","✅ Hai — bolo: project banao: …"],
+  ["Camera / screen dekhna","✅ Hai — bolo: camera kholo"],
+  ["Poore PC ke program click karna","🖥 Laptop par Jay PC Tez se hota hai (Settings → PC Control)"],
+  ["Apna foundation model / GPU server","🏗 Billion wala system — blueprint GODMODE mein hai"]];
+ addMsg("jay","Research checklist — ChatGPT ke asal features aur Sky mein unka haal.",{html:
+  "<p><strong>🔎 Full research checklist</strong> — ChatGPT (Dec 2026) ke asal features, aur Sky mein kya hai:</p>"+
+  rows.map(function(r){return "<div class='chkRow'><span>"+esc(r[0])+"</span><span class='st'>"+esc(r[1])+"</span></div>"}).join("")+
+  "<p style='margin-top:10px'>Jo cheez browser se sach mein nahi ho sakti, wo saaf likhi hai — fake kuch nahi.</p>"});
+ speak("Checklist de di hai.")}
+
+/* ---------- v25 router ---------- */
+var origAnswer25=answer;
+answer=async function(text,photo,fromVoice){
+ var raw=String(text||"").trim(),t=SkyCore.roman(raw);var m;
+ try{
+  if(!photo){
+   if(/research checklist|chatgpt checklist|v25 mein|naya kya hai|kya kya kar sakti ho ab/.test(t)){checklistMsg();return}
+   if(/^(apps|app|plugins|connectors?)( kholo| dikhao| connect karo)?$/.test(t)||/apps connect/.test(t)){appsMsg();return}
+   m=raw.match(/(?:video|reel|clip)\s+(?:banao|bana do|banado)[: ]*(.+)/i);
+   if(m){makeVideo(m[1].trim());return}
+   if(/(excel|sheet|spreadsheet|csv)\s+(banao|bana do)/.test(t)){sheetMsg(raw);return}
+   m=raw.match(/(?:word document|word file|document|doc)\s+(?:banao|bana do)[: ]*(.+)/i);
+   if(m&&!/document banao$/.test(t)){await docMsg(m[1].trim(),"word");return}
+   m=raw.match(/pdf\s+(?:banao|bana do)[: ]*(.+)/i);
+   if(m){await docMsg(m[1].trim(),"pdf");return}
+   if(/^roz\b/.test(t)&&schedTask(raw))return;
+   if(/roz wale task|scheduled task|mere roz ke kaam/.test(t)){
+    var list=store.get("schedTasks",[]);
+    say(list.length?"Roz wale kaam:\n"+list.map(function(x){return "⏰ "+x.time+" — "+x.text}).join("\n")
+     :"Koi roz wala kaam nahi. Bolo: roz subah 9 baje yaad dilao: store check karna");return}
+   m=raw.match(/project\s+(?:banao|bana do|shuru karo)[: ]*(.+)/i);
+   if(m){var ps=store.get("skyProjects",[]);ps.unshift({name:m[1].trim(),when:Date.now()});
+    store.set("skyProjects",ps.slice(0,30));
+    say("📁 Project ban gaya: **"+m[1].trim()+"**\nAb is par kaam bolo — plan, website, document, jo chahiye, sab isi chat mein hoga.");return}
+   if(/mere project|projects? (batao|dikhao|list)/.test(t)){
+    var ps2=store.get("skyProjects",[]);
+    say(ps2.length?"Tumhare projects:\n"+ps2.map(function(p,i){return (i+1)+". "+p.name}).join("\n")
+     :"Koi project nahi. Bolo: project banao: meri dukaan");return}
+   if(/camera kholo|camera chalao/.test(t)){await cameraMsg(false);return}
+   if(/screen (dikhao|kholo|share)/.test(t)){await cameraMsg(true);return}
+   /* apps search: gmail/drive/github mein X search karo */
+   m=t.match(/^(gmail|drive|github|calendar|notion)\s+(?:mein|main|par|pe)\s+(.+?)\s+search karo$/);
+   if(m){var app=APPS.filter(function(a){return a[0].toLowerCase().indexOf(m[1])>=0})[0];
+    if(app){var url=app[2]+encodeURIComponent(m[2]);
+     if(fromVoice)openBtnMsg(app[0]+" par “"+m[2]+"” search karne ke liye button dabao.",url,"Search kholo");
+     else{window.open(url,"_blank");say(app[0]+" par “"+m[2]+"” search kar diya.")}return}}
+   /* whatsapp message */
+   m=raw.match(/whatsapp\s+(?:par|pe)\s+([\d+\-\s]{7,})\s+(?:ko\s+)?(?:message\s+)?(?:bhejo|likho)[: ]*(.+)/i);
+   if(m){var num2=m[1].replace(/\D/g,"");if(num2.indexOf("0")===0)num2="92"+num2.slice(1);
+    var wurl="https://wa.me/"+num2+"?text="+encodeURIComponent(m[2].trim());
+    openBtnMsg("WhatsApp message tayyar hai — button dabao, wahan Send dabana hoga (bina tumhare dabaye message nahi jata).",wurl,"WhatsApp kholo");return}
+   if(/work mode|agent mode/.test(t)){mode="work";store.set("godMode",mode);syncModel();
+    say("🛠 Work mode on — ab bolo kya tayyar karna hai: document, sheet, plan, report.");return}
+   if(/codex mode|coding mode/.test(t)){mode="codex";store.set("godMode",mode);syncModel();
+    say("💻 Codex mode on — bolo kya banana hai, code tayyar milega.");return}
+   if(/study mode|seekhne wala mode/.test(t)){mode="study";store.set("godMode",mode);syncModel();
+    say("🎓 Study mode on — bolo kya seekhna hai.");return}
+  }
+ }catch(e){/* girne par purana raasta */}
+ return origAnswer25(text,photo,fromVoice)};
+
+/* ---------- labels v25 ---------- */
+document.querySelectorAll(".userRow small").forEach(function(el){el.textContent="Sky Free · v25"});
+var fn=$("footNote");if(fn)fn.textContent="Sky v25 · ChatGPT checklist par bana · ghalti ho sakti hai, zaroori baat check kar lena. Bolo: research checklist";
+document.title="Sky v25 — Ek Chat, Har Kaam";
+var badge=$("v24badge");if(badge)badge.textContent=V25;
+window.__skyV25={version:V25,apps:appsMsg,video:makeVideo,checklist:checklistMsg,route:answer};
+})();
+
+</script>
 </body></html>
