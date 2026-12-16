@@ -233,13 +233,22 @@ nav button{flex:1;justify-content:center;padding:10px 4px;font-size:12.5px;white
 .bigmode button{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:18px;padding:16px;cursor:pointer;font:inherit}
 .bigmode b{display:block;font-size:16px;margin-bottom:4px}
 .bigmode span{color:var(--mut);font-size:12.5px;line-height:1.45;display:block}
+
+/* ---------- v21 EK CHAT: ek interface, ek input, sab wahin ---------- */
+nav{display:none!important}
+.composer{bottom:calc(14px + env(safe-area-inset-bottom))}
+.wrap{padding-bottom:130px}
+.screen:not(#scr-ghar).on{position:fixed;inset:0;z-index:40;overflow-y:auto;background:var(--bg);padding:16px 16px 40px}
+.screen:not(#scr-ghar).on>*{max-width:880px;margin-left:auto;margin-right:auto}
+.backchat{position:sticky;top:0;z-index:5;display:block;width:100%;max-width:880px;margin:0 auto 6px;border:0;border-radius:14px;padding:13px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
 <div class="glow"></div>
 <div class="wrap">
 <header>
-  <div class="logo">Sky</div><span class="ver">v20 · SAAF</span>
+  <div class="logo">Sky</div><span class="ver">v21 · EK CHAT</span>
   <div class="sp"></div>
   <button class="icobtn" id="themeBtn" title="Rang badlo">◐</button>
   <button class="icobtn" id="voiceBtn" title="Aawaz on/off">🔊</button>
@@ -565,6 +574,9 @@ function setStatus(m,mode){$("statusTxt").textContent=m;
  $("wave").style.display=mode?"flex":"none"}
 /* ---------- screens ---------- */
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.s));
+document.querySelectorAll(".screen:not(#scr-ghar)").forEach(x=>{
+ const b=document.createElement("button");b.className="backchat";b.textContent="← Wapas Chat par";
+ b.onclick=()=>show("ghar");x.prepend(b)});
 function show(s){document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));
  document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("on",x.id==="scr-"+s));
  $("composer").style.display=s==="ghar"?"flex":"none";window.scrollTo({top:0,behavior:"smooth"})}
@@ -665,7 +677,7 @@ $("photoIn").onchange=e=>{const f=e.target.files[0];if(!f)return;
   img.onerror=()=>{pendingPhoto=r.result;toast("Photo lag gayi")};
   img.src=r.result};r.readAsDataURL(f)};
 const CHIPS=["Aaj ka plan banao","Paisa kamana hai, kya karun?","YouTube kholo",
- "Daraz par jacket search karo","Mausam kaisa hai?","500 + 250 kitna hua"];
+ "Daraz par jacket search karo","Tools kholo","500 + 250 kitna hua"];
 $("chips").innerHTML=CHIPS.map(c=>`<button class="chip">${esc(c)}</button>`).join("");
 document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>send(b.textContent));
 /* ---------- data render ---------- */
@@ -1022,6 +1034,10 @@ async function send(text,fromVoice=false){
  if(!pendingPhoto&&/infinity/i.test(text)&&/(kholo|khol|dikhao|show|open)/i.test(text)){
   $("inp").value="";autoGrow();show("infinity");
   toast("PROJECT INFINITY khul gaya — mission likho, agents kaam shuru karenge");return}
+ if(!pendingPhoto&&/^(tools?|kaam|paisa|setting|settings)\s+(kholo|khol do|dikhao|open karo)$/i.test(text)){
+  const map={tool:"tools",tools:"tools",kaam:"kaam",paisa:"paisa",setting:"setting",settings:"setting"};
+  const scr=map[text.toLowerCase().split(/\s+/)[0]];$("inp").value="";autoGrow();show(scr);
+  toast("Khul gaya — wapas chat ke liye upar wala button dabao");return}
  if(!pendingPhoto&&/godmode/i.test(text)&&/(kholo|khol|dikhao|show|open)/i.test(text)){
   $("inp").value="";autoGrow();show("godmode");
   toast("GODMODE khul gaya — agent tap karo ya mode chuno");return}
