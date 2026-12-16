@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky — Big All-in-One Fast PC System</title>
+<meta name="description" content="Sky is a free all-in-one PC system: dashboard, tasks, notes, calculator, timer, passwords, converters, money tracker, calendar, drawing board and PC speed tools.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#082f49;color:#e0f2fe}
+body.light{background:#f0f9ff;color:#0c4a6e}header{padding:22px 28px;background:linear-gradient(120deg,#0284c7,#2563eb,#7c3aed);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h1{margin:0;font-size:44px}header p{margin:4px 0 0;opacity:.94}button{background:#0284c7;color:#fff;border:0;padding:10px 15px;border-radius:10px;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.15)}button.secondary{background:#334155}button.danger{background:#dc2626}button.green{background:#16a34a}
+input,select,textarea{padding:10px;border-radius:9px;border:1px solid #64748b;background:#fff;color:#111;width:100%}
+.layout{display:flex;min-height:80vh}nav{width:220px;padding:18px;background:rgba(56,189,248,.14)}
+nav button{display:block;width:100%;text-align:left;margin:7px 0;background:transparent;color:inherit;border:1px solid rgba(125,211,252,.45)}
+nav button.active{background:#0284c7;color:#fff}main{flex:1;padding:24px;max-width:1180px}section{display:none}section.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:rgba(56,189,248,.13);border:1px solid rgba(125,211,252,.35);border-radius:16px;padding:18px;margin:14px 0}
+.big{font-size:42px;font-weight:800}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}li{margin:9px 0}.done{text-decoration:line-through;opacity:.6}small{opacity:.85}
+.calc{font-size:26px;text-align:right}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.keys button{padding:16px;font-size:18px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #64748b;text-align:left}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal div{padding:12px;text-align:center;border-radius:8px;background:rgba(56,189,248,.16)}.cal .today{background:#0284c7;color:#fff;font-weight:800}
+canvas{background:#fff;border-radius:12px;width:100%;height:340px;touch-action:none}code{background:rgba(15,23,42,.55);color:#bae6fd;padding:3px 7px;border-radius:6px}
+footer{padding:20px;text-align:center;opacity:.8}a{color:#38bdf8}@media(max-width:760px){.layout{flex-direction:column}nav{width:100%;display:flex;flex-wrap:wrap}nav button{width:auto}}
+</style>
+</head>
+<body>
+<header><div><h1>☁️ Sky</h1><p>Big free all-in-one fast system for your PC — everything in one place.</p></div>
+<div class="row"><button class="secondary" onclick="toggleTheme()">🌙 / ☀️ Theme</button><button class="green" onclick="exportData()">⬇ Export backup</button></div></header>
+<div class="layout"><nav id="nav"></nav><main>
+<section id="dashboard"><h2>🏠 Dashboard</h2><div class="grid">
+<div class="card"><div class="big" id="clock">--:--</div><p id="dateLine"></p><p id="greeting"></p></div>
+<div class="card"><h3>✅ Tasks</h3><div class="big" id="statTasks">0</div><p>open tasks</p></div>
+<div class="card"><h3>📝 Notes</h3><div class="big" id="statNotes">0</div><p>saved notes</p></div>
+<div class="card"><h3>💰 Balance</h3><div class="big" id="statMoney">0</div><p>income minus expenses</p></div></div>
+<div class="card"><h3>🔎 Quick search</h3><div class="row"><input id="webSearch" placeholder="Search the web…" onkeydown="if(event.key==='Enter')webGo()"><button onclick="webGo()">Search</button></div>
+<p><a href="https://github.com" target="_blank">GitHub</a> · <a href="https://www.google.com" target="_blank">Google</a> · <a href="https://www.youtube.com" target="_blank">YouTube</a> · <a href="https://mail.google.com" target="_blank">Gmail</a> · <a href="https://en.wikipedia.org" target="_blank">Wikipedia</a></p></div>
+<div class="card"><h3>⭐ What Sky can do</h3><p>PC speed checklist, tasks, notes, calculator, focus timer, stopwatch, strong passwords, unit conversion, text tools, money tracking, BMI, age tools, calendar, drawing board and backup — free, private, saved only on your own PC.</p></div></section>
+<section id="speed"><h2>⚡ PC Tez — Make Your PC Fast</h2><div class="card"><h3>Your PC (from this browser)</h3><p id="pcInfo"></p></div>
+<div class="card"><h3>✅ Speed checklist — tick each step</h3><div id="speedList"></div><p class="big" id="speedScore"></p></div>
+<div class="card"><h3>🪟 Useful Windows shortcuts &amp; commands</h3><ul>
+<li><code>Ctrl + Shift + Esc</code> — Task Manager: see what is slowing the PC</li>
+<li><code>Win + I</code> — Settings · <code>Win + E</code> — File Explorer · <code>Win + L</code> — Lock PC</li>
+<li><code>Win + R</code> then type <code>temp</code> — clear temporary files</li>
+<li><code>Win + R</code> then type <code>msconfig</code> — startup and services</li>
+<li>Settings → Apps → Startup — turn off apps you do not need at start</li>
+<li>Settings → System → Storage → Storage Sense — automatic clean-up</li>
+<li>Keep at least 15–20% of the C: drive free; an SSD and more RAM help most</li></ul></div></section>
+<section id="tasks"><h2>✅ Task Manager</h2><div class="card"><div class="row"><input id="taskText" placeholder="New task…" onkeydown="if(event.key==='Enter')addTask()"><select id="taskPri"><option>Normal</option><option>High</option><option>Low</option></select><input type="date" id="taskDate"><button onclick="addTask()">Add task</button></div><ul id="taskList"></ul></div></section>
+<section id="notes"><h2>📝 Notes</h2><div class="card"><div class="row"><input id="noteTitle" placeholder="Note title"><button onclick="addNote()">Save note</button></div><textarea id="noteText" rows="7" placeholder="Write your note here…"></textarea><div id="noteList"></div></div></section>
+<section id="calculator"><h2>🧮 Calculator</h2><div class="card"><input id="calc" class="calc" placeholder="0" onkeydown="if(event.key==='Enter')calcGo()"><div class="keys" id="keys"></div></div>
+<div class="card"><h3>Percentage</h3><div class="row"><input id="pctA" type="number" placeholder="Percent %"><input id="pctB" type="number" placeholder="of number"><button onclick="pctGo()">Calculate</button></div><p id="pctOut"></p></div></section>
+<section id="timer"><h2>⏱️ Focus Timer &amp; Stopwatch</h2><div class="grid">
+<div class="card"><h3>🍅 Pomodoro / countdown</h3><div class="big" id="timerOut">25:00</div><div class="row"><input id="timerMin" type="number" value="25" min="1"><button onclick="timerStart()">Start</button><button class="secondary" onclick="timerStop()">Stop</button></div></div>
+<div class="card"><h3>⏱️ Stopwatch</h3><div class="big" id="swOut">00:00.0</div><div class="row"><button onclick="swStart()">Start</button><button class="secondary" onclick="swStop()">Pause</button><button class="danger" onclick="swReset()">Reset</button></div></div></div></section>
+<section id="password"><h2>🔐 Password Generator</h2><div class="card"><div class="row"><input id="pwLen" type="number" value="16" min="6" max="64"><button onclick="makePw()">Generate strong password</button></div>
+<input id="pwOut" readonly placeholder="Your password will appear here" style="margin-top:12px;font-size:20px"><p><button class="green" onclick="copyPw()">Copy password</button></p><small>Generated on your PC only. Nothing is sent anywhere.</small></div></section>
+<section id="converter"><h2>🔄 Unit Converter</h2><div class="card"><div class="row"><input id="convVal" type="number" value="1"><select id="convType"><option value="km-mi">Kilometres → Miles</option><option value="mi-km">Miles → Kilometres</option><option value="kg-lb">Kilograms → Pounds</option><option value="lb-kg">Pounds → Kilograms</option><option value="c-f">°C → °F</option><option value="f-c">°F → °C</option><option value="m-ft">Metres → Feet</option><option value="ft-m">Feet → Metres</option><option value="gb-mb">GB → MB</option><option value="mb-gb">MB → GB</option></select><button onclick="convert()">Convert</button></div><div class="big" id="convOut"></div></div></section>
+<section id="texttools"><h2>✍️ Text Tools</h2><div class="card"><textarea id="txt" rows="8" placeholder="Paste or type text…" oninput="textStats()"></textarea><p id="txtStats">0 words · 0 characters</p>
+<div class="row"><button onclick="txtChange('upper')">UPPERCASE</button><button onclick="txtChange('lower')">lowercase</button><button onclick="txtChange('title')">Title Case</button><button onclick="txtChange('reverse')">Reverse</button><button class="green" onclick="downloadText()">Download .txt</button></div></div></section>
+<section id="money"><h2>💰 Money Tracker</h2><div class="card"><div class="row"><input id="moneyName" placeholder="Description"><input id="moneyAmt" type="number" placeholder="Amount"><select id="moneyKind"><option value="income">Income</option><option value="expense">Expense</option></select><button onclick="addMoney()">Add</button></div>
+<p class="big" id="moneyTotal">0</p><table><thead><tr><th>Description</th><th>Type</th><th>Amount</th><th></th></tr></thead><tbody id="moneyList"></tbody></table></div></section>
+<section id="health"><h2>❤️ Health &amp; Date Tools</h2><div class="grid">
+<div class="card"><h3>BMI calculator</h3><input id="bmiKg" type="number" placeholder="Weight (kg)"><input id="bmiCm" type="number" placeholder="Height (cm)" style="margin:8px 0"><button onclick="bmiGo()">Calculate BMI</button><p id="bmiOut"></p></div>
+<div class="card"><h3>Age / days calculator</h3><input type="date" id="birth"><button onclick="ageGo()" style="margin-top:8px">Calculate</button><p id="ageOut"></p></div></div></section>
+<section id="calendar"><h2>📅 Calendar</h2><div class="card"><h3 id="calTitle"></h3><div class="cal" id="calGrid"></div></div></section>
+<section id="draw"><h2>🎨 Drawing Board</h2><div class="card"><div class="row"><input type="color" id="penColour" value="#0284c7"><input type="range" id="penSize" min="1" max="24" value="4"><button class="danger" onclick="clearDraw()">Clear</button><button class="green" onclick="saveDraw()">Download drawing</button></div><canvas id="board" width="1000" height="420" style="margin-top:12px"></canvas></div></section>
+<section id="settings"><h2>⚙️ Settings &amp; Backup</h2><div class="card"><p>All Sky data stays in this browser on your PC (localStorage). Export a backup before clearing browser data.</p>
+<div class="row"><button class="green" onclick="exportData()">Export backup (JSON)</button><label>Import backup <input type="file" accept=".json" onchange="importData(event)"></label><button class="danger" onclick="clearAll()">Delete all my data</button></div></div></section>
+</main></div>
+<footer>Sky — free for everyone · MIT licence · Works offline after download · Made for PC</footer>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('sky_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('sky_'+k,JSON.stringify(v))}};
+const pages=[['dashboard','🏠 Dashboard'],['speed','⚡ PC Tez / Speed'],['tasks','✅ Tasks'],['notes','📝 Notes'],['calculator','🧮 Calculator'],['timer','⏱️ Timer'],['password','🔐 Passwords'],['converter','🔄 Converter'],['texttools','✍️ Text Tools'],['money','💰 Money'],['health','❤️ Health & Dates'],['calendar','📅 Calendar'],['draw','🎨 Drawing'],['settings','⚙️ Settings']];
+$('nav').innerHTML=pages.map(p=>'<button data-p="'+p[0]+'" onclick="show(\''+p[0]+'\')">'+p[1]+'</button>').join('');
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.p===id));refresh()}
+function toggleTheme(){document.body.classList.toggle('light');store.set('light',document.body.classList.contains('light'))}
+if(store.get('light',false))document.body.classList.add('light');
+function tick(){const n=new Date();$('clock').textContent=n.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('dateLine').textContent=n.toLocaleDateString([],{weekday:'long',day:'numeric',month:'long',year:'numeric'});const h=n.getHours();$('greeting').textContent=h<12?'Good morning ☀️':h<18?'Good afternoon 🌤️':'Good evening 🌙'}
+setInterval(tick,1000);tick();
+function webGo(){const q=$('webSearch').value.trim();if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank')}
+const speedSteps=['Restart the PC','Close heavy apps in Task Manager (Ctrl + Shift + Esc)','Turn off unneeded startup apps','Delete temporary files and empty the Recycle Bin','Uninstall apps you never use','Run Windows Update and update drivers','Run a full antivirus scan','Free up disk space (keep 15–20% of C: free)','Turn on Storage Sense','Check the browser: close extra tabs and extensions','Use an SSD for Windows if possible','Add more RAM if the PC still feels slow'];
+let speedDone=store.get('speed',[]);
+function renderSpeed(){$('speedList').innerHTML=speedSteps.map((s,i)=>'<label style="display:block;margin:10px 0"><input type="checkbox" style="width:auto" '+(speedDone.includes(i)?'checked':'')+' onchange="toggleSpeed('+i+',this.checked)"> '+s+'</label>').join('');$('speedScore').textContent=speedDone.length+' / '+speedSteps.length+' done'+(speedDone.length===speedSteps.length?' 🎉 PC tez!':'')}
+function toggleSpeed(i,on){speedDone=on?[...new Set([...speedDone,i])]:speedDone.filter(x=>x!==i);store.set('speed',speedDone);renderSpeed()}
+$('pcInfo').innerHTML='Platform: <b>'+esc(navigator.platform||'unknown')+'</b> · CPU threads: <b>'+(navigator.hardwareConcurrency||'?')+'</b> · Device memory: <b>'+(navigator.deviceMemory?navigator.deviceMemory+' GB':'not reported')+'</b> · Online: <b>'+(navigator.onLine?'yes':'no')+'</b> · Screen: <b>'+screen.width+'×'+screen.height+'</b>';
+let tasks=store.get('tasks',[]),notes=store.get('notes',[]),money=store.get('money',[]);
+function refresh(){$('statTasks').textContent=tasks.filter(t=>!t.done).length;$('statNotes').textContent=notes.length;const bal=money.reduce((s,m)=>s+(m.kind==='income'?m.amt:-m.amt),0);$('statMoney').textContent=bal.toLocaleString();$('moneyTotal').textContent='Balance: '+bal.toLocaleString()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addTask(){const t=$('taskText').value.trim();if(!t)return;tasks.push({t,pri:$('taskPri').value,date:$('taskDate').value,done:false});$('taskText').value='';saveTasks()}
+function saveTasks(){store.set('tasks',tasks);$('taskList').innerHTML=tasks.map((t,i)=>'<li><input type="checkbox" style="width:auto" '+(t.done?'checked':'')+' onchange="tasks['+i+'].done=this.checked;saveTasks()"> <span class="'+(t.done?'done':'')+'">'+esc(t.t)+'</span> <small>['+t.pri+(t.date?' · '+t.date:'')+']</small> <button class="danger" onclick="tasks.splice('+i+',1);saveTasks()">Delete</button></li>').join('')||'<li>No tasks yet. Add your first task above.</li>';refresh()}
+function addNote(){const title=$('noteTitle').value.trim()||'Untitled note',text=$('noteText').value.trim();if(!text)return;notes.unshift({title,text,when:new Date().toLocaleString()});$('noteTitle').value='';$('noteText').value='';saveNotes()}
+function saveNotes(){store.set('notes',notes);$('noteList').innerHTML=notes.map((n,i)=>'<div class="card"><h3>'+esc(n.title)+'</h3><small>'+n.when+'</small><p>'+esc(n.text).replace(/\n/g,'<br>')+'</p><button class="danger" onclick="notes.splice('+i+',1);saveNotes()">Delete note</button></div>').join('');refresh()}
+$('keys').innerHTML=['7','8','9','/','4','5','6','*','1','2','3','-','0','.','C','+','=','(',')','%'].map(k=>'<button onclick="calcKey(\''+k+'\')">'+k+'</button>').join('');
+function calcKey(k){if(k==='C')$('calc').value='';else if(k==='=')calcGo();else $('calc').value+=k}
+function calcGo(){const v=$('calc').value;if(!/^[0-9+\-*/().% ]+$/.test(v)){$('calc').value='Error';return}try{$('calc').value=Function('return ('+v.replace(/%/g,'/100')+')')()}catch(e){$('calc').value='Error'}}
+function pctGo(){$('pctOut').textContent=$('pctA').value+'% of '+$('pctB').value+' = '+(Number($('pctA').value)*Number($('pctB').value)/100)}
+let timerInt=null,timerLeft=1500;function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function timerStart(){timerStop();timerLeft=Math.max(1,Number($('timerMin').value)||25)*60;$('timerOut').textContent=fmt(timerLeft);timerInt=setInterval(()=>{timerLeft--;$('timerOut').textContent=fmt(Math.max(0,timerLeft));if(timerLeft<=0){timerStop();alert('⏰ Time is up! Take a break.');try{new AudioContext().createOscillator().start()}catch(e){}}},1000)}
+function timerStop(){if(timerInt)clearInterval(timerInt);timerInt=null}
+let swInt=null,swStartAt=0,swElapsed=0;
+function swShow(){const t=swElapsed+(swInt?Date.now()-swStartAt:0);$('swOut').textContent=fmt(Math.floor(t/1000))+'.'+Math.floor(t%1000/100)}
+function swStart(){if(swInt)return;swStartAt=Date.now();swInt=setInterval(swShow,100)}
+function swStop(){if(!swInt)return;swElapsed+=Date.now()-swStartAt;clearInterval(swInt);swInt=null;swShow()}
+function swReset(){swStop();swElapsed=0;swShow()}
+function makePw(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*_-+=';const len=Math.min(64,Math.max(6,Number($('pwLen').value)||16));const a=new Uint32Array(len);crypto.getRandomValues(a);$('pwOut').value=[...a].map(n=>chars[n%chars.length]).join('')}
+function copyPw(){if($('pwOut').value)navigator.clipboard.writeText($('pwOut').value).then(()=>alert('Password copied'))}
+function convert(){const v=Number($('convVal').value),t=$('convType').value;const f={'km-mi':v*0.621371,'mi-km':v*1.60934,'kg-lb':v*2.20462,'lb-kg':v/2.20462,'c-f':v*9/5+32,'f-c':(v-32)*5/9,'m-ft':v*3.28084,'ft-m':v/3.28084,'gb-mb':v*1024,'mb-gb':v/1024};$('convOut').textContent=Number(f[t].toFixed(4)).toLocaleString()}
+function textStats(){const v=$('txt').value;$('txtStats').textContent=(v.trim()?v.trim().split(/\s+/).length:0)+' words · '+v.length+' characters · '+v.split('\n').length+' lines'}
+function txtChange(m){let v=$('txt').value;if(m==='upper')v=v.toUpperCase();if(m==='lower')v=v.toLowerCase();if(m==='title')v=v.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());if(m==='reverse')v=[...v].reverse().join('');$('txt').value=v;textStats()}
+function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function downloadText(){download('sky-note.txt',$('txt').value,'text/plain')}
+function addMoney(){const name=$('moneyName').value.trim(),amt=Number($('moneyAmt').value);if(!name||!amt)return;money.unshift({name,amt,kind:$('moneyKind').value});$('moneyName').value='';$('moneyAmt').value='';saveMoney()}
+function saveMoney(){store.set('money',money);$('moneyList').innerHTML=money.map((m,i)=>'<tr><td>'+esc(m.name)+'</td><td>'+m.kind+'</td><td>'+(m.kind==='income'?'+':'−')+m.amt.toLocaleString()+'</td><td><button class="danger" onclick="money.splice('+i+',1);saveMoney()">Delete</button></td></tr>').join('');refresh()}
+function bmiGo(){const kg=Number($('bmiKg').value),m=Number($('bmiCm').value)/100;if(!kg||!m)return;const bmi=kg/(m*m);$('bmiOut').textContent='BMI: '+bmi.toFixed(1)+' — '+(bmi<18.5?'underweight':bmi<25?'healthy range':bmi<30?'overweight':'obese range')}
+function ageGo(){if(!$('birth').value)return;const b=new Date($('birth').value),n=new Date();let age=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))age--;$('ageOut').textContent='Age: '+age+' years · '+Math.floor((n-b)/86400000).toLocaleString()+' days lived'}
+function drawCalendar(){const n=new Date(),y=n.getFullYear(),m=n.getMonth();$('calTitle').textContent=n.toLocaleDateString([],{month:'long',year:'numeric'});const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>'<div><b>'+d+'</b></div>').join('');for(let i=0;i<first;i++)h+='<div></div>';for(let d=1;d<=days;d++)h+='<div class="'+(d===n.getDate()?'today':'')+'">'+d+'</div>';$('calGrid').innerHTML=h}
+const board=$('board'),ctx=board.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,board.width,board.height);let drawing=false;
+function pos(e){const r=board.getBoundingClientRect();return{x:(e.clientX-r.left)*board.width/r.width,y:(e.clientY-r.top)*board.height/r.height}}
+board.addEventListener('pointerdown',e=>{drawing=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
+board.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.strokeStyle=$('penColour').value;ctx.lineWidth=$('penSize').value;ctx.lineCap='round';ctx.lineTo(p.x,p.y);ctx.stroke()});
+['pointerup','pointerleave'].forEach(ev=>board.addEventListener(ev,()=>drawing=false));
+function clearDraw(){ctx.fillStyle='#fff';ctx.fillRect(0,0,board.width,board.height)}
+function saveDraw(){const a=document.createElement('a');a.href=board.toDataURL('image/png');a.download='sky-drawing.png';a.click()}
+function exportData(){download('sky-backup.json',JSON.stringify({tasks,notes,money,speedDone},null,2),'application/json')}
+function importData(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);tasks=d.tasks||[];notes=d.notes||[];money=d.money||[];speedDone=d.speedDone||[];saveTasks();saveNotes();saveMoney();renderSpeed();alert('Backup imported')}).catch(()=>alert('That file is not a valid Sky backup'))}
+function clearAll(){if(!confirm('Delete ALL Sky data on this PC?'))return;tasks=[];notes=[];money=[];speedDone=[];store.set('speed',speedDone);saveTasks();saveNotes();saveMoney();renderSpeed()}
+saveTasks();saveNotes();saveMoney();renderSpeed();drawCalendar();show('dashboard');
+</script>
+</body>
+</html>
