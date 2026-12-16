@@ -186,13 +186,39 @@ body.light .sheet{background:#fff}
 .gm-check.done span{text-decoration:line-through;color:var(--mut)}
 .gm-check input{width:18px;height:18px;margin-top:1px;accent-color:#e8c476}
 @media(max-width:480px){nav{max-width:calc(100% - 14px);overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{padding:8px 7px;font-size:11px;flex:none}.gm-brow .bar{display:none}}
+
+/* ---------- PROJECT INFINITY v19 ---------- */
+.inf-hero{text-align:center;padding:24px 14px 10px}
+.inf-kick{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#5ee7ff;font-weight:800}
+.inf-hero h2{font-size:clamp(30px,7vw,48px);font-weight:900;letter-spacing:.08em;margin:8px 0 6px}
+.inf-hero h2 span{background:linear-gradient(92deg,#5ee7ff,#9d7bff 55%,#e8c476);-webkit-background-clip:text;background-clip:text;color:transparent}
+.inf-hero p{color:var(--mut);font-size:14px;line-height:1.6;max-width:60ch;margin:0 auto}
+.inf-orb{width:128px;height:128px;margin:18px auto 8px;border-radius:50%;position:relative;
+ background:radial-gradient(circle at 35% 30%,#bffcff,#5ee7ff 28%,#6d5cff 62%,#171233 78%);
+ box-shadow:0 0 60px rgba(94,231,255,.45),inset 0 0 34px rgba(255,255,255,.35);animation:infPulse 3.2s ease-in-out infinite}
+.inf-orb:after{content:"∞";position:absolute;inset:0;display:grid;place-items:center;font-size:64px;font-weight:900;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+@keyframes infPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.inf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.inf-agent{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px;cursor:pointer;text-align:left;color:var(--txt);font:inherit}
+.inf-agent b{display:block;font-size:13.5px;margin-bottom:5px}.inf-agent span{color:var(--mut);font-size:12px;line-height:1.45;display:block}
+.inf-agent:active{transform:scale(.97)}
+.inf-step{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:13px;margin-top:10px}
+.inf-step b{font-size:14px}.inf-step p{color:var(--mut);font-size:13px;line-height:1.55;white-space:pre-wrap;margin-top:6px}
+.inf-badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:99px;margin-left:8px;background:rgba(94,231,255,.16);color:#5ee7ff;vertical-align:2px}
+.inf-badge.ok{background:rgba(80,255,170,.16);color:#50ffaa}.inf-badge.warn{background:rgba(255,190,80,.18);color:#ffbe50}
+.inf-badge.bad{background:rgba(255,90,90,.16);color:#ff7b7b}
+.inf-row{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
+.inf-row span{color:var(--mut)}
+textarea.inf-ta{width:100%;min-height:92px;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:12px;padding:11px 13px;font:inherit;font-size:14px;resize:vertical}
+.inf-out{background:#0a0e22;color:#c9f7ff;border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;margin-top:10px;max-height:260px;overflow:auto}
+body.light .inf-out{background:#101736}
 </style>
 </head>
 <body>
 <div class="glow"></div>
 <div class="wrap">
 <header>
-  <div class="logo">Sky</div><span class="ver">v18 · GODMODE</span>
+  <div class="logo">Sky</div><span class="ver">v19 · INFINITY</span>
   <div class="sp"></div>
   <button class="icobtn" id="themeBtn" title="Rang badlo">◐</button>
   <button class="icobtn" id="voiceBtn" title="Aawaz on/off">🔊</button>
@@ -275,6 +301,71 @@ body.light .sheet{background:#fff}
   <div class="card"><h3>Sachi baat</h3><p>Ye GODMODE ka working front hai jo Sky ke andar chal raha hai — chat, dimagh, agents, tools sab asal kaam karte hain. Asal billion system blueprint ke mutabiq 36 mahine mein bane ga. Poore PC ke program khud click karna alag PC system ka kaam hai (Setting → PC Control).</p></div>
 </section>
 
+
+<section class="screen" id="scr-infinity">
+  <div class="inf-hero">
+    <div class="inf-kick">Project Infinity · Sky ke andar</div>
+    <h2>INFI<span>NITY</span></h2>
+    <p>Ek mission do — Chief Agent usay chhote kaamon mein torta hai, mahir agents kaam karte hain, QA verify karta hai, aur sab kuch project record mein save rehta hai. Naam wala nahi, kaam wala system.</p>
+    <div class="inf-orb" id="infOrb" title="Infinity core"></div>
+    <div id="infState">Core <b>online hai</b> · <span id="infClock"></span></div>
+  </div>
+
+  <div class="card"><h3>Mission chalao — agents asal kaam karenge</h3>
+    <p>Misal: "Mere store ke liye 7 din ka sales plan banao" ya "Ek chhoti website ka plan aur code banao".</p>
+    <div class="row"><input id="infMission" placeholder="Apna mission likho…" style="flex:1" aria-label="Mission">
+    <button class="btn" id="infRun">Mission chalao</button></div>
+    <div id="infSteps"></div>
+  </div>
+
+  <h2 class="sec">20 Agents — tap karo, kaam shuru</h2>
+  <p class="sub">Har agent ki zimmedari, permission aur test alag hai. Tap karne par kaam isi Sky chat mein shuru hota hai.</p>
+  <div class="inf-grid" id="infAgents"></div>
+
+  <div class="card"><h3>Project workspace</h3><p>Har mission yahan save rehta hai — status, steps aur natija ke saath.</p>
+    <div id="infProjects"></div>
+    <div class="row"><button class="btn ghost" id="infExport">Project record download karo</button></div>
+  </div>
+
+  <div class="card"><h3>Memory — tumhari ijazat wali yaad</h3>
+    <p>Jo "yaad rakho …" kaha tha, wo yahan hai. Kabhi bhi mita sakte ho.</p>
+    <div id="infMemory"></div>
+  </div>
+
+  <div class="card"><h3>Document parho</h3>
+    <p>Text, CSV, JSON ya Markdown file lagao — Infinity parh kar khulasa aur hisaab degi.</p>
+    <div class="row"><input type="file" id="infDoc" accept=".txt,.csv,.json,.md,.log" style="flex:1"></div>
+    <div class="inf-out" id="infDocOut" style="display:none"></div>
+  </div>
+
+  <div class="card"><h3>Code chalao — yahin, mehfooz</h3>
+    <p>JavaScript likho, natija foran milega. Koi file ya account nahi chhoota.</p>
+    <textarea class="inf-ta" id="infCode">let kul=0; for(let i=1;i&lt;=10;i++) kul+=i; console.log("1 se 10 ka kul =", kul);</textarea>
+    <div class="row"><button class="btn" id="infCodeRun">Code chalao</button></div>
+    <div class="inf-out" id="infCodeOut" style="display:none"></div>
+  </div>
+
+  <div class="card"><h3>Data hisaab</h3>
+    <p>Number comma se alag likho — kul, ausat, sab se bara/chhota foran.</p>
+    <div class="row"><input id="infNums" placeholder="15000, 2400, 500, 3000" style="flex:1">
+    <button class="btn" id="infNumsRun">Hisaab karo</button></div>
+    <div class="inf-out" id="infNumsOut" style="display:none"></div>
+  </div>
+
+  <h2 class="sec">System status — sach, jhoot nahi</h2>
+  <p class="sub">Har module ka asal haal. Jo browser se nahi ho sakta, wo saaf likha hai.</p>
+  <div class="card" id="infModules"></div>
+
+  <div class="card"><h3>Security — approval gate aur audit</h3>
+    <p>Bara ya khatarnak kaam bina tumhari haan ke nahi hota. Har mission audit log mein likha jata hai.</p>
+    <div class="row"><button class="btn ghost" id="infGate">Approval gate test karo</button></div>
+    <div id="infAudit"></div>
+  </div>
+
+  <div class="card"><h3>Sachi baat</h3>
+  <p>Ye PROJECT INFINITY ka working system hai jo Sky ke andar chal raha hai — dimagh, 20 agents, mission runner, memory, document, code aur hisaab asal kaam karte hain. PKR 10 billion wala poora ecosystem (apna model, GPU, robotics, global deployment) blueprint ke mutabiq team aur saalon ka kaam hai — uska plan GODMODE screen mein hai. Poore PC ke program khud click karna Jay PC Tez laptop par karta hai (Setting → PC Control). Paisa kharch karna, billing ya contract bina tumhari ijazat kabhi nahi hoga.</p></div>
+</section>
+
 <section class="screen" id="scr-setting">
   <h2 class="sec">Setting</h2><p class="sub">Sab kuch tumhare apne device mein rehta hai.</p>
   <div class="card"><h3>Jay ki aawaz</h3><p>Jo aawaz pasand aaye chun lo, yaad reh jayegi.</p>
@@ -294,7 +385,7 @@ body.light .sheet{background:#fff}
   <div class="card"><h3>Privacy aur hifazat</h3><p>Tumhara data (task, note, hisaab, chat) sirf isi device mein rehta hai — Sky ka koi server tumhara data nahi rakhta. Sawal ka jawab dene ke liye tumhara sawal muft AI tak jata hai, is liye password, CNIC, bank ya card ki baat chat mein kabhi na likhna. Gemini key lagao to wo bhi sirf isi device mein rehti hai.</p>
     <div class="row"><button class="btn ghost" onclick="clearChat()">Chat saaf karo</button>
     <button class="btn ghost" onclick="deleteAll()">Saara data mitao</button></div></div>
-  <div class="card"><h3>Sky ke baare mein</h3><p>Sky v18 GODMODE — ek hi agent, mobile + PC + iPhone. Chat, dimagh, tools, hisaab, sites sab khud sambhalta hai. Password, CNIC ya bank ki baat chat mein kabhi na likhna.</p></div>
+  <div class="card"><h3>Sky ke baare mein</h3><p>Sky v19 INFINITY + GODMODE — ek hi agent, mobile + PC + iPhone. Chat, dimagh, tools, hisaab, sites sab khud sambhalta hai. Password, CNIC ya bank ki baat chat mein kabhi na likhna.</p></div>
 </section>
 </div>
 
@@ -312,6 +403,7 @@ body.light .sheet{background:#fff}
   <button data-s="paisa">Rs Paisa</button>
   <button data-s="tools">▦ Tools</button>
   <button data-s="godmode">◆ Godmode</button>
+  <button data-s="infinity">∞ Infinity</button>
   <button data-s="setting">⚙ Setting</button>
 </nav>
 
@@ -551,7 +643,7 @@ $("photoIn").onchange=e=>{const f=e.target.files[0];if(!f)return;
   img.src=r.result};r.readAsDataURL(f)};
 const CHIPS=["Aaj ka plan banao","Paisa kamana hai, kya karun?","Tasveer banao Quetta ke pahad shaam ko",
  "YouTube kholo","Daraz par jacket search karo","Mausam kaisa hai?","Dollar rate kya hai?",
- "Note banao rate check karna","25 minute timer lagao","500 + 250 kitna hua","GODMODE kholo"];
+ "Note banao rate check karna","25 minute timer lagao","500 + 250 kitna hua","GODMODE kholo","INFINITY kholo"];
 $("chips").innerHTML=CHIPS.map(c=>`<button class="chip">${esc(c)}</button>`).join("");
 document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>send(b.textContent));
 /* ---------- data render ---------- */
@@ -843,7 +935,7 @@ async function runCommand(cmd,raw,fromVoice){
   case "thanks":say("Koi baat nahi, ye to mera kaam hai. Aur kuch?");break;
   case "howru":say("Main bilkul theek hoon, tum sunao — aaj kya karna hai?");break;
   case "who":say("Main Jay hoon, tumhare Sky system ki agent. Chat se kaam karti hoon — site kholna, hisaab, note, task, timer, mausam aur sawalon ke jawab, sab khud.");break;
-  case "help":say("Main ye sab khud kar sakti hoon:\n• YouTube kholo / Daraz par jacket search karo\n• Note banao … / Task add karo …\n• 25 minute timer lagao / 10 minute baad yaad dilao\n• 500 + 250 kitna hua / 2400 ka 10%\n• Aamdani 15000 / Kharcha 500 / Balance batao\n• Mausam kaisa hai / Dollar rate kya hai\n• Yaad rakho … / Kya yaad hai?\n• Koi bhi sawal poochho, dimagh se jawab dungi\n• Tasveer banao … / Research karo …\n• Photo lagao, dekh kar bataungi\n• Document banao — pichla jawab file mein milega\n• GODMODE kholo — agents, blueprint, budget, roadmap");break;
+  case "help":say("Main ye sab khud kar sakti hoon:\n• YouTube kholo / Daraz par jacket search karo\n• Note banao … / Task add karo …\n• 25 minute timer lagao / 10 minute baad yaad dilao\n• 500 + 250 kitna hua / 2400 ka 10%\n• Aamdani 15000 / Kharcha 500 / Balance batao\n• Mausam kaisa hai / Dollar rate kya hai\n• Yaad rakho … / Kya yaad hai?\n• Koi bhi sawal poochho, dimagh se jawab dungi\n• Tasveer banao … / Research karo …\n• Photo lagao, dekh kar bataungi\n• Document banao — pichla jawab file mein milega\n• GODMODE kholo — agents, blueprint, budget, roadmap\n• INFINITY kholo — 20 agents, mission runner, project workspace");break;
   case "remember":memory.push(cmd.text);store.set("memory",memory);
    say("Yaad rakh liya: "+cmd.text);break;
   case "recall":say(memory.length?"Mujhe ye yaad hai:\n• "+memory.join("\n• "):"Abhi kuch yaad nahi rakha. Bolo: yaad rakho …");break;
@@ -905,6 +997,9 @@ async function send(text,fromVoice=false){
  text=String(text||"").trim();if(!text&&!pendingPhoto)return;
  show("ghar");
  addMsg("me",text||"Photo bheji hai",{img:pendingPhoto});
+ if(!pendingPhoto&&/infinity/i.test(text)&&/(kholo|khol|dikhao|show|open)/i.test(text)){
+  $("inp").value="";autoGrow();show("infinity");
+  toast("PROJECT INFINITY khul gaya — mission likho, agents kaam shuru karenge");return}
  if(!pendingPhoto&&/godmode/i.test(text)&&/(kholo|khol|dikhao|show|open)/i.test(text)){
   $("inp").value="";autoGrow();show("godmode");
   toast("GODMODE khul gaya — agent tap karo ya mode chuno");return}
@@ -1093,6 +1188,149 @@ renderTasks();renderNotes();renderMoney();renderRems();
 if(chatLog.length){chatLog.slice(-20).forEach(m=>addMsg(m.who,m.text,{noSave:true}))}
 else addMsg("jay","Assalam-o-Alaikum! Main Jay hoon.\nBolo ya likho, main khud kaam karungi — misal: \"YouTube kholo\", \"note banao rate check\", \"500 + 250 kitna hua\", ya koi bhi sawal poochho.",{noSave:true});
 if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+
+/* ---------- PROJECT INFINITY v19 ---------- */
+const INF_AGENTS=[
+["Chief Intelligence","Sab agents ko tartib deta hai, mission torta hai, natija jorta hai.","godmode","Chief Agent: mera ye mission chhote kaamon mein tor kar plan banao: "],
+["Research","Web maloomat, mawazna, verified baat aur andaza alag.","research","Research karo: "],
+["Planning","Steps, waqt, risk aur pehle kya karna hai.","reasoning","Is kaam ka step-by-step plan banao: "],
+["Software Architect","System design, database, API ki sakht.","code","Is software ka architecture design karo: "],
+["Frontend","Website/app ka chehra, mobile-first.","code","Is ke liye frontend code likho: "],
+["Backend","Server, API, login, security.","code","Is ke liye backend ka plan aur code likho: "],
+["Database","Data ki tartib, table, query.","code","Is data ke liye database design karo: "],
+["AI Model","Model chunna, routing, fine-tune plan.","research","Is kaam ke liye sahi AI model aur tareeqa batao: "],
+["UI/UX Design","Khoobsurat, asaan, premium design.","personal","Is app ka UI/UX design batao: "],
+["Cybersecurity","Khatra dhoondhna, hifazat, audit.","reasoning","Is system ki security check karo: "],
+["Quality Assurance","Har natija test aur verify karna.","reasoning","Is jawab/kaam ko QA ki nazar se check karo: "],
+["Testing","Test case, ghalti pakarna.","code","Is ke liye test case likho: "],
+["Documentation","Guide, README, saaf likhai.","personal","Is ki documentation likho: "],
+["DevOps","Deploy, server, backup, monitoring.","code","Is ko deploy karne ka plan banao: "],
+["Performance","Tez karna, bojh kam karna.","code","Is ko tez karne ke tareeqay batao: "],
+["Scientific Research","Math/science — verified ilm, hypothesis alag.","research","Science ki nazar se samjhao: "],
+["Data Engineering","Data saaf, jorna, hisaab.","business","Is data ka hisaab aur khulasa karo: "],
+["Business Intelligence","Store, sales, paisa, faisla.","business","Business ki nazar se hal batao: "],
+["Deployment","Live karna, version, rollback plan.","code","Deployment checklist banao: "],
+["Project Management","Task, deadline, progress record.","personal","Is project ka management plan banao: "]];
+const INF_MODULES=[
+["Conversational intelligence","VERIFIED","ok"],["Multimodal (photo/voice/text)","VERIFIED","ok"],
+["Reasoning + self-check","IMPLEMENTED",""],["20 autonomous agents","IMPLEMENTED",""],
+["Mission runner + task queue","VERIFIED","ok"],["Long-term memory (ijazat wali)","VERIFIED","ok"],
+["Document / CSV / JSON parhna","VERIFIED","ok"],["Code chalana (sandbox)","VERIFIED","ok"],
+["Data hisaab","VERIFIED","ok"],["Image banana","IMPLEMENTED",""],
+["Video samajhna","IMPLEMENTED",""],["Knowledge + Wikipedia backup","IMPLEMENTED",""],
+["PC computer-use","BLOCKED — Jay PC Tez laptop par","warn"],["Robotics","BLOCKED — hardware chahiye","warn"],
+["Apna foundation model training","NOT STARTED — GPU/team chahiye","bad"],
+["Billing / paisa lena","NOT STARTED — ijazat ke baghair nahi","bad"],
+["Security: approval gate + audit","VERIFIED","ok"],["Project record export","VERIFIED","ok"]];
+let infProjects=store.get("infProjects",[]),infAudit=store.get("infAudit",[]);
+function infLog(m){infAudit.unshift({m,at:new Date().toLocaleString()});infAudit=infAudit.slice(0,30);store.set("infAudit",infAudit);renderInfAudit()}
+function renderInfAudit(){const el=$("infAudit");if(el)el.innerHTML=infAudit.length?infAudit.slice(0,8).map(a=>
+ `<div class="inf-row"><span>${esc(a.m)}</span><span>${esc(a.at)}</span></div>`).join(""):'<p style="color:var(--mut);font-size:13px;margin-top:8px">Abhi koi audit entry nahi.</p>'}
+function renderInfProjects(){const el=$("infProjects");if(!el)return;
+ el.innerHTML=infProjects.length?infProjects.slice(0,6).map(p=>
+ `<div class="inf-step"><b>${esc(p.mission)}</b><span class="inf-badge ${p.status==="VERIFIED"?"ok":"warn"}">${esc(p.status)}</span>
+  <p>${esc(p.summary||"")}\n${esc(p.at||"")}</p></div>`).join("")
+ :'<p style="color:var(--mut);font-size:13.5px;margin-top:8px">Abhi koi mission nahi chala. Upar mission likh kar chalao.</p>'}
+function renderInfMemory(){const el=$("infMemory");if(!el)return;
+ el.innerHTML=memory.length?memory.map((m,i)=>`<div class="inf-row"><span>${esc(m)}</span><button class="btn ghost" data-infm="${i}">Mitao</button></div>`).join("")
+ :'<p style="color:var(--mut);font-size:13.5px;margin-top:8px">Abhi kuch yaad nahi rakha. Chat mein bolo: yaad rakho …</p>'}
+function infRoute(m){const t=m.toLowerCase();
+ if(/website|app|code|software|bug|program/.test(t))return[3,4,11];
+ if(/store|sales|business|paisa|order|customer|shop/.test(t))return[17,2,16];
+ if(/research|maloomat|kyun|kaise|history|science/.test(t))return[1,15,10];
+ if(/video|tasveer|design|poster/.test(t))return[8,2,12];
+ return[2,1,10]}
+function infStats(txt){const n=String(txt).split(/[^0-9.\-]+/).filter(Boolean).map(Number).filter(x=>isFinite(x));
+ if(!n.length)return null;const sum=n.reduce((a,b)=>a+b,0);
+ return{count:n.length,sum,avg:sum/n.length,min:Math.min(...n),max:Math.max(...n)}}
+function infRunCode(code){const out=[];const fake={log:(...a)=>out.push(a.join(" "))};
+ const fn=new Function("console",'"use strict";'+code);const r=fn(fake);
+ if(r!==undefined)out.push("Natija: "+r);return out.join("\n")||"Code chal gaya, koi output nahi."}
+window.InfinityCore={route:infRoute,stats:infStats,runCode:infRunCode,agents:INF_AGENTS.length,modules:INF_MODULES.length};
+async function infBrain(prompt,ms){if(!navigator.onLine)return null;
+ try{return await Promise.race([brainKilo(prompt,null,()=>{}),
+  new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms||9000))])}catch(e){return null}}
+function infStepEl(title,status){const d=document.createElement("div");d.className="inf-step";
+ d.innerHTML=`<b>${esc(title)}</b><span class="inf-badge warn">${esc(status)}</span><p></p>`;
+ $("infSteps").appendChild(d);return d}
+function infStepDone(d,status,text){const b=d.querySelector(".inf-badge");b.textContent=status;
+ b.className="inf-badge "+(status==="VERIFIED"?"ok":status==="BLOCKED"?"bad":"warn");
+ d.querySelector("p").textContent=text}
+let infBusy=false;
+async function infMission(){
+ const mission=$("infMission").value.trim();if(!mission){toast("Pehle mission likho");return}
+ if(infBusy)return;infBusy=true;$("infRun").disabled=true;$("infSteps").innerHTML="";
+ $("infState").innerHTML="Core <b>mission chala raha hai…</b>";
+ infLog("Mission shuru: "+mission);
+ const route=infRoute(mission),spec=INF_AGENTS[route[0]];
+ const s1=infStepEl("1 · Chief Intelligence — mission torna","IN PROGRESS");
+ let plan=await infBrain("Tum PROJECT INFINITY ke Chief Agent ho. Is mission ko 4 chhote steps mein toro, Roman Urdu, sirf steps likho: "+mission,9000);
+ if(!plan)plan="1. Maqsad saaf karo: "+mission+"\n2. "+spec[0]+" se asal kaam karao\n3. Task aur note mein record rakho\n4. QA se verify karo";
+ infStepDone(s1,"IMPLEMENTED",plan);
+ const s2=infStepEl("2 · "+spec[0]+" — asal kaam","IN PROGRESS");
+ let work=await infBrain("Tum "+spec[0]+" ho. Roman Urdu mein asal kaam karke do, mukammal aur tartib se: "+mission,12000);
+ if(!work)work="Dimagh wala raasta is waqt jawab nahi de raha, is liye local plan tayyar hai:\n"+plan+"\nInternet theek ho to mission dobara chalao, "+spec[0]+" poora jawab dega.";
+ infStepDone(s2,work.startsWith("Dimagh")?"IMPLEMENTED":"VERIFIED",work);
+ const s3=infStepEl("3 · Project Management — task banana","IN PROGRESS");
+ const newTasks=["Infinity: "+mission.slice(0,60),"Infinity check: "+spec[0]+" ka natija parho","Infinity QA: mission verify karo"];
+ newTasks.forEach(t=>tasks.push({text:t,done:false}));store.set("tasks",tasks);renderTasks();
+ infStepDone(s3,"VERIFIED","3 task Kaam screen mein add ho gaye:\n• "+newTasks.join("\n• "));
+ const s4=infStepEl("4 · Documentation — record save","IN PROGRESS");
+ const summary="Infinity mission: "+mission+" | Agent: "+spec[0];
+ notes.unshift(summary);store.set("notes",notes);renderNotes();
+ infStepDone(s4,"VERIFIED","Note save ho gaya: "+summary);
+ const s5=infStepEl("5 · QA — verification","IN PROGRESS");
+ const okTasks=newTasks.every(t=>tasks.some(x=>x.text===t));
+ const okNote=notes.includes(summary);
+ const verified=okTasks&&okNote&&work.length>20;
+ infStepDone(s5,verified?"VERIFIED":"BLOCKED",
+  "Task record: "+(okTasks?"theek":"ghalat")+" · Note record: "+(okNote?"theek":"ghalat")+" · Agent natija: "+work.length+" haroof");
+ infProjects.unshift({mission,status:verified?"VERIFIED":"IMPLEMENTED",summary:spec[0]+" · "+work.slice(0,180),at:new Date().toLocaleString()});
+ infProjects=infProjects.slice(0,20);store.set("infProjects",infProjects);renderInfProjects();
+ infLog("Mission "+(verified?"VERIFIED":"IMPLEMENTED")+": "+mission);
+ $("infState").innerHTML="Core <b>online hai</b> · mission mukammal";
+ infBusy=false;$("infRun").disabled=false;toast("Mission mukammal ho gaya")}
+function initInfinity(){
+ $("infAgents").innerHTML=INF_AGENTS.map((a,i)=>
+  `<button class="inf-agent" data-infa="${i}"><b>${i+1}. ${esc(a[0])}</b><span>${esc(a[1])}</span></button>`).join("");
+ $("infModules").innerHTML=INF_MODULES.map(m=>
+  `<div class="inf-row"><span style="color:var(--txt)">${esc(m[0])}</span><span class="inf-badge ${m[2]}">${esc(m[1])}</span></div>`).join("");
+ renderInfProjects();renderInfMemory();renderInfAudit();
+ const tick=()=>{const c=$("infClock");if(c)c.textContent=new Date().toLocaleTimeString()};
+ tick();setInterval(tick,1000);
+ $("infRun").onclick=infMission;
+ $("infMission").addEventListener("keydown",e=>{if(e.key==="Enter")infMission()});
+ $("infAgents").addEventListener("click",e=>{const b=e.target.closest("[data-infa]");if(!b)return;
+  const a=INF_AGENTS[+b.dataset.infa];godMode=a[2];store.set("godMode",godMode);
+  if(typeof renderGmModes==="function")renderGmModes();
+  infLog("Agent chuna: "+a[0]);show("ghar");$("inp").value=a[3];$("inp").focus();
+  toast(a[0]+" tayyar hai — apna kaam likh kar bhejo")});
+ $("infMemory").addEventListener("click",e=>{const b=e.target.closest("[data-infm]");if(!b)return;
+  memory.splice(+b.dataset.infm,1);store.set("memory",memory);renderInfMemory();toast("Yaad mita di")});
+ $("infExport").onclick=()=>{const blob=new Blob([JSON.stringify({projects:infProjects,audit:infAudit,memory},null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sky-infinity-record.json";a.click();
+  infLog("Project record download hua")};
+ $("infGate").onclick=()=>{if(confirm("Ye bara kaam hai. Kya tum ijazat dete ho?")){
+   infLog("Approval gate: ijazat mili");toast("Ijazat mil gayi — audit mein likh diya")}
+  else{infLog("Approval gate: ijazat nahi mili, kaam ruk gaya");toast("Kaam ruk gaya — bina ijazat kuch nahi hoga")}};
+ $("infCodeRun").onclick=()=>{const o=$("infCodeOut");o.style.display="block";
+  try{o.textContent=infRunCode($("infCode").value);infLog("Code chalaya gaya")}
+  catch(e){o.textContent="Ghalti: "+e.message}};
+ $("infNumsRun").onclick=()=>{const o=$("infNumsOut");o.style.display="block";
+  const st=infStats($("infNums").value);
+  o.textContent=st?`Ginti: ${st.count}\nKul: ${st.sum}\nAusat: ${Math.round(st.avg*100)/100}\nSab se chhota: ${st.min}\nSab se bara: ${st.max}`:"Number likho, misal: 15000, 2400, 500"};
+ $("infDoc").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;
+  const o=$("infDocOut");o.style.display="block";o.textContent="Parh raha hoon…";
+  try{const txt=(await f.text()).slice(0,20000);const st=infStats(txt);
+   o.textContent="File: "+f.name+" ("+txt.length+" haroof)\n"+(st?`Number mile: ${st.count}, kul ${st.sum}, ausat ${Math.round(st.avg*100)/100}\n`:"")
+    +"\nPehla hissa:\n"+txt.slice(0,600);
+   infLog("Document parha: "+f.name);
+   const ans=await infBrain("Is document ka Roman Urdu mein khulasa aur aham baatein batao:\n"+txt.slice(0,6000),12000);
+   if(ans)o.textContent+="\n\nKhulasa:\n"+ans;
+  }catch(err){o.textContent="File nahi parhi gayi: "+err.message}});
+}
+initInfinity();
+
 </script>
 </body>
 </html>

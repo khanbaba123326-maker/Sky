@@ -5,8 +5,14 @@ nahi deti, khud kaam karti hai: sawal ke jawab, likhai, site kholna, search,
 note, task, timer, reminder, hisaab, mausam, dollar rate, paisa ledger aur
 roz ke 18 tools.
 
-**Live (v15 abhi):** https://khanbaba123326-maker.github.io/Sky/
-**v18 GODMODE publish-ready hai, abhi publish nahi kiya gaya.**
+**Live:** https://khanbaba123326-maker.github.io/Sky/ (v19 INFINITY)
+
+## PROJECT INFINITY Sky ke andar
+Neeche wale nav mein **∞ Infinity** button hai (ya chat mein bolo "INFINITY kholo").
+Andar: mission runner (Chief Agent mission torta hai, mahir agent kaam karta hai,
+task/note record banta hai, QA verify karta hai), 20 agents, project workspace,
+memory, document parhna, code chalana, data hisaab, system status board,
+approval gate aur audit log.
 
 ## GODMODE Sky ke andar
 Neeche wale nav mein **◆ Godmode** button hai (ya chat mein bolo "GODMODE kholo").
