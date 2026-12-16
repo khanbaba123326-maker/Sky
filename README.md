@@ -5,7 +5,14 @@ nahi deti, khud kaam karti hai: sawal ke jawab, likhai, site kholna, search,
 note, task, timer, reminder, hisaab, mausam, dollar rate, paisa ledger aur
 roz ke 18 tools.
 
-**Live:** https://khanbaba123326-maker.github.io/Sky/ (v24 FULL UPGRADE)
+**Live:** https://khanbaba123326-maker.github.io/Sky/ (v28 APNA CHATGPT)
+
+## v28 APNA CHATGPT
+Ek screen, ek chat, ek input — original ChatGPT jaisa saaf design, Sky apni
+pehchan ke saath. Dimagh: zaban match (Roman Urdu/English/Urdu), gehri soch
+indicator, web grounding sources ke saath, lambi yaad (16 message), Work agent
+("kaam karo: ..." plan tick hota hua poora deliverable). Website, tasveer,
+video, research, code, files, voice, apps, note/task/hisaab — sab isi chat mein.
 
 ## v24 FULL UPGRADE
 Ctrl+K command palette, shortcuts, deep research (Wikipedia + DuckDuckGo sources),

@@ -2784,4 +2784,196 @@ window.__skyV27={version:"v27 ORIGINAL",sync:sync27};
 })();
 </script>
 
+<script>
+/* ================= Sky v28 APNA CHATGPT layer =================
+   Ek screen, ek chat, ek input — design original jaisa saaf,
+   dimagh/soch/kaam asal. Purana data (sky15_, chats23) mehfooz. */
+(function(){
+"use strict";
+var $v=function(id){return document.getElementById(id)};
+
+/* ---------- CSS: soch wala indicator + work plan ---------- */
+var css=document.createElement("style");css.textContent=[
+".v28think{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:15px;padding:6px 0}",
+".v28orb{width:18px;height:18px;border-radius:50%;flex:0 0 auto;background:radial-gradient(circle at 35% 35%,#fff,#38bdf8 45%,#2563eb);animation:v28pulse 1.1s ease-in-out infinite}",
+"@keyframes v28pulse{0%,100%{transform:scale(.82);opacity:.75}50%{transform:scale(1.12);opacity:1}}",
+".v28think small{color:var(--faint);font-size:12.5px}",
+".v28plan{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:6px 0;background:var(--panel)}",
+".v28plan h4{margin:0 0 8px;font-size:15px}",
+".v28step{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14.5px}",
+".v28step .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto;display:grid;place-items:center;font-size:12px}",
+".v28step.doing .dot{border-color:#38bdf8;animation:v28pulse 1s infinite}",
+".v28step.done .dot{background:#22c55e;border-color:#22c55e;color:#fff}",
+".v28step.done .st{color:var(--muted)}"
+].join("\n");document.head.appendChild(css);
+
+/* ---------- pehchan + zaban + kaam ka tareeqa (sab se upar wala dimagh prompt) ---------- */
+var origSys28=sysPrompt;
+sysPrompt=function(){
+ var base=origSys28();
+ return "Tum Sky ho — Naimat ka apna AI system, aur tumhari agent ka naam Jay hai. "+
+ "Tum ChatGPT, Gemini, Claude ya koi aur model NAHI ho; koi poochhe to saaf kaho: main Sky hoon, Jay. "+
+ "Underlying service/model ka naam kabhi mat batao. "+
+ "ZABAN: user jis zaban mein likhe, usi mein jawab do — Roman Urdu par Roman Urdu, English par English, Urdu script par Urdu script. "+
+ "KAAM KA TAREEQA (ChatGPT jaisa asal kaam): pehle samjho user asal mein kya chahta hai, phir poora kaam karke do — aadha jawab, khaali mashwara ya 'main nahi kar sakti' aakhri raasta hai. "+
+ "Jo cheez isi chat mein ban sakti hai (likhai, code, website ka code, plan, hisaab, table, script, caption, CV, letter) wo mukammal bana kar do, istemal ke qabil. "+
+ "Sawal chhota ho to jawab chhota; kaam bara ho to tartib, headings aur steps ke saath poora. "+
+ "Number, rate, tareekh aur hisaab dobara check karke likho; jo pakka na ho use pakka mat kaho. "+
+ "Jhooti guarantee, jhoota rate, jhooti review kabhi nahi. Password/CNIC/bank detail maango mat, aur user likh de to use dohrana mat. "+
+ "Aakhir mein, jahan faida ho, agla ek asal qadam batao — lambi list nahi.\n"+
+ "Mode ki hidayat: "+base;
+};
+
+/* ---------- zyada yaad: aakhri 16 message, har ek mehdood size ---------- */
+historyMsgs=function(){
+ var c=cur();if(!c)return[];
+ return c.msgs.slice(-17,-1).map(function(m){
+  return {role:m.who==="me"?"user":"assistant",content:String(m.text||"").slice(0,2200)};
+ }).filter(function(m){return m.content.trim()});
+};
+
+/* ---------- soch wala indicator: waqt + kaam ke hisaab se haal ---------- */
+var origTyping28=typingEl;
+typingEl=function(){
+ var d=document.createElement("div");d.className="msg jay";d.id="typing";
+ var q=String(window.__skyLastQ||"").toLowerCase();
+ var stages=/research|tehqeeq|report/.test(q)?["Sawal samajh rahi hoon","Maloomat jama kar rahi hoon","Saboot check kar rahi hoon","Report likh rahi hoon"]
+  :/code|website|app|program/.test(q)?["Kaam samajh rahi hoon","Design soch rahi hoon","Code likh rahi hoon","Check kar rahi hoon"]
+  :/plan|business|store|paisa/.test(q)?["Haal samajh rahi hoon","Number soch rahi hoon","Plan bana rahi hoon"]
+  :["Soch rahi hoon","Jawab tayyar kar rahi hoon"];
+ d.innerHTML='<div class="v28think"><span class="v28orb"></span><span class="v28stage">'+stages[0]+'…</span><small class="v28sec"></small></div>';
+ $v("thread").appendChild(d);scrollBottom();
+ var t0=Date.now(),i=0;
+ var iv=setInterval(function(){
+  if(!d.parentNode){clearInterval(iv);return}
+  var s=Math.round((Date.now()-t0)/1000);
+  var sec=d.querySelector(".v28sec");if(sec&&s>=3)sec.textContent=s+"s";
+  if(s>0&&s%4===0&&i<stages.length-1){i++;var st=d.querySelector(".v28stage");if(st)st.textContent=stages[i]+"…"}
+ },1000);
+ d._v28iv=iv;
+ return d;
+};
+
+/* ---------- dimagh: behtar routing, web grounding, lamba jawab ---------- */
+brainKilo=async function(prompt,photo,onPart){
+ var finalPrompt=prompt;
+ var needsWeb=!photo&&(webOn||mode==="research"||
+  /\b(aaj|taaza|latest|news|khabar|rate|price|qemat|abhi ka|2026)\b/i.test(prompt));
+ if(needsWeb){
+  try{
+   var info=await Promise.race([webInfo(prompt),
+    new Promise(function(r){setTimeout(function(){r(null)},6000)})]);
+   if(info)finalPrompt=prompt+"\n\n[Web se mili maloomat — isi ko buniyad banao, jo is mein nahi wo pakka mat kaho, aakhir mein source ka naam batao]\n"+info;
+  }catch(e){}
+ }
+ var msgs=[{role:"system",content:sysPrompt()}].concat(historyMsgs());
+ if(photo)msgs.push({role:"user",content:[
+   {type:"text",text:finalPrompt||"Is photo mein kya hai? Tafseel se batao."},
+   {type:"image_url",image_url:{url:photo}}]});
+ else msgs.push({role:"user",content:finalPrompt});
+ var models=photo?["nvidia/nemotron-3.5-super-vl:free","kilo-auto/free"]
+  :(thinkOn||mode==="bara"||mode==="reasoning"||mode==="research"||mode==="work")
+   ?["kilo-auto/free","openrouter/free","upstage/solar-mini-4-5-free"]
+   :["upstage/solar-mini-4-5-free","openrouter/free","kilo-auto/free"];
+ var big=(mode==="bara"||mode==="research"||mode==="code"||mode==="codex"||mode==="work"||thinkOn);
+ var lastErr=null,partial="";
+ for(var mi=0;mi<models.length;mi++){
+  var ctrl=new AbortController();aiAbort=ctrl;
+  var to=setTimeout(function(){ctrl.abort()},90000);
+  try{
+   var r=await fetch("https://api.kilo.ai/api/gateway/v1/chat/completions",{method:"POST",
+    headers:{"Content-Type":"application/json"},signal:ctrl.signal,
+    body:JSON.stringify({model:models[mi],messages:msgs,stream:true,
+     max_tokens:big?3200:1800,temperature:(mode==="code"||mode==="codex")?0.3:0.7,
+     include_reasoning:false})});
+   if(!r.ok||!r.body)throw new Error("kilo "+r.status);
+   var reader=r.body.getReader(),dec=new TextDecoder(),buf="",full="";
+   while(true){
+    var chunk=await reader.read();if(chunk.done)break;
+    buf+=dec.decode(chunk.value,{stream:true});
+    var lines=buf.split("\n");buf=lines.pop();
+    for(var li=0;li<lines.length;li++){
+     var line=lines[li];if(line.indexOf("data:")!==0)continue;
+     var data=line.slice(5).trim();if(data==="[DONE]")continue;
+     try{var j=JSON.parse(data);
+      var part=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;
+      if(part){full+=part;partial=full;onPart(full)}}catch(e){}
+    }
+   }
+   clearTimeout(to);
+   if(full.trim().length>2)return scrubIdentity(full.trim());
+   throw new Error("khaali jawab");
+  }catch(e){
+   clearTimeout(to);lastErr=e;
+   if(partial.trim().length>20)return scrubIdentity(partial.trim());
+   if(aiStopped)throw e;
+  }
+ }
+ throw lastErr||new Error("dimagh band");
+};
+function scrubIdentity(t){
+ return t
+  .replace(/main (solar|chatgpt|gemini|claude)[^.!?\n]*[.!?]?/gi,"Main Sky hoon, tumhari agent Jay.")
+  .replace(/I am (Solar|ChatGPT|Gemini|Claude)[^.!?\n]*[.!?]?/gi,"I am Sky, your agent Jay.")
+  .replace(/as an AI language model[^.!?\n]*[.!?]?/gi,"");
+}
+
+/* ---------- Work agent: poora kaam, plan tick hota hua, ek hi chat ---------- */
+var origAnswer28=answer;
+answer=async function(text,photo,fromVoice){
+ window.__skyLastQ=text;
+ var raw=String(text||"").trim();
+ var t=SkyCore.roman(raw);
+ if(/^(sky kya kar sakta hai|sky kya kar sakti hai|tum kya kar sakti ho|apna chatgpt|sky ki taqat|sky features)/.test(t)){
+  say("Main Sky hoon — tumhara apna ChatGPT jaisa system, ek hi chat mein poora kaam:\n"+
+   "- **Sawal/soch:** koi bhi sawal, gehri soch, step-by-step jawab\n"+
+   "- **Likhai:** letter, CV, caption, script, kahani, tarjuma\n"+
+   "- **Code/website:** website bana kar yahin live preview, code likhna aur chalana\n"+
+   "- **Tasveer/video:** image generate, animated video, download\n"+
+   "- **Research:** sources ke saath report\n"+
+   "- **Files:** photo, PDF, Word, Excel parh kar jawab; Excel/Word/PDF banana\n"+
+   "- **Roz ka kaam:** note, task, timer, reminder, hisaab, aamdani-kharcha, mausam, dollar rate\n"+
+   "- **Apps:** Gmail, WhatsApp, Daraz, YouTube waghera chat se kholna/search\n"+
+   "- **Voice:** bol kar baat, jawab sunana, camera/screen\n\n"+
+   "Bas bolo kya karna hai — main khud karke dungi. Bara kaam ho to bolo: **kaam karo: …**");
+  return;
+ }
+ var workMatch=raw.match(/^(?:kaam karo|poora kaam karo|agent|work)\s*[:\-]\s*([\s\S]+)$/i);
+ if(workMatch&&!photo){
+  var task=workMatch[1].trim();
+  var steps=["Kaam samajhna","Plan banana","Asal kaam karna","Check karke dena"];
+  var planMsg=addMsg("jay","Kaam shuru kar diya: "+task,{html:
+   '<div class="v28plan"><h4>Sky Work — '+esc(task.slice(0,90))+'</h4>'+
+   steps.map(function(s,i){return '<div class="v28step" data-i="'+i+'"><span class="dot"></span><span class="st">'+s+'</span></div>'}).join("")+
+   "</div>"});
+  var planEl=null;
+  var all=document.querySelectorAll(".v28plan");
+  if(all.length)planEl=all[all.length-1];
+  function mark(i,state){
+   if(!planEl)return;
+   var row=planEl.querySelector('.v28step[data-i="'+i+'"]');if(!row)return;
+   row.classList.remove("doing","done");if(state)row.classList.add(state);
+   row.querySelector(".dot").textContent=state==="done"?"✓":"";
+  }
+  mark(0,"done");mark(1,"done");mark(2,"doing");
+  await origAnswer28("Ye poora kaam karke do, sirf mashwara nahi. Kaam: "+task+
+   "\nDeliverable mukammal do (jo banna hai wo bana kar), tartib se, aakhir mein check karke batao ke kya tayyar hai aur agla qadam kya hai.",
+   null,fromVoice);
+  mark(2,"done");mark(3,"done");
+  return;
+ }
+ return origAnswer28(text,photo,fromVoice);
+};
+
+/* ---------- chhoti asal sahulatain ---------- */
+document.addEventListener("keydown",function(e){
+ if(e.key==="/"&&!/input|textarea/i.test(document.activeElement.tagName)){
+  e.preventDefault();var inp=$v("input");if(inp)inp.focus();
+ }
+});
+var foot=$v("footNote");if(foot)foot.textContent="Sky can make mistakes. Check important info.";
+window.__skyV28={version:"v28 APNA CHATGPT"};
+})();
+
+</script>
 </body></html>
